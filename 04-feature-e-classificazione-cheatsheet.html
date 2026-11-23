@@ -2347,11 +2347,9 @@ window.Quarto = {
     <h2 id="toc-title">Indice</h2>
    
   <ul>
-  <li><a href="#descrittori-feature-nel-dominio-del-tempo-e-della-frequenza" id="toc-descrittori-feature-nel-dominio-del-tempo-e-della-frequenza" class="nav-link active" data-scroll-target="#descrittori-feature-nel-dominio-del-tempo-e-della-frequenza">1. Descrittori (Feature) nel dominio del tempo e della frequenza</a></li>
-  <li><a href="#catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc" id="toc-catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc" class="nav-link" data-scroll-target="#catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc">2. Catena di estrazione: dalla STFT al Log-Mel e agli MFCC</a></li>
-  <li><a href="#aggregazione-temporale-vs-matrice-2d-e-architetture-di-classificazione" id="toc-aggregazione-temporale-vs-matrice-2d-e-architetture-di-classificazione" class="nav-link" data-scroll-target="#aggregazione-temporale-vs-matrice-2d-e-architetture-di-classificazione">3. Aggregazione temporale vs Matrice 2D e Architetture di Classificazione</a></li>
-  <li><a href="#protocollo-sperimentale-data-leakage-e-metriche" id="toc-protocollo-sperimentale-data-leakage-e-metriche" class="nav-link" data-scroll-target="#protocollo-sperimentale-data-leakage-e-metriche">4. Protocollo sperimentale, Data Leakage e Metriche</a></li>
-  <li><a href="#prontuario-rapido-delle-funzioni-audiolab-lezione-4" id="toc-prontuario-rapido-delle-funzioni-audiolab-lezione-4" class="nav-link" data-scroll-target="#prontuario-rapido-delle-funzioni-audiolab-lezione-4">5. Prontuario rapido delle funzioni <code>audiolab</code> (Lezione 4)</a></li>
+  <li><a href="#catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc" id="toc-catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc" class="nav-link active" data-scroll-target="#catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc">1. Catena di estrazione: dalla STFT al Log-Mel e agli MFCC</a></li>
+  <li><a href="#cnn-2d-protocollo-e-metriche" id="toc-cnn-2d-protocollo-e-metriche" class="nav-link" data-scroll-target="#cnn-2d-protocollo-e-metriche">2. CNN 2D, Protocollo e Metriche</a></li>
+  <li><a href="#prontuario-rapido-delle-funzioni-audiolab-lezione-4" id="toc-prontuario-rapido-delle-funzioni-audiolab-lezione-4" class="nav-link" data-scroll-target="#prontuario-rapido-delle-funzioni-audiolab-lezione-4">3. Prontuario rapido delle funzioni <code>audiolab</code> (Lezione 4)</a></li>
   </ul>
 </nav>
 </div>
@@ -2360,7 +2358,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Cheatsheet — Lezione 4: Feature audio e classificazione dei suoni</h1>
-<p class="subtitle lead">Formulario rapido di descrittori temporali/spettrali, Mel/MFCC, protocollo ML/CNN e API audiolab (Capitolo 4)</p>
+<p class="subtitle lead">Formulario rapido di descrittori spettrali, Mel/MFCC, protocollo ML/CNN e API audiolab (Capitolo 4)</p>
 </div>
 
 
@@ -2383,82 +2381,9 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled" title="Come usare questo Cheatsheet">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Come usare questo Cheatsheet
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Riepilogo compatto di tutti i <strong>descrittori acustici</strong>, della catena <strong>STFT <span class="math inline">\(\to\)</span> Mel <span class="math inline">\(\to\)</span> Log-Mel <span class="math inline">\(\to\)</span> MFCC</strong>, del <strong>protocollo di valutazione</strong> e delle <strong>API <code>audiolab</code></strong> della <a href="04-feature-e-classificazione.html">Lezione 4 (<code>04-feature-e-classificazione.qmd</code>)</a>, allineato con le <a href="slides/04-feature-e-classificazione-slides.html">Slide (<code>04-feature-e-classificazione-slides.qmd</code>)</a> e i notebook di laboratorio (<code>04-feature-e-classificazione-TODO.ipynb</code> / <code>04-feature-e-classificazione-SOLUZ.ipynb</code>).</p>
-</div>
-</div>
-<hr>
-<section id="descrittori-feature-nel-dominio-del-tempo-e-della-frequenza" class="level2">
-<h2 class="anchored" data-anchor-id="descrittori-feature-nel-dominio-del-tempo-e-della-frequenza">1. Descrittori (Feature) nel dominio del tempo e della frequenza</h2>
-<p>Sia <span class="math inline">\(x_m(n)\)</span> il frame <span class="math inline">\(m\)</span>-esimo di lunghezza <span class="math inline">\(N\)</span> e <span class="math inline">\(S(k, m) = |X(k, m)|\)</span> il modulo dello spettro alle frequenze <span class="math inline">\(f_k = k F_s / N\)</span>:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Descrittore</th>
-<th>Formula sul frame <span class="math inline">\(m\)</span></th>
-<th>Unità</th>
-<th>Cosa misura percettivamente</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>RMS (<em>Root Mean Square</em>)</strong></td>
-<td><span class="math inline">\(\mathrm{RMS}(m) = \sqrt{\frac{1}{N}\sum_{n=0}^{N-1} x_m^2(n)}\)</span></td>
-<td>Ampiezza (o dB)</td>
-<td><strong>Energia / intensità locale</strong> del frame (inviluppo dinamico)</td>
-</tr>
-<tr class="even">
-<td><strong>ZCR (<em>Zero-Crossing Rate</em>)</strong></td>
-<td><span class="math inline">\(\mathrm{ZCR}(m) = \frac{1}{2(N-1)}\sum_{n=1}^{N-1}\bigl|\mathrm{sgn}(x_m(n)) - \mathrm{sgn}(x_m(n-1))\bigr|\)</span></td>
-<td>Frazione <span class="math inline">\(\in [0,1]\)</span> (o <span class="math inline">\(\text{Hz}\)</span>)</td>
-<td><strong>Rumorosità / incrocio per lo zero</strong>: basso su vocali e bassi, alto su consonanti fricative (<code>s</code>, <code>f</code>) e rumori</td>
-</tr>
-<tr class="odd">
-<td><strong>Centroide spettrale</strong></td>
-<td><span class="math inline">\(C(m) = \frac{\sum_{k} f_k\,S(k,m)}{\sum_{k} S(k,m)}\)</span></td>
-<td><span class="math inline">\(\text{Hz}\)</span></td>
-<td><strong>«Baricentro» dello spettro / brillantezza (<em>brightness</em>)</strong>: alto per suoni brillanti/acuti, basso per suoni cupi</td>
-</tr>
-<tr class="even">
-<td><strong>Larghezza di banda (<em>Bandwidth</em>)</strong></td>
-<td><span class="math inline">\(\mathrm{BW}(m) = \sqrt{\frac{\sum_{k} (f_k - C(m))^2\,S(k,m)}{\sum_{k} S(k,m)}}\)</span></td>
-<td><span class="math inline">\(\text{Hz}\)</span></td>
-<td><strong>Dispersione attorno al centroide</strong>: piccola per un tono puro, grande per rumore a larga banda</td>
-</tr>
-<tr class="odd">
-<td><strong>Rolloff spettrale (<span class="math inline">\(\eta = 85\%\)</span>)</strong></td>
-<td>Minima frequenza <span class="math inline">\(f_R\)</span> tale che <span class="math inline">\(\sum_{f_k \le f_R} S(k,m) \ge \eta \sum_k S(k,m)\)</span></td>
-<td><span class="math inline">\(\text{Hz}\)</span></td>
-<td><strong>Limite superiore effettivo</strong> entro cui si concentra l’<span class="math inline">\(85\%\)</span> dell’energia spettrale</td>
-</tr>
-<tr class="even">
-<td><strong>Piattezza spettrale (<em>Flatness</em>)</strong></td>
-<td><span class="math inline">\(\mathrm{SF}(m) = \frac{\left(\prod_{k=0}^{K-1} S(k,m)\right)^{1/K}}{\frac{1}{K}\sum_{k=0}^{K-1} S(k,m)}\)</span></td>
-<td>Adim. <span class="math inline">\(\in [0, 1]\)</span></td>
-<td><strong>Tonalità vs Rumore</strong> (media geometrica / media aritmetica):<br>• <span class="math inline">\(\approx 0\)</span>: <strong>tono armonico puro</strong> (picchi concentrati)<br>• <span class="math inline">\(\approx 1\)</span>: <strong>rumore bianco piatto</strong></td>
-</tr>
-</tbody>
-</table>
-<hr>
-</section>
 <section id="catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc" class="level2">
-<h2 class="anchored" data-anchor-id="catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc">2. Catena di estrazione: dalla STFT al Log-Mel e agli MFCC</h2>
-<p><span class="math display">\[\underbrace{x(n)}_{\text{Audio }\, (L,)} \xrightarrow{\text{STFT } |X|^2} \underbrace{P(k,m)}_{\text{Spettro potenza }\, (1 + N_{\mathrm{FFT}}/2,\; T)} \xrightarrow{\text{Banco Mel } B} \underbrace{M(\ell, m)}_{\text{Mel }\, (N_{\mathrm{mel}},\; T)} \xrightarrow{10\log_{10}(\cdot)} \underbrace{L(\ell, m)}_{\text{Log-Mel }\, (N_{\mathrm{mel}},\; T)} \xrightarrow{\text{DCT-II}} \underbrace{c(r, m)}_{\text{MFCC }\, (N_{\mathrm{mfcc}},\; T)}\]</span></p>
+<h2 class="anchored" data-anchor-id="catena-di-estrazione-dalla-stft-al-log-mel-e-agli-mfcc">1. Catena di estrazione: dalla STFT al Log-Mel e agli MFCC</h2>
+<p><span class="math display">\[\underbrace{x(n)}_{\text{Audio }\, (L,)} \xrightarrow{\text{STFT } |X|^2} \underbrace{P(k,m)}_{(1 + N_{\mathrm{FFT}}/2,\; T)} \xrightarrow{\text{Banco Mel } B} \underbrace{M(\ell, m)}_{(N_{\mathrm{mel}},\; T)} \xrightarrow{10\log_{10}(\cdot)} \underbrace{L(\ell, m)}_{\text{Log-Mel }\, (N_{\mathrm{mel}},\; T)} \xrightarrow{\text{DCT-II}} \underbrace{c(r, m)}_{\text{MFCC }\, (N_{\mathrm{mfcc}},\; T)}\]</span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -2475,97 +2400,45 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><strong>1. Scala percettiva Mel</strong></td>
-<td><span class="math inline">\(m(f) = 2595\log_{10}\!\left(1 + \frac{f}{700}\right), \quad f(m) = 700\bigl(10^{m/2595}-1\bigr)\)</span></td>
-<td>Lineare sotto <span class="math inline">\(1\text{ kHz}\)</span>, logaritmica sopra <span class="math inline">\(1\text{ kHz}\)</span>: imita la risoluzione in frequenza della coclea umana</td>
+<td><span class="math inline">\(m(f) = 2595\log_{10}\!\left(1 + \frac{f}{700}\right)\)</span></td>
+<td>Lineare sotto <span class="math inline">\(1\text{ kHz}\)</span>, logaritmica sopra <span class="math inline">\(1\text{ kHz}\)</span> (risoluzione cocleare)</td>
 </tr>
 <tr class="even">
 <td><strong>2. Banco di filtri triangolari (<span class="math inline">\(B\)</span>)</strong></td>
 <td><span class="math inline">\(M = B \cdot |X|^2\)</span></td>
-<td>Raggruppa le <span class="math inline">\(1025\)</span> righe FFT in <strong><span class="math inline">\(N_{\mathrm{mel}} = 64\)</span> o <span class="math inline">\(128\)</span> bande Mel</strong> (più strette sui bassi, più larghe sugli acuti)</td>
+<td>Raggruppa le <span class="math inline">\(1025\)</span> righe FFT in <strong><span class="math inline">\(N_{\mathrm{mel}} = 64\)</span> o <span class="math inline">\(128\)</span> bande Mel</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>3. Compressione logaritmica (Log-Mel)</strong></td>
 <td><span class="math inline">\(L(\ell, m) = 10\log_{10}\!\bigl(\max(M(\ell, m), \varepsilon)\bigr)\)</span></td>
-<td>Imita la percezione logaritmica dell’intensità (decibel); è l’<strong>ingresso 2D ideale per le CNN</strong></td>
+<td>Percezione logaritmica dell’intensità; <strong>ingresso 2D ideale per le CNN</strong></td>
 </tr>
 <tr class="even">
 <td><strong>4. DCT e coefficienti MFCC</strong></td>
 <td><span class="math inline">\(c_r(m) = \sum_{\ell=0}^{N_{\mathrm{mel}}-1} L(\ell, m)\cos\!\left[\frac{\pi r}{N_{\mathrm{mel}}}\left(\ell + \frac{1}{2}\right)\right]\)</span></td>
-<td>La <em>Discrete Cosine Transform</em> <strong>decorrela</strong> le bande Mel e compatta l’<strong>inviluppo spettrale liscio</strong> nei primi <strong><span class="math inline">\(N_{\mathrm{mfcc}} = 13\text{–}20\)</span> coefficienti</strong> (scartando il pitch fine), ideali per Random Forest / SVM</td>
+<td>Decorrela le bande e compatta l’<strong>inviluppo spettrale</strong> nei primi <strong><span class="math inline">\(N_{\mathrm{mfcc}} = 13\text{–}20\)</span> coefficienti</strong></td>
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
-<section id="aggregazione-temporale-vs-matrice-2d-e-architetture-di-classificazione" class="level2">
-<h2 class="anchored" data-anchor-id="aggregazione-temporale-vs-matrice-2d-e-architetture-di-classificazione">3. Aggregazione temporale vs Matrice 2D e Architetture di Classificazione</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Approccio</th>
-<th>Rappresentazione in ingresso</th>
-<th>Come tratta il tempo <span class="math inline">\(T\)</span></th>
-<th>Vantaggi e limiti</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Classificatore tabellare (es. Random Forest / SVM)</strong></td>
-<td><strong>Vettore fisso 1D</strong> ottenuto aggregando lungo i frame: <span class="math inline">\([\mu(c_1),\dots,\mu(c_{13}), \sigma(c_1),\dots,\sigma(c_{13})] \in \mathbb{R}^{26}\)</span> (più ev. <span class="math inline">\(\Delta, \Delta\Delta\)</span>)</td>
-<td>Media <span class="math inline">\(\mu\)</span> e deviazione standard <span class="math inline">\(\sigma\)</span> sono <strong>invarianti a permutazione dei frame</strong> (perdono l’ordine temporale, salvato parzialmente da <span class="math inline">\(\Delta\)</span>)</td>
-<td>Veloce, interpretabile, richiede pochi dati; meno efficace su pattern tempo-frequenza complessi</td>
-</tr>
-<tr class="even">
-<td><strong>Rete Convoluzionale 2D (CNN su Log-Mel)</strong></td>
-<td><strong>Tensore 2D</strong> <code>(1, N_mel, T)</code> (es. <code>(1, 64, 173)</code> per <span class="math inline">\(4\text{ s}\)</span>) trattato come un’immagine a 1 canale</td>
-<td>I filtri <code>Conv2d(3×3)</code> catturano <strong>pattern locali congiunti in tempo e frequenza</strong> (armoniche, sirene, attacchi); il <strong>Global Average Pooling</strong> finale riassume su <span class="math inline">\((F&#39;, T&#39;)\)</span></td>
-<td>Più espressiva e accurata su dataset come UrbanSound8K, ma richiede GPU, regolarizzazione e attenzione all’overfitting</td>
-</tr>
-</tbody>
-</table>
-<hr>
-</section>
-<section id="protocollo-sperimentale-data-leakage-e-metriche" class="level2">
-<h2 class="anchored" data-anchor-id="protocollo-sperimentale-data-leakage-e-metriche">4. Protocollo sperimentale, Data Leakage e Metriche</h2>
+<section id="cnn-2d-protocollo-e-metriche" class="level2">
+<h2 class="anchored" data-anchor-id="cnn-2d-protocollo-e-metriche">2. CNN 2D, Protocollo e Metriche</h2>
 <ul>
-<li><strong>Regola d’oro contro il <em>Data Leakage</em> (UrbanSound8K):</strong> spezzoni estratti dalla <strong>stessa registrazione originale (stessa sorgente)</strong> non devono <strong>MAI</strong> finire parte nel <em>train</em> e parte nel <em>test</em>! Si usano sempre i <strong>fold ufficiali predefiniti</strong> (es. fold 1–8 <em>train</em>, fold 9 <em>validation</em> per scegliere iperparametri e checkpoint, fold 10 <em>test</em> toccato <strong>una sola volta alla fine</strong>).</li>
-<li><strong>Metriche di classificazione:</strong> <span class="math display">\[\mathrm{Accuracy} = \frac{\text{corretti}}{\text{totale}}, \qquad \mathrm{Precision}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FP}_c}, \qquad \mathrm{Recall}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FN}_c}, \qquad F_{1,c} = \frac{2\,\mathrm{Precision}_c\,\mathrm{Recall}_c}{\mathrm{Precision}_c + \mathrm{Recall}_c}.\]</span> Quando le classi sono sbilanciate, si affianca sempre la <strong>Macro-<span class="math inline">\(F_1\)</span></strong> (<span class="math inline">\(\frac{1}{C}\sum_c F_{1,c}\)</span>) all’accuratezza e si ispeziona la <strong>matrice di confusione</strong> ascoltando i falsi positivi/negativi.</li>
+<li><strong>CNN 2D su Log-Mel:</strong> opera direttamente sulla mappa <code>(1, N_mel, T)</code> con filtri <code>Conv2d(3×3)</code> + <em>Global Average Pooling</em>.</li>
+<li><strong>Prevenzione del <em>Data Leakage</em>:</strong> spezzoni della stessa registrazione sorgente devono stare nello <strong>stesso fold</strong> (usare sempre gli split ufficiali train / validation / test).</li>
+<li><strong>Metriche:</strong> <span class="math inline">\(\mathrm{Accuracy}\)</span>, <span class="math inline">\(\mathrm{Precision}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FP}_c}\)</span>, <span class="math inline">\(\mathrm{Recall}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FN}_c}\)</span>, <span class="math inline">\(F_{1,c} = \frac{2\,\mathrm{Prec}_c\,\mathrm{Rec}_c}{\mathrm{Prec}_c+\mathrm{Rec}_c}\)</span> e <strong>matrice di confusione</strong>.</li>
 </ul>
-<hr>
 </section>
 <section id="prontuario-rapido-delle-funzioni-audiolab-lezione-4" class="level2">
-<h2 class="anchored" data-anchor-id="prontuario-rapido-delle-funzioni-audiolab-lezione-4">5. Prontuario rapido delle funzioni <code>audiolab</code> (Lezione 4)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> accuracy_score, f1_score</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Estrazione di feature temporali e spettrali frame per frame (librosa / audiolab)</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>x, sr <span class="op">=</span> al.load_audio(AUDIO <span class="op">/</span> <span class="st">&quot;speech1.wav&quot;</span>, sr<span class="op">=</span><span class="dv">22050</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>feats <span class="op">=</span> al.frame_features(x, sr<span class="op">=</span>sr, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># feats contiene: &quot;times&quot;, &quot;rms&quot;, &quot;zcr&quot;, &quot;centroid&quot;, &quot;bandwidth&quot;, &quot;rolloff&quot;, &quot;flatness&quot;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Spettrogramma Log-Mel, MFCC e vettore aggregato (media + dev. standard)</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>log_mel <span class="op">=</span> al.log_mel_spectrogram(x, sr<span class="op">=</span>sr, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, n_mels<span class="op">=</span><span class="dv">64</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>mfcc    <span class="op">=</span> al.mfcc_features(x, sr<span class="op">=</span>sr, n_mfcc<span class="op">=</span><span class="dv">13</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>vettore <span class="op">=</span> np.concatenate([mfcc.mean(axis<span class="op">=</span><span class="dv">1</span>), mfcc.std(axis<span class="op">=</span><span class="dv">1</span>)])  <span class="co"># shape (26,)</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Dataset UrbanSound8K, split ufficiale per fold e addestramento Random Forest</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>manifest <span class="op">=</span> al.load_urbansound_manifest()</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>X_tr, y_tr, X_va, y_va, X_te, y_te <span class="op">=</span> al.urbansound_mfcc_splits(manifest)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>rf <span class="op">=</span> RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">200</span>, random_state<span class="op">=</span><span class="dv">42</span>).fit(X_tr, y_tr)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>y_pred <span class="op">=</span> rf.predict(X_te)</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Test Accuracy: </span><span class="sc">{</span>accuracy_score(y_te, y_pred)<span class="sc">:.3f}</span><span class="ss">, Macro-F1: </span><span class="sc">{</span>f1_score(y_te, y_pred, average<span class="op">=</span><span class="st">&#39;macro&#39;</span>)<span class="sc">:.3f}</span><span class="ss">&quot;</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Caricamento delle predizioni CNN preaddestrata e matrice di confusione</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>risultati_cnn <span class="op">=</span> al.load_cnn_experiment()</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>al.plot_confusion_matrix(y_te, risultati_cnn[<span class="st">&quot;test_pred&quot;</span>], class_names<span class="op">=</span>al.URBANSOUND_CLASSES)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="prontuario-rapido-delle-funzioni-audiolab-lezione-4">3. Prontuario rapido delle funzioni <code>audiolab</code> (Lezione 4)</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>suono <span class="op">=</span> al.sine(<span class="dv">440</span>, <span class="dv">1</span>, <span class="dv">22050</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>frequenze, P <span class="op">=</span> al.stft_power(suono, <span class="dv">22050</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> al.mel_filterbank(<span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> B <span class="op">@</span> P</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> al.log_mel(suono, <span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> al.mfcc_matrix(suono, <span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>, n_mfcc<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Apprendimento e valutazione: esempi 5 e 6 del notebook.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 
 </main>
