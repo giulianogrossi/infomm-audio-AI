@@ -1406,7 +1406,7 @@ Jump (Van Halen-1983)
 <li>leggere metadati e split senza <strong>contaminare il test</strong></li>
 <li>calcolare feature spettrali e <strong>commentarle</strong></li>
 <li>costruire il <strong>banco Mel</strong>, il log-mel e gli <strong>MFCC</strong></li>
-<li>addestrare e valutare una <strong>CNN sul log-mel</strong></li>
+<li>confrontare una <strong>CNN su log-mel e MFCC</strong></li>
 <li>misurare, <strong>ascoltare gli errori</strong> e dichiarare i limiti dell’esperimento</li>
 </ul>
 </section>
@@ -1793,7 +1793,7 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 <li>Il log-mel descrive quanto contribuisce ogni <strong>banda</strong>; gli MFCC descrivono la <strong>forma del profilo</strong> attraverso le bande</li>
 <li><strong><span class="math inline">\(c_0\)</span></strong> è proporzionale alla media dei livelli log-mel; i primi coefficienti successivi descrivono soprattutto le variazioni ampie del profilo</li>
 <li>Le righe diventano <strong>coefficienti, non frequenze</strong>; le colonne restano gli stessi frame</li>
-<li>Esempio nel notebook: <strong>12 bande → 5 MFCC</strong> per frame. La CNN successiva usa il <strong>log-mel</strong>, non questi coefficienti</li>
+<li>Esempio nel notebook: <strong>12 bande → 5 MFCC</strong> per frame. Per la CNN confronteremo <strong>64 bande log-mel e 20 MFCC</strong></li>
 </ul>
 </section>
 <section id="passo-4-dct-del-log-mel-i-coefficienti-mfcc-del-frame-i" class="slide level2">
@@ -1865,36 +1865,25 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 </tbody>
 </table>
 <ul>
-<li>In questa lezione la CNN usa il <strong>log-mel</strong>, che mantiene l’ordine delle bande e dei frame</li>
+<li>Confrontiamo log-mel e MFCC sulla stessa CNN: entrambi mantengono i frame, ma solo log-mel mantiene bande di frequenza vicine</li>
 </ul>
 </section></section>
 <section>
 <section id="classificare-con-una-cnn" class="title-slide slide level1 divider center">
 <h1>Classificare con una CNN</h1>
 <div class="divider-sub">
-<p>Dal log-mel alla classe del suono</p>
+<p>Log-mel e MFCC come ingressi della stessa CNN</p>
 </div>
 </section>
 <section id="come-valutiamo-la-cnn" class="slide level2">
 <h2>Come valutiamo la CNN</h2>
+<p><strong>Accuratezza</strong>: frazione dei clip classificati correttamente.</p>
+<p><span class="math display">\[\mathrm{accuratezza}=\frac{\text{clip corretti}}{\text{clip totali}}\]</span></p>
 <ul>
-<li><strong>Accuratezza:</strong> frazione dei clip classificati correttamente</li>
-<li><strong>Precisione:</strong> frazione delle predizioni di una classe che sono corrette</li>
-<li><strong>Richiamo:</strong> frazione degli esempi di una classe riconosciuti</li>
+<li>Esempio: 30 clip corretti su 100 → <strong>30%</strong></li>
+<li>La <strong>validazione</strong> sceglie l’epoca; il <strong>test</strong> valuta il modello fissato</li>
+<li>La <strong>matrice di confusione</strong> mostra quali classi vengono confuse</li>
 </ul>
-<p><span class="math display">\[P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN},\qquad F_1=\frac{2PR}{P+R}\]</span></p>
-<ul>
-<li>La <strong>macro-F1</strong> media gli F1 delle dieci classi, dando a ciascuna lo stesso peso</li>
-<li>La libreria gestisce i denominatori nulli assegnando zero alle metriche non definite</li>
-</ul>
-</section>
-<section id="come-valutiamo-la-cnn-esempi-numerici" class="slide level2">
-<h2>Come valutiamo la CNN: esempi numerici</h2>
-<p><img role="img" data-src="media/c00e1126dfe5a4ea.png"></p>
-</section>
-<section id="macro-f1-tutte-le-classi-contano" class="slide level2">
-<h2>Macro F1: tutte le classi contano</h2>
-<p><img role="img" data-src="media/9ed610269beafe4b.png"></p>
 </section>
 <section id="la-cnn-sul-log-mel" class="slide level2">
 <h2>La CNN sul log-mel</h2>
@@ -1908,8 +1897,8 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 <h2>Architettura della CNN</h2>
 <p><img role="img" data-src="media/7aa788669e4d7f8d.png"></p>
 </section>
-<section id="conv2d-pythorch" class="slide level2">
-<h2>Conv2D pythorch:</h2>
+<section id="conv2d-in-pytorch" class="slide level2">
+<h2>Conv2D in PyTorch</h2>
 <p><img role="img" data-src="media/9d19dacd1f1efc85.png"></p>
 <p><code>nn.Conv2d(in_channels, out_channels, kernel_size, stride=1, padding=1)</code></p>
 </section>
@@ -1917,90 +1906,148 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 <h2>Codice pytorch per il primo blocco della CNN</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href aria-hidden="true" tabindex="-1"></a>nn.Conv2d(<span class="dv">1</span>, <span class="dv">8</span>, kernel_size<span class="op">=</span><span class="dv">3</span>, stride<span class="op">=</span><span class="dv">1</span>, padding<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb1-2"><a href aria-hidden="true" tabindex="-1"></a>nn.ReLU()</span>
-<span id="cb1-3"><a href aria-hidden="true" tabindex="-1"></a>nn.MaxPool2d(kernel_size<span class="op">=</span><span class="dv">2</span>) </span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href aria-hidden="true" tabindex="-1"></a>nn.MaxPool2d(kernel_size<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="due-feature-la-stessa-cnn" class="slide level2">
+<h2>Due feature, la stessa CNN</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Log-mel</th>
+<th>MFCC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Righe × frame</td>
+<td><strong>64 × 173</strong></td>
+<td><strong>20 × 173</strong></td>
+</tr>
+<tr class="even">
+<td>Righe</td>
+<td>Bande vicine</td>
+<td>Coefficienti DCT 0–19</td>
+</tr>
+<tr class="odd">
+<td>Dopo 4 pooling</td>
+<td>4 × 10</td>
+<td>1 × 10</td>
+</tr>
+<tr class="even">
+<td>Parametri</td>
+<td>25.034</td>
+<td>25.034</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Stessi clip, seed 42, <strong>8 epoche</strong>; pesi appresi separatamente</li>
+<li>MFCC: DCT dei medesimi log-mel <strong>prima</strong> di standardizzare; nessuna media temporale</li>
+</ul>
+</section>
+<section id="perché-20-mfcc-per-questa-rete" class="slide level2">
+<h2>Perché 20 MFCC per questa rete?</h2>
+<ul>
+<li>I quattro pooling dimezzano le righe: <strong>20 → 10 → 5 → 2 → 1</strong></li>
+<li>Servono almeno <strong>16 righe</strong>: i 5–8 MFCC introduttivi e i 13 dell’esempio teorico non bastano</li>
+<li>Il pooling globale dà sempre 64 valori: cambia l’ingresso, non il numero di parametri</li>
+<li>Coefficienti MFCC vicini <strong>non sono bande di frequenza vicine</strong>: il confronto verifica l’effetto di questa diversa rappresentazione</li>
+</ul>
 </section>
 <section id="standardizzare-e-scegliere-lepoca" class="slide level2">
 <h2>Standardizzare e scegliere l’epoca</h2>
 <ul>
-<li>Media e deviazione standard <strong>globali del solo train</strong>, applicate identiche a validazione e test</li>
-<li>Non si normalizza ogni banda separatamente</li>
-<li>Il checkpoint è l’epoca con la <strong>macro-F1 di validazione</strong> più alta</li>
-<li>Loss e punteggi oscillano: un miglioramento sul train con peggioramento persistente sulla validazione suggerisce overfitting</li>
+<li>Per ogni rappresentazione: <strong>propria media e deviazione standard globali del solo train</strong></li>
+<li>Si riusano le rispettive statistiche su validazione e test</li>
+<li>Il checkpoint ha <strong>accuratezza di validazione più alta</strong>; prima epoca in caso di parità</li>
+<li>Tutte le scelte sono fissate prima di osservare il test</li>
 </ul>
 </section>
 <section id="le-curve-di-addestramento" class="slide level2">
 <h2>Le curve di addestramento</h2>
-<p><img role="img" data-src="media/e0e1fea32421bcde.png" style="width:84.0%"></p>
+<p><img role="img" data-src="media/c8bd28c1b64aae22.png" style="width:92.0%"></p>
 <ul>
-<li>La validazione sceglie l’epoca 8; il train continua a scendere</li>
+<li>In entrambi gli esperimenti, fra le 8 epoche il checkpoint scelto è l’<strong>epoca 8</strong></li>
 </ul>
+</section>
+<section id="esercizio-5-cnn-su-mfcc" class="slide level2 esercizio">
+<h2>Esercizio 5 — CNN su MFCC</h2>
+<p><strong>Svolto:</strong> CNN sul log-mel nel notebook TODO.</p>
+<p><strong>Da fare:</strong> ripeti con <code>al.prepare_cnn_inputs(dati, &quot;mfcc&quot;, n_mfcc=20)</code> e <code>al.train_or_load_cnn()</code>.</p>
+<ul>
+<li>Mantieni split, 8 epoche, seed 42 e architettura</li>
+<li>Stampa forma dell’ingresso, storia ed epoca scelta</li>
+<li>Nel TODO la cella da completare contiene <strong>solo commenti</strong></li>
+</ul>
+<p><a href="../lab-2026/04-feature-e-classificazione-TODO.ipynb">Notebook TODO</a> · <a href="../lab-2026/04-feature-e-classificazione-SOLUZ.ipynb">Soluzioni</a></p>
 </section></section>
 <section>
 <section id="valutazione-e-limiti" class="title-slide slide level1 divider center">
 <h1>Valutazione e limiti</h1>
 <div class="divider-sub">
-<p>Misurare sugli stessi clip, ascoltare gli errori, dichiarare i limiti</p>
+<p>Confrontare sugli stessi clip e leggere gli errori</p>
 </div>
 </section>
-<section id="esercizio-5-addestrare-e-leggere-la-cnn" class="slide level2 esercizio">
-<h2>Esercizio 5 — Addestrare e leggere la CNN</h2>
-<p>Esempio 5: esegui preparazione, standardizzazione e <code>al.train_or_load_cnn()</code>. Leggi loss, F1 di validazione ed epoca scelta.</p>
-<p><strong>Consegna:</strong> completa la cella TODO e il commento Markdown.</p>
-<p><a href="../lab-2026/04-feature-e-classificazione-TODO.ipynb">Apri il notebook TODO</a> · <a href="../lab-2026/04-feature-e-classificazione-SOLUZ.ipynb">Soluzioni</a></p>
-</section>
-<section id="il-test-finale-della-cnn" class="slide level2">
-<h2>Il test finale della CNN</h2>
+<section id="risultati-log-mel-e-mfcc" class="slide level2">
+<h2>Risultati: log-mel e MFCC</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: right;">Accuratezza</th>
-<th style="text-align: right;">Macro-F1</th>
+<th>Ingresso</th>
+<th style="text-align: right;">Epoca</th>
+<th style="text-align: right;">Acc. validazione</th>
+<th style="text-align: right;">Acc. test</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">0,293</td>
-<td style="text-align: right;">0,248</td>
+<td>Log-mel (64 × 173)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">44,0%</td>
+<td style="text-align: right;"><strong>29,3% (44/150)</strong></td>
+</tr>
+<tr class="even">
+<td>MFCC (20 × 173)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">41,0%</td>
+<td style="text-align: right;"><strong>42,7% (64/150)</strong></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Risultati dell’esperimento registrato: 150 clip di test, 10 classi</li>
-<li>Configurazione ed epoca sono scelte sulla <strong>validazione</strong>, prima di osservare il test</li>
-<li>Un solo fold non descrive tutte le condizioni possibili: leggere anche la matrice di confusione e ascoltare gli errori</li>
+<li>600 clip train, 100 validazione e <strong>gli stessi 150 clip di test</strong></li>
+<li>La graduatoria cambia fra validazione e test: non ritocchiamo le scelte sul test</li>
+<li>Risultati di questo sottoinsieme, seed e budget; <strong>nessuna superiorità generale</strong></li>
 </ul>
 </section>
-<section id="dove-sbaglia-la-cnn" class="slide level2">
-<h2>Dove sbaglia la CNN</h2>
-<p><img role="img" data-src="media/0d394f22593f2b6d.png" class="figura"></p>
+<section id="matrice-di-confusione-log-mel" class="slide level2">
+<h2>Matrice di confusione: log-mel</h2>
+<p><img role="img" data-src="media/b2a8e3e60ac5696c.png" height="430"></p>
+</section>
+<section id="matrice-di-confusione-mfcc" class="slide level2">
+<h2>Matrice di confusione: MFCC</h2>
+<p><img role="img" data-src="media/dd079b497ce07741.png" height="430"></p>
+</section>
+<section id="come-confrontare-le-matrici" class="slide level2">
+<h2>Come confrontare le matrici</h2>
 <ul>
-<li>Le righe sommano a uno: mostrano dove finiscono gli esempi di ciascuna classe</li>
-<li>air_conditioner si confonde con jackhammer e engine_idling: eventi lunghi e a banda larga</li>
-<li>Il report non anticipa un vincitore: serve a formulare <strong>ipotesi</strong> da verificare in un nuovo esperimento</li>
+<li><strong>Righe vere</strong>, <strong>colonne predette</strong>, identico ordine delle dieci classi</li>
+<li>Ogni riga somma a <strong>15 clip</strong>; l’intera matrice a <strong>150</strong></li>
+<li>Somma della diagonale / 150 = <strong>accuratezza</strong></li>
+<li>Scegli una classe: aumentano i casi sulla diagonale? Quali confusioni cambiano?</li>
 </ul>
 </section>
-<section id="ascoltare-gli-errori" class="slide level2">
-<h2>Ascoltare gli errori</h2>
-<div class="player">
-<span>Errore 1 — air_conditioner → jackhammer</span><audio role="img" controls src="media/855efc38e0a6b270.wav"></audio>
-</div>
-<div class="player">
-<span>Errore 2 — air_conditioner → engine_idling</span><audio role="img" controls src="media/857a1f6b2c468375.wav"></audio>
-</div>
-<div class="player">
-<span>Errore 3 — air_conditioner → jackhammer</span><audio role="img" controls src="media/c8a4a460f932343f.wav"></audio>
-</div>
+<section id="esercizio-6-tabella-e-matrice-mfcc" class="slide level2 esercizio">
+<h2>Esercizio 6 — Tabella e matrice MFCC</h2>
+<p><strong>Svolto:</strong> predizioni, accuratezza e matrice log-mel.</p>
+<p><strong>Da fare:</strong> usa <code>al.predict()</code>, <code>al.classification_metrics()[&quot;accuracy&quot;]</code> e <code>al.plot_confusion()</code> per MFCC.</p>
 <ul>
-<li>Si ascolta il <strong>file originale</strong>, non lo spettrogramma</li>
-<li>Controllare etichetta, contesto e rappresentazione prima di proporre modifiche</li>
-<li>Le modifiche si scelgono su un <strong>nuovo esperimento</strong>, non sul test appena aperto</li>
+<li>Completa la tabella con le <strong>due righe</strong> e confronta le <strong>due matrici</strong></li>
+<li>Commenta una classe e ascolta un errore nell’ultima cella</li>
+<li>Formula ipotesi per un nuovo esperimento, senza ottimizzare sul test</li>
 </ul>
-</section>
-<section id="esercizio-6-risultati-e-ascolto-degli-errori" class="slide level2 esercizio">
-<h2>Esercizio 6 — Risultati e ascolto degli errori</h2>
-<p>Esempio 6: usa <code>al.predict()</code>, <code>al.classification_metrics()</code> e <code>al.plot_confusion()</code>. Ascolta un errore senza riottimizzare sul test.</p>
-<p><strong>Consegna:</strong> completa la cella TODO e il commento Markdown.</p>
-<p><a href="../lab-2026/04-feature-e-classificazione-TODO.ipynb">Apri il notebook TODO</a> · <a href="../lab-2026/04-feature-e-classificazione-SOLUZ.ipynb">Soluzioni</a></p>
+<p><a href="../lab-2026/04-feature-e-classificazione-TODO.ipynb">Notebook TODO</a> · <a href="../lab-2026/04-feature-e-classificazione-SOLUZ.ipynb">Soluzioni</a></p>
 </section>
 <section id="robustezza-rumore-e-classi-chiuse" class="slide level2">
 <h2>Robustezza: rumore e classi chiuse</h2>
@@ -2009,12 +2056,6 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 <li>Un solo clip illustra una sensibilità, <strong>non misura</strong> la robustezza del sistema</li>
 <li>Il modello è a <strong>classi chiuse</strong>: un evento estraneo riceve comunque una delle dieci etichette</li>
 </ul>
-<div class="player">
-<span>Originale</span><audio role="img" controls src="media/8cbc32147e3c1428.wav"></audio>
-</div>
-<div class="player">
-<span>SNR 10 dB</span><audio role="img" controls src="media/8950032683a18a07.wav"></audio>
-</div>
 </section>
 <section id="il-ponte-agli-embedding-preaddestrati" class="slide level2">
 <h2>Il ponte agli embedding preaddestrati</h2>
@@ -2024,7 +2065,7 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 <li>Si allena solo un classificatore leggero sui vettori</li>
 <li>Nel prossimo capitolo: modelli audio-testo come CLAP e classificazione <strong>zero-shot</strong></li>
 <li>Zero-shot non significa che le categorie fossero assenti dal preaddestramento</li>
-<li>Il confronto MFCC, CNN ed embedding va fatto sullo <strong>stesso protocollo</strong></li>
+<li>Il confronto CNN log-mel, CNN MFCC ed embedding va fatto sullo <strong>stesso protocollo</strong></li>
 </ul>
 </section></section>
 <section>
@@ -2059,8 +2100,8 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 <td>DCT lungo le bande Mel: <span class="math inline">\(c_0\)</span> livello medio, <span class="math inline">\(c_1\dots c_{12}\)</span> inviluppo timbrico</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(P_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FP}_c}\)</span>, <span class="math inline">\(\quad R_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FN}_c}\)</span>, <span class="math inline">\(\quad F_{1,c} = \frac{2P_c R_c}{P_c+R_c}\)</span></td>
-<td>Metriche per classe e media Macro-<span class="math inline">\(F_1\)</span> sul protocollo train / val / test</td>
+<td><span class="math inline">\(\mathrm{accuratezza}=\text{clip corretti}/\text{clip totali}\)</span></td>
+<td>Diagonale della matrice di confusione: casi corretti; altre celle: errori</td>
 </tr>
 </tbody>
 </table>
@@ -2070,7 +2111,7 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 <ol type="1">
 <li><strong>Una feature è una scelta progettuale</strong>: conserva gli aspetti utili alla decisione (inviluppo timbrico, brillantezza) e ne scarta altri (fase, micro-variazioni).</li>
 <li><strong>Log-Mel e MFCC sono due stadi della stessa catena</strong>: il banco Mel raggruppa le frequenze su scala percettiva; la DCT compatta ogni colonna in pochi coefficienti spesso meno correlati.</li>
-<li><strong>La CNN legge il log-mel come matrice</strong>: apprende pattern locali; la validazione permette di scegliere l’epoca e controllare l’overfitting.</li>
+<li><strong>La stessa CNN legge log-mel o MFCC come matrici</strong>: apprende pattern locali; la validazione permette di scegliere l’epoca e controllare l’overfitting.</li>
 <li><strong>Il protocollo viene prima del modello</strong>: split disgiunto per sorgente (niente <em>data leakage</em>), standardizzazione sul solo train, scelte sulla validazione e un solo esame finale sul test.</li>
 <li><strong>Ascoltare gli errori è parte della misura</strong>: la matrice di confusione e il riascolto dei clip spiegano dove il sistema confonde timbri simili o cede al rumore.</li>
 </ol>
@@ -2083,8 +2124,8 @@ k=[64,\ 93,\ 129,\ 174,\ 232,\ 304,\ 396,\ 512]
 <li><strong>Esercizio 2</strong>: Dallo spettro alle bande Mel</li>
 <li><strong>Esercizio 3</strong>: Dalle bande Mel al log-mel</li>
 <li><strong>Esercizio 4</strong>: Dal log-mel agli MFCC</li>
-<li><strong>Esercizio 5</strong>: Addestramento CNN e scelta dell’epoca</li>
-<li><strong>Esercizio 6</strong>: Metriche, matrice di confusione e ascolto degli errori</li>
+<li><strong>Esercizio 5</strong>: Log-mel svolto, CNN su MFCC da completare</li>
+<li><strong>Esercizio 6</strong>: Tabella log-mel/MFCC, matrici di confusione e ascolto</li>
 </ul>
 <p>Materiali:</p>
 <ul>

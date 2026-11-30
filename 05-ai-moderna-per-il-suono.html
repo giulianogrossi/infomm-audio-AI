@@ -112,6 +112,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script>
+window.PlotlyConfig = {MathJaxConfig: 'local'};
+if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+</script>
+<script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
+
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -299,6 +305,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-ai-clap" id="toc-sec-ai-clap" class="nav-link" data-scroll-target="#sec-ai-clap"><span class="header-section-number">5.5</span> CLAP: mettere in relazione suoni e parole</a>
   <ul class="collapse">
+  <li><a href="#laddestramento-contrastivo-imparare-per-confronto-pull-push" id="toc-laddestramento-contrastivo-imparare-per-confronto-pull-push" class="nav-link" data-scroll-target="#laddestramento-contrastivo-imparare-per-confronto-pull-push">L’addestramento contrastivo: imparare per confronto (<em>pull &amp; push</em>)</a></li>
   <li><a href="#classificazione-zero-shot-e-interpretazione-dei-punteggi" id="toc-classificazione-zero-shot-e-interpretazione-dei-punteggi" class="nav-link" data-scroll-target="#classificazione-zero-shot-e-interpretazione-dei-punteggi">Classificazione zero-shot e interpretazione dei punteggi</a></li>
   </ul></li>
   <li><a href="#sec-ai-vae-codec" id="toc-sec-ai-vae-codec" class="nav-link" data-scroll-target="#sec-ai-vae-codec"><span class="header-section-number">5.6</span> Comprimere e ricostruire: autoencoder, VAE e codec</a>
@@ -328,8 +335,8 @@ window.Quarto = {
   <li><a href="#organizzazione-di-una-sessione-riproducibile-in-60-minuti" id="toc-organizzazione-di-una-sessione-riproducibile-in-60-minuti" class="nav-link" data-scroll-target="#organizzazione-di-una-sessione-riproducibile-in-60-minuti">Organizzazione di una sessione riproducibile in 60 minuti</a></li>
   </ul></li>
   <li><a href="#sec-ai-domande" id="toc-sec-ai-domande" class="nav-link" data-scroll-target="#sec-ai-domande"><span class="header-section-number">5.12</span> Domande di autocomprensione</a></li>
-  <li><a href="#sec-slide-lezione-5" id="toc-sec-slide-lezione-5" class="nav-link" data-scroll-target="#sec-slide-lezione-5"><span class="header-section-number">5.13</span> Slide della lezione</a></li>
-  <li><a href="#sec-cheatsheet-lezione-5" id="toc-sec-cheatsheet-lezione-5" class="nav-link" data-scroll-target="#sec-cheatsheet-lezione-5"><span class="header-section-number">5.14</span> Cheatsheet della lezione</a></li>
+  <li><a href="#sec-cheatsheet-lezione-5" id="toc-sec-cheatsheet-lezione-5" class="nav-link" data-scroll-target="#sec-cheatsheet-lezione-5"><span class="header-section-number">5.13</span> Cheatsheet della lezione</a></li>
+  <li><a href="#sec-slide-lezione-5" id="toc-sec-slide-lezione-5" class="nav-link" data-scroll-target="#sec-slide-lezione-5"><span class="header-section-number">5.14</span> Slide della lezione</a></li>
   </ul>
 </nav>
     </div>
@@ -423,12 +430,12 @@ window.Quarto = {
 <td>Venti quesiti a risposta aperta nello stile della prova d’esame</td>
 </tr>
 <tr class="odd">
-<td><a href="#sec-slide-lezione-5">5.13 Slide della lezione</a></td>
-<td>Presentazione interattiva integrata e apertura a schermo intero</td>
+<td><a href="#sec-cheatsheet-lezione-5">5.13 Cheatsheet della lezione</a></td>
+<td>Formulario rapido di Embedding/CLAP, VAE/Codec, Generazione e API <code>audiolab</code></td>
 </tr>
 <tr class="even">
-<td><a href="#sec-cheatsheet-lezione-5">5.14 Cheatsheet della lezione</a></td>
-<td>Formulario rapido di Embedding/CLAP, VAE/Codec, Generazione e API <code>audiolab</code></td>
+<td><a href="#sec-slide-lezione-5">5.14 Slide della lezione</a></td>
+<td>Presentazione interattiva integrata e apertura a schermo intero</td>
 </tr>
 </tbody>
 </table>
@@ -572,7 +579,21 @@ window.Quarto = {
 <li><strong>Ramo testuale</strong>: trasforma i token della frase in un embedding testuale <span class="math inline">\(\mathbf{e}_t \in \mathbb{R}^{512}\)</span>.</li>
 </ul>
 <p><img src="images/CLAP.png" class="img-fluid"></p>
-<p>Durante l’<strong>addestramento contrastivo</strong> su centinaia di migliaia di coppie <code>(audio, didascalia)</code>, il modello impara ad avvicinare ogni registrazione alla propria descrizione e ad allontanarla dalle descrizioni degli altri suoni del gruppo.</p>
+<section id="laddestramento-contrastivo-imparare-per-confronto-pull-push" class="level3">
+<h3 class="anchored" data-anchor-id="laddestramento-contrastivo-imparare-per-confronto-pull-push">L’addestramento contrastivo: imparare per confronto (<em>pull &amp; push</em>)</h3>
+<p>Come fanno due reti così diverse — uno Swin Transformer che legge spettrogrammi e un Transformer RoBERTa che legge parole — ad allineare i propri spazi vettoriali senza che nessuno abbia mai fissato a mano le coordinate dei concetti? La risposta è l’<strong>addestramento contrastivo</strong> (<em>Contrastive Learning</em>), illustrato nello schema seguente:</p>
+<p><img src="images/fig-contrastive-clap.png" class="img-fluid"></p>
+<p>Ad ogni passo di addestramento su centinaia di migliaia di coppie <code>(audio, didascalia)</code>:</p>
+<ol type="1">
+<li><strong>Costruzione del batch e della matrice <span class="math inline">\(N \times N\)</span></strong>: si estraggono <span class="math inline">\(N\)</span> coppie vere <span class="math inline">\((a_1, t_1), \dots, (a_N, t_N)\)</span> (ad esempio: parlato, chitarra, abbaio con le rispettive descrizioni). I due encoder producono <span class="math inline">\(N\)</span> vettori audio unitari <span class="math inline">\(\mathbf{e}_{a,i}\)</span> e <span class="math inline">\(N\)</span> vettori testuali unitari <span class="math inline">\(\mathbf{e}_{t,j}\)</span>, e si calcola la <strong>matrice <span class="math inline">\(N \times N\)</span> di tutte le similarità incrociate</strong> <span class="math inline">\(S_{ij} = \mathbf{e}_{a,i} \cdot \mathbf{e}_{t,j}\)</span>.</li>
+<li><strong>Diagonale positiva contro fuori-diagonale negativa</strong>:
+<ul>
+<li>i <strong><span class="math inline">\(N\)</span> termini sulla diagonale (<span class="math inline">\(i = j\)</span>)</strong> sono le <strong>coppie positive</strong> (ciascun audio con la <em>propria</em> descrizione): la rete deve <strong>massimizzarli</strong> (<span class="math inline">\(S_{ii} \to +1\)</span>), esercitando una forza di <strong>attrazione (<em>pull</em>)</strong> che riduce l’angolo tra <span class="math inline">\(\mathbf{e}_{a,i}\)</span> ed <span class="math inline">\(\mathbf{e}_{t,i}\)</span>;</li>
+<li>gli <strong><span class="math inline">\(N(N - 1)\)</span> termini fuori diagonale (<span class="math inline">\(i \neq j\)</span>)</strong> sono le <strong>coppie negative</strong> (ciascun audio abbinato alle descrizioni <em>sbagliate</em> presenti nel batch): la rete deve <strong>minimizzarli</strong> (<span class="math inline">\(S_{ij} \to 0\)</span>), esercitando una forza di <strong>repulsione (<em>push</em>)</strong> tra concetti differenti.</li>
+</ul></li>
+<li><strong>Perché il contrasto impedisce il collasso</strong>: se chiedessimo alla rete soltanto di avvicinare <span class="math inline">\(\mathbf{e}_{a,i}\)</span> a <span class="math inline">\(\mathbf{e}_{t,i}\)</span>, essa troverebbe subito una soluzione banale e inutile: proiettare <strong>tutti i suoni e tutte le frasi nello stesso identico punto</strong> (similarità <span class="math inline">\(+1\)</span> ovunque, detta <em>collasso della rappresentazione</em>). La funzione di costo contrastiva (<em>InfoNCE</em> simmetrica su righe e colonne, con parametro di temperatura <span class="math inline">\(\tau\)</span>), <span class="math display">\[\mathcal{L}_{a\to t} = -\frac{1}{N}\sum_{i=1}^{N}\log\frac{\exp(\mathbf{e}_{a,i}\cdot\mathbf{e}_{t,i}/\tau)}{\sum_{j=1}^{N}\exp(\mathbf{e}_{a,i}\cdot\mathbf{e}_{t,j}/\tau)},\]</span> premia invece l’avvicinamento della coppia vera <span class="math inline">\(i=j\)</span> <strong>solo in rapporto (per contrasto)</strong> alle <span class="math inline">\(N-1\)</span> alternative errate <span class="math inline">\(i \neq j\)</span>, costringendo ogni famiglia di suoni a conquistare una direzione ben distinta sulla sfera a <span class="math inline">\(512\)</span> dimensioni.</li>
+</ol>
+</section>
 <section id="classificazione-zero-shot-e-interpretazione-dei-punteggi" class="level3">
 <h3 class="anchored" data-anchor-id="classificazione-zero-shot-e-interpretazione-dei-punteggi">Classificazione zero-shot e interpretazione dei punteggi</h3>
 <p>In fase di utilizzo (<em>inferenza</em>) i pesi di CLAP restano fissi. Forniamo un file audio e un elenco di frasi candidate (ad esempio <code>"The sound of a dog barking."</code>, <code>"The sound of a guitar playing a note."</code>, <code>"The sound of a person speaking."</code>): il modello calcola la similarità coseno fra l’embedding dell’audio e ciascuna frase, ordinandole per compatibilità.</p>
@@ -582,67 +603,203 @@ window.Quarto = {
 <li><strong>Se manca la descrizione corretta, vince comunque la meno lontana</strong>: il massimo relativo non certifica che la frase sia vera in assoluto.</li>
 <li><strong>Anche applicando una <code>softmax</code> ai punteggi, il risultato dipende dall’insieme delle frasi candidate</strong>: togliere o riformulare un’alternativa cambia tutti i numeri.</li>
 </ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Demo 1 — Una matrice audio-testo da CLAP reale">
+<div class="callout callout-style-default callout-note callout-titled" title="Demo 1 — Calcolo degli embedding CLAP dai pesi locali e matrice audio-testo">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Demo 1 — Una matrice audio-testo da CLAP reale
+<span class="screen-reader-only">Nota</span>Demo 1 — Calcolo degli embedding CLAP dai pesi locali e matrice audio-testo
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Usiamo gli embedding precalcolati con il checkpoint <code>laion/clap-htsat-unfused</code> (<code>al.CLAP_MODEL_ID</code>) su tre suoni reali del corso (parlato, nota di chitarra, abbaio) e quattro descrizioni candidate (<code>al.PHRASES</code>).</p>
+<p>I pesi del checkpoint <strong><code>laion/clap-htsat-unfused</code></strong> (<code>pytorch_model.bin</code>, configurazione log-Mel a <span class="math inline">\(48\,\text{kHz}\)</span> e vocabolario BPE di RoBERTa) sono salvati localmente nella cartella <strong><code>lab-2026/materiali/05-clap/clap-htsat-unfused</code></strong> (scaricabili con <code>al.download_clap_model()</code>). Importiamo esplicitamente i pesi da questa cartella con <code>al.compute_clap_embeddings(..., model_dir=cartella_pesi_clap)</code>: il ramo audio (<strong>HTS-AT / Swin Transformer</strong>) codifica le forme d’onda dei tre file audio nella matrice <span class="math inline">\(A \in \mathbb{R}^{3\times 512}\)</span>, il ramo testuale (<strong>RoBERTa</strong>) codifica le quattro frasi <code>al.PHRASES</code> nella matrice <span class="math inline">\(T \in \mathbb{R}^{4\times 512}\)</span>, e il prodotto <span class="math inline">\(S = A T^\top\)</span> fornisce la matrice delle similarità coseno.</p>
 <div id="cell-ai5-clap" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"lab-2026/materiali/05-clap"</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>meta_clap <span class="op">=</span> json.loads((base <span class="op">/</span> <span class="st">"provenienza.json"</span>).read_text())</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> np.load(base <span class="op">/</span> <span class="st">"embedding.npz"</span>) <span class="im">as</span> archivio:</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    audio_emb <span class="op">=</span> archivio[<span class="st">"audio"</span>]</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    testo_emb <span class="op">=</span> archivio[<span class="st">"testo"</span>]</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>audio_emb <span class="op">=</span> audio_emb <span class="op">/</span> np.linalg.norm(audio_emb, axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>testo_emb <span class="op">=</span> testo_emb <span class="op">/</span> np.linalg.norm(testo_emb, axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> audio_emb <span class="op">@</span> testo_emb.T</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Modello:"</span>, meta_clap[<span class="st">"model_id"</span>], <span class="st">"revisione:"</span>, meta_clap[<span class="st">"revision"</span>][:<span class="dv">10</span>])</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">8.5</span>, <span class="fl">3.3</span>))</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> ax.imshow(sim, cmap<span class="op">=</span><span class="st">"Blues"</span>, vmin<span class="op">=-</span><span class="fl">0.1</span>, vmax<span class="op">=</span><span class="fl">0.75</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">4</span>), [<span class="st">"Parlato"</span>, <span class="st">"Chitarra"</span>, <span class="st">"Abbaio"</span>, <span class="st">"Sirena"</span>])</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(<span class="bu">range</span>(<span class="dv">3</span>), [<span class="st">"Clip di parlato"</span>, <span class="st">"Nota di chitarra"</span>, <span class="st">"Abbaio"</span>])</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        ax.text(j, i, <span class="ss">f"</span><span class="sc">{</span>sim[i,j]<span class="sc">:.2f}</span><span class="ss">"</span>, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>,</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                color<span class="op">=</span><span class="st">"white"</span> <span class="cf">if</span> sim[i,j] <span class="op">&gt;</span> <span class="fl">0.42</span> <span class="cf">else</span> <span class="st">"black"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span> <span class="cf">if</span> i <span class="op">==</span> j <span class="cf">else</span> <span class="st">"normal"</span>)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"Descrizione candidata"</span>, ylabel<span class="op">=</span><span class="st">"Audio"</span>)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im, ax<span class="op">=</span>ax, label<span class="op">=</span><span class="st">"Similarità coseno"</span>)</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, percorso <span class="kw">in</span> <span class="bu">enumerate</span>(meta_clap[<span class="st">"files"</span>]):</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(Path(percorso).name, <span class="st">"→"</span>, meta_clap[<span class="st">"frasi"</span>][sim[i].argmax()])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cartella_pesi_clap <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"lab-2026/materiali/05-clap/clap-htsat-unfused"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>al.download_clap_model(cartella_pesi_clap)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>files_clap <span class="op">=</span> [</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    ROOT <span class="op">/</span> <span class="st">"audio-file/speech1.wav"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    ROOT <span class="op">/</span> <span class="st">"audio-file/Guitar_C4.wav"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    ROOT <span class="op">/</span> <span class="st">"datasets/UrbanSound8K/audio/fold5/100032-3-0-0.mp3"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>frasi_clap <span class="op">=</span> <span class="bu">list</span>(al.PHRASES)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>audio_emb, testo_emb <span class="op">=</span> al.compute_clap_embeddings(</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    files_clap, frasi_clap, model_dir<span class="op">=</span>cartella_pesi_clap</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> audio_emb <span class="op">@</span> testo_emb.T</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Cartella pesi CLAP:"</span>, cartella_pesi_clap.relative_to(ROOT))</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Embedding estratti -&gt; Audio: </span><span class="sc">{</span>audio_emb<span class="sc">.</span>shape<span class="sc">}</span><span class="ss"> | Testo: </span><span class="sc">{</span>testo_emb<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(files_clap)):</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    riga <span class="op">=</span> sim[i]</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    j_max <span class="op">=</span> np.argmax(riga)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    nome_audio <span class="op">=</span> files_clap[i].name</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    frase_scelta <span class="op">=</span> frasi_clap[j_max]</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    punteggio <span class="op">=</span> <span class="bu">round</span>(<span class="bu">float</span>(riga[j_max]), <span class="dv">3</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nome_audio, <span class="st">"-&gt;"</span>, frase_scelta, <span class="st">"| similarità:"</span>, punteggio)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">--- Confronti fuori diagonale (coppie non corrispondenti, j != i) ---"</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(files_clap)):</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    nome_audio <span class="op">=</span> files_clap[i].name</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(frasi_clap)):</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> j <span class="op">!=</span> i:</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>            frase_errata <span class="op">=</span> frasi_clap[j]</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>            punteggio <span class="op">=</span> <span class="bu">round</span>(<span class="bu">float</span>(sim[i, j]), <span class="dv">3</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(nome_audio, <span class="st">"vs"</span>, frase_errata, <span class="st">"| similarità:"</span>, punteggio)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>al.plot_similarity(sim, files_clap, frasi_clap)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Modello: laion/clap-htsat-unfused revisione: 8fa0f1c6d0</code></pre>
+<pre><code>Cartella pesi CLAP: lab-2026/materiali/05-clap/clap-htsat-unfused
+Embedding estratti -&gt; Audio: (3, 512) | Testo: (4, 512)
+speech1.wav -&gt; The sound of a person speaking. | similarità: 0.396
+Guitar_C4.wav -&gt; The sound of a guitar playing a note. | similarità: 0.506
+100032-3-0-0.mp3 -&gt; The sound of a dog barking. | similarità: 0.685
+
+--- Confronti fuori diagonale (coppie non corrispondenti, j != i) ---
+speech1.wav vs The sound of a guitar playing a note. | similarità: -0.052
+speech1.wav vs The sound of a dog barking. | similarità: -0.036
+speech1.wav vs The sound of a siren. | similarità: 0.1
+Guitar_C4.wav vs The sound of a person speaking. | similarità: 0.082
+Guitar_C4.wav vs The sound of a dog barking. | similarità: 0.126
+Guitar_C4.wav vs The sound of a siren. | similarità: 0.049
+100032-3-0-0.mp3 vs The sound of a person speaking. | similarità: 0.277
+100032-3-0-0.mp3 vs The sound of a guitar playing a note. | similarità: 0.226
+100032-3-0-0.mp3 vs The sound of a siren. | similarità: 0.171</code></pre>
 </div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="05-ai-moderna-per-il-suono_files/figure-html/ai5-clap-output-2.png" id="ai5-clap" width="586" height="304" class="figure-img"></p>
-</figure>
+<div id="ai5-clap" class="cell-output cell-output-display">
+<div style="height:360px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="7285fe74-b521-47b8-8080-4e143fc7e579" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("7285fe74-b521-47b8-8080-4e143fc7e579")) {                    Plotly.newPlot(                        "7285fe74-b521-47b8-8080-4e143fc7e579",                        [{"colorbar":{"title":{"text":"Coseno"}},"colorscale":[[0.0,"rgb(247,251,255)"],[0.125,"rgb(222,235,247)"],[0.25,"rgb(198,219,239)"],[0.375,"rgb(158,202,225)"],[0.5,"rgb(107,174,214)"],[0.625,"rgb(66,146,198)"],[0.75,"rgb(33,113,181)"],[0.875,"rgb(8,81,156)"],[1.0,"rgb(8,48,107)"]],"hovertemplate":"Audio: %{y}\u003cbr\u003eTesto: %{x}\u003cbr\u003eSimilarità: %{z:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","text":[["\u003cb\u003e0.396\u003c\u002fb\u003e","-0.052","-0.036","0.100"],["0.082","\u003cb\u003e0.506\u003c\u002fb\u003e","0.126","0.049"],["0.277","0.226","\u003cb\u003e0.685\u003c\u002fb\u003e","0.171"]],"texttemplate":"%{text}","x":["The sound of a person speaking.","The sound of a guitar playing a note.","The sound of a dog barking.","The sound of a siren."],"y":["speech1.wav","Guitar_C4.wav","100032-3-0-0.mp3"],"z":{"dtype":"f8","bdata":"AAAAACxS2T8AAAAAnIOqvwAAAMCDeKK\u002fAAAAgMC1uT8AAACAHwm1PwAAAOCpNOA\u002fAAAAQOQnwD8AAABAdySpPwAAAABOwdE\u002fAAAAwIf7zD8AAACAGOjlPwAAAAC518U\u002f","shape":"3, 4"},"type":"heatmap"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":140,"r":30,"t":55,"b":70},"yaxis":{"title":{"text":"File audio"},"autorange":"reversed"},"title":{"text":"Matrice di similarità coseno"},"xaxis":{"title":{"text":"Descrizione testuale candidata"}},"height":360},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('7285fe74-b521-47b8-8080-4e143fc7e579');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
 </div>
 </div>
-<div class="cell-output cell-output-stdout">
-<pre><code>speech1.wav → The sound of a person speaking.
-Guitar_C4.wav → The sound of a guitar playing a note.
-100032-3-0-0.mp3 → The sound of a dog barking.</code></pre>
+<p>Nel <strong>Laboratorio (Esercizio 1)</strong> ripeteremo la stessa procedura su un nuovo gruppo di quattro file audio predisposti nella cartella <code>lab-2026/materiali/05-clap/audio-esercizio</code> (<code>01_campana.mp3</code>, <code>02_violino.wav</code>, <code>03_sirena.wav</code>, <code>04_clacson.wav</code>).</p>
 </div>
 </div>
-<p>Nel <strong>Laboratorio (Esercizio 1)</strong> verificheremo che cosa succede quando rimuoviamo dall’elenco la descrizione corretta dell’abbaio.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Vademecum per gli studenti — Come installare, scaricare da Hugging Face e usare CLAP sul proprio PC">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Vademecum per gli studenti — Come installare, scaricare da Hugging Face e usare CLAP sul proprio PC
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Per eseguire <strong>CLAP</strong> (<code>laion/clap-htsat-unfused</code>, ospitato su <a href="https://huggingface.co/laion/clap-htsat-unfused">Hugging Face</a>) dal vivo sul tuo computer bastano <strong>3 passaggi</strong> (da fare una sola volta con connessione a Internet attiva; dopo il primo download il modello resta salvato nella cartella locale <strong><code>lab-2026/materiali/05-clap/clap-htsat-unfused</code></strong> e funziona anche <strong>offline</strong>).</p>
+<section id="passo-1-attivare-lambiente-virtuale-.venv-del-corso" class="level3">
+<h3 class="anchored" data-anchor-id="passo-1-attivare-lambiente-virtuale-.venv-del-corso">Passo 1 — Attivare l’ambiente virtuale <code>.venv</code> del corso</h3>
+<p>Apri il terminale nella cartella principale del progetto (<code>InfoMM-local</code>) e attiva l’ambiente virtuale <code>.venv</code>:</p>
+<ul>
+<li><p><strong>macOS / Linux:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>Windows (PowerShell):</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">venv</span>\Scripts\Activate<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ul>
+<p>Verifica che all’inizio della riga del terminale compaia <code>(.venv)</code>.</p>
+</section>
+<section id="passo-2-installare-la-libreria-transformers-di-hugging-face" class="level3">
+<h3 class="anchored" data-anchor-id="passo-2-installare-la-libreria-transformers-di-hugging-face">Passo 2 — Installare la libreria <code>transformers</code> di Hugging Face</h3>
+<p>Se hai già installato i pacchetti del corso (<code>python -m pip install -r lab-2026/requirements.txt</code>), disponi già di <code>torch</code>, <code>librosa</code> e <code>soundfile</code>. Ti basta aggiungere <strong><code>transformers</code></strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install transformers</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>(Questo comando installa automaticamente anche <code>huggingface-hub</code>, <code>tokenizers</code>, <code>safetensors</code> e <code>tqdm</code>).</em></p>
+</section>
+<section id="passo-3-scaricare-i-pesi-del-modello-clap-615-mb-nella-cartella-lab-2026materiali05-clapclap-htsat-unfused" class="level3">
+<h3 class="anchored" data-anchor-id="passo-3-scaricare-i-pesi-del-modello-clap-615-mb-nella-cartella-lab-2026materiali05-clapclap-htsat-unfused">Passo 3 — Scaricare i pesi del modello CLAP (~615 MB) nella cartella <code>lab-2026/materiali/05-clap/clap-htsat-unfused</code></h3>
+<p>Con una sola istruzione Python puoi scaricare da Hugging Face tutti i file del checkpoint direttamente nella cartella locale del progetto:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"import audiolab as al; print(al.download_clap_model())"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Dove vengono salvati i pesi?</strong> Direttamente dentro la cartella del progetto:</p>
+<pre class="text"><code>lab-2026/materiali/05-clap/clap-htsat-unfused/
+├── config.json
+├── preprocessor_config.json
+├── pytorch_model.bin         (~615 MB: pesi di HTS-AT + RoBERTa + proiezioni)
+├── tokenizer.json
+├── tokenizer_config.json
+├── special_tokens_map.json
+├── vocab.json
+└── merges.txt</code></pre>
+<p>Il download avviene <strong>solo la prima volta</strong>: se i file sono già presenti nella cartella, <code>al.download_clap_model()</code> non scarica nulla e restituisce subito il percorso locale.</p>
+</section>
+<section id="passo-4-importare-esplicitamente-i-pesi-dalla-cartella-locale-e-calcolare-gli-embedding" class="level3">
+<h3 class="anchored" data-anchor-id="passo-4-importare-esplicitamente-i-pesi-dalla-cartella-locale-e-calcolare-gli-embedding">Passo 4 — Importare esplicitamente i pesi dalla cartella locale e calcolare gli embedding</h3>
+<ul>
+<li><p><strong>Con <code>audiolab</code> (nel notebook):</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>cartella_pesi_clap <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"lab-2026/materiali/05-clap/clap-htsat-unfused"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>al.download_clap_model(cartella_pesi_clap)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>audio_emb, testo_emb <span class="op">=</span> al.compute_clap_embeddings(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    files_clap, frasi_clap, model_dir<span class="op">=</span>cartella_pesi_clap</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> audio_emb <span class="op">@</span> testo_emb.T</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>al.plot_similarity(sim, files_clap, frasi_clap)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>Direttamente con <code>transformers</code> puntando alla cartella locale:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> librosa, numpy <span class="im">as</span> np, torch</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> ClapModel, ClapProcessor</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>cartella_pesi_clap <span class="op">=</span> <span class="st">"lab-2026/materiali/05-clap/clap-htsat-unfused"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>processor <span class="op">=</span> ClapProcessor.from_pretrained(cartella_pesi_clap, local_files_only<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> ClapModel.from_pretrained(cartella_pesi_clap, local_files_only<span class="op">=</span><span class="va">True</span>, weights_only<span class="op">=</span><span class="va">True</span>).<span class="bu">eval</span>()</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>y, sr <span class="op">=</span> librosa.load(<span class="st">"audio-file/Guitar_C4.wav"</span>, sr<span class="op">=</span><span class="dv">48000</span>, mono<span class="op">=</span><span class="va">True</span>, duration<span class="op">=</span><span class="fl">5.0</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>frasi <span class="op">=</span> [<span class="st">"The sound of a person speaking."</span>, <span class="st">"The sound of a guitar playing a note."</span>]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> processor(audios<span class="op">=</span>[y], text<span class="op">=</span>frasi, sampling_rate<span class="op">=</span><span class="dv">48000</span>, padding<span class="op">=</span><span class="va">True</span>, return_tensors<span class="op">=</span><span class="st">"pt"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    outputs <span class="op">=</span> model(<span class="op">**</span>inputs)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>e_audio <span class="op">=</span> outputs.audio_embeds.numpy()</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>e_testo <span class="op">=</span> outputs.text_embeds.numpy()</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>e_audio <span class="op">/=</span> np.linalg.norm(e_audio, axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>e_testo <span class="op">/=</span> np.linalg.norm(e_testo, axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Similarità coseno:"</span>, np.<span class="bu">round</span>(e_audio <span class="op">@</span> e_testo.T, <span class="dv">3</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ul>
+</section>
+<section id="risoluzione-dei-problemi-più-comuni" class="level3">
+<h3 class="anchored" data-anchor-id="risoluzione-dei-problemi-più-comuni">Risoluzione dei problemi più comuni</h3>
+<ol type="1">
+<li><strong><code>ModuleNotFoundError: No module named 'transformers'</code> dentro Jupyter / VS Code:</strong> hai installato <code>transformers</code> in un Python diverso da quello del notebook. Attiva <code>.venv</code>, lancia <code>python -m pip install transformers</code> e clicca su <strong>Restart Kernel</strong>.</li>
+<li><strong>Liberare i 615 MB a fine corso:</strong> basta cancellare la sottocartella <code>lab-2026/materiali/05-clap/clap-htsat-unfused</code>.</li>
+</ol>
+</section>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Approfondimento facoltativo — Il Transformer e la Self-Attention per l'audio">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -651,7 +808,7 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Dentro quasi tutti i modelli audio moderni — dagli encoder di <strong>CLAP</strong> (Swin Transformer / HTS-AT per l’audio e RoBERTa per il testo) fino a <strong>Whisper</strong> e <strong>MusicGen</strong> — batte la stessa architettura: il <strong>Transformer</strong>. Vediamo in modo intuitivo come funziona, senza perdersi nei dettagli algebrici.</p>
 <section id="perché-superare-le-reti-ricorrenti" class="level3">
@@ -720,6 +877,44 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 </div>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Approfondimento facoltativo — RoBERTa: come il ramo testuale di CLAP trasforma una frase in un vettore">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Approfondimento facoltativo — RoBERTa: come il ramo testuale di CLAP trasforma una frase in un vettore
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Abbiamo visto come il ramo audio di CLAP trasformi uno spettrogramma log-Mel in un vettore <span class="math inline">\(\mathbf{e}_a \in \mathbb{R}^{512}\)</span>. Ma come fa il <strong>ramo testuale</strong> a trasformare una descrizione in linguaggio naturale (di lunghezza variabile) in un vettore <span class="math inline">\(\mathbf{e}_t \in \mathbb{R}^{512}\)</span> direttamente confrontabile con il suono? Il componente incaricato di questa traduzione è <strong>RoBERTa</strong> (<em>Robustly Optimized BERT Approach</em>).</p>
+<p><img src="images/fig-roberta-clap.png" class="img-fluid"></p>
+<section id="che-cosè-roberta" class="level3">
+<h3 class="anchored" data-anchor-id="che-cosè-roberta">1. Che cos’è RoBERTa?</h3>
+<p>RoBERTa è un modello linguistico basato su un <strong>Transformer Encoder bidirezionale</strong> (12 strati nel modello base), pre-addestrato in modo auto-supervisionato su miliardi di frasi tramite <em>Masked Language Modeling</em>: durante il pre-addestramento alcune parole della frase vengono nascoste e la rete impara a indovinarle leggendo contemporaneamente tutto il contesto a sinistra e a destra. In questo modo il modello acquisisce una rappresentazione profonda della sintassi, dei sinonimi e delle relazioni semantiche prima ancora di essere collegato all’audio.</p>
+</section>
+<section id="i-quattro-passaggi-dalla-frase-allembedding-mathbfe_t-in-mathbbr512" class="level3">
+<h3 class="anchored" data-anchor-id="i-quattro-passaggi-dalla-frase-allembedding-mathbfe_t-in-mathbbr512">2. I quattro passaggi dalla frase all’embedding <span class="math inline">\(\mathbf{e}_t \in \mathbb{R}^{512}\)</span></h3>
+<ol type="1">
+<li><strong>Tokenizzazione (Byte-Pair Encoding, BPE)</strong>: la frase candidata (ad esempio <code>"The sound of a dog barking"</code>) viene spezzata in unità elementari (<em>token</em>) racchiuse tra un simbolo speciale di inizio <code>&lt;s&gt;</code> (che funge da raccoglitore dell’intera frase, analogo al token <code>[CLS]</code> di BERT) e un simbolo di chiusura <code>&lt;/s&gt;</code>.</li>
+<li><strong>Self-Attention bidirezionale (12 strati Transformer)</strong>: a ogni strato, ciascun token aggiorna la propria rappresentazione scambiando informazione con <strong>tutti gli altri token della frase</strong> in entrambe le direzioni (destra <span class="math inline">\(\leftrightarrow\)</span> sinistra). Così il verbo <code>"barking"</code> si collega al soggetto <code>"dog"</code> e al contesto acustico <code>"sound"</code>, mentre il token iniziale <code>&lt;s&gt;</code> aggrega progressivamente il significato globale della frase in un unico vettore contestuale <span class="math inline">\(\mathbf{h}_{\langle s\rangle} \in \mathbb{R}^{768}\)</span>.</li>
+<li><strong>Proiezione CLAP e normalizzazione <span class="math inline">\(\ell_2\)</span></strong>: una testa <em>Multilayer Perceptron</em> (MLP a due strati con attivazione non lineare) proietta il vettore della frase da <span class="math inline">\(768\)</span> a <span class="math inline">\(512\)</span> dimensioni — la stessa dimensione prodotta dal ramo audio HTS-AT / Swin Transformer — e la normalizzazione <span class="math inline">\(\mathbf{e}_t = \mathbf{v}/\|\mathbf{v}\|_2\)</span> lo porta a norma unitaria.</li>
+<li><strong>Allineamento nello spazio comune</strong>: poiché sia <span class="math inline">\(\mathbf{e}_a\)</span> sia <span class="math inline">\(\mathbf{e}_t\)</span> hanno norma unitaria in <span class="math inline">\(\mathbb{R}^{512}\)</span>, la loro similarità coseno coincide con il prodotto scalare <span class="math inline">\(s(\mathbf{e}_a, \mathbf{e}_t) = \mathbf{e}_a \cdot \mathbf{e}_t\)</span>.</li>
+</ol>
+</section>
+<section id="perché-roberta-è-decisivo-per-clap-e-per-audioldm" class="level3">
+<h3 class="anchored" data-anchor-id="perché-roberta-è-decisivo-per-clap-e-per-audioldm">3. Perché RoBERTa è decisivo per CLAP e per AudioLDM?</h3>
+<p>Se rappresentassimo il testo semplicemente contando le parole presenti (<em>bag-of-words</em>), il sistema non coglierebbe la differenza tra <em>“il suono di un cane che abbaia in una stanza riverberante”</em> e <em>“una voce asciutta senza riverbero”</em>, né capirebbe che <em>“acoustic guitar chord”</em> e <em>“plucked string instrument”</em> descrivono timbri affini. Grazie alla lettura contestuale di RoBERTa combinata con l’addestramento contrastivo di CLAP:</p>
+<ul>
+<li><strong>parafrasi e sinonimi</strong> con lo stesso significato acustico vengono mappati in vettori <span class="math inline">\(\mathbf{e}_t\)</span> vicini nello spazio a 512 dimensioni;</li>
+<li><strong>modificatori acustici e spaziali</strong> (<em>“dry room”</em>, <em>“reverberant hall”</em>, <em>“distant”</em>, <em>“single”</em>) spostano la direzione del vettore <span class="math inline">\(\mathbf{e}_t\)</span> in modo coerente, permettendo non solo la <strong>ricerca e classificazione zero-shot</strong>, ma anche il <strong>condizionamento testuale</strong> dei generatori a diffusione come <strong>AudioLDM</strong>.</li>
+</ul>
+</section>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-ai-vae-codec" class="level2" data-number="5.6">
@@ -750,7 +945,7 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 <p><img src="images/EnCodec.png" class="img-fluid"></p>
 <p>Sostituire vettori continui con indici discreti (<em>token</em>) comporta due grandi vantaggi: permette di trasmettere l’audio a bassissimo bitrate e trasforma il suono in una <strong>sequenza di simboli interi</strong>, esattamente come le parole di un testo, su cui possiamo poi addestrare un modello linguistico (come vedremo subito con MusicGen).</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Approfondimento facoltativo — Come funzionano Autoencoder, VAE e quantizzazione (RVQ)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -759,7 +954,7 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Guardiamo più da vicino le tre idee chiave che distinguono autoencoder, VAE e codec neurali:</p>
 <ol type="1">
@@ -770,19 +965,19 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 <div id="cell-ai5-codebook" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>codebook <span class="op">=</span> np.array([[<span class="op">-</span><span class="fl">1.</span>, <span class="op">-</span><span class="fl">1.</span>], [<span class="op">-</span><span class="fl">1.</span>, <span class="fl">1.</span>], [<span class="fl">1.</span>, <span class="op">-</span><span class="fl">1.</span>], [<span class="fl">1.</span>, <span class="fl">1.</span>]])</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>vettori <span class="op">=</span> np.array([[<span class="op">-</span><span class="fl">.8</span>, <span class="op">-</span><span class="fl">.4</span>], [<span class="op">-</span><span class="fl">.5</span>, <span class="fl">.9</span>], [<span class="fl">.7</span>, <span class="op">-</span><span class="fl">.8</span>], [<span class="fl">.4</span>, <span class="fl">.5</span>]])</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>indici <span class="op">=</span> ((vettori[:, <span class="va">None</span>, :] <span class="op">-</span> codebook[<span class="va">None</span>, :, :])<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(<span class="dv">2</span>).argmin(<span class="dv">1</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.8</span>, <span class="fl">3.6</span>))</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>codebook.T, marker<span class="op">=</span><span class="st">"s"</span>, s<span class="op">=</span><span class="dv">100</span>, label<span class="op">=</span><span class="st">"Voci del dizionario (codebook)"</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>vettori.T, s<span class="op">=</span><span class="dv">45</span>, label<span class="op">=</span><span class="st">"Vettori latenti continui"</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k, punto <span class="kw">in</span> <span class="bu">enumerate</span>(codebook):</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="ss">f"token </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>, punto, xytext<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> punto, k <span class="kw">in</span> <span class="bu">zip</span>(vettori, indici):</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="st">""</span>, xy<span class="op">=</span>codebook[k], xytext<span class="op">=</span>punto, arrowprops<span class="op">=</span>{<span class="st">"arrowstyle"</span>: <span class="st">"-&gt;"</span>})</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlim<span class="op">=</span>(<span class="op">-</span><span class="fl">1.5</span>, <span class="fl">1.6</span>), ylim<span class="op">=</span>(<span class="op">-</span><span class="fl">1.5</span>, <span class="fl">1.6</span>), xlabel<span class="op">=</span><span class="st">"Coordinata 1"</span>, ylabel<span class="op">=</span><span class="st">"Coordinata 2"</span>)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>ax.legend()<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sequenza di token discreti trasmessa al decoder:"</span>, indici)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>codebook <span class="op">=</span> np.array([[<span class="op">-</span><span class="fl">1.</span>, <span class="op">-</span><span class="fl">1.</span>], [<span class="op">-</span><span class="fl">1.</span>, <span class="fl">1.</span>], [<span class="fl">1.</span>, <span class="op">-</span><span class="fl">1.</span>], [<span class="fl">1.</span>, <span class="fl">1.</span>]])</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>vettori <span class="op">=</span> np.array([[<span class="op">-</span><span class="fl">.8</span>, <span class="op">-</span><span class="fl">.4</span>], [<span class="op">-</span><span class="fl">.5</span>, <span class="fl">.9</span>], [<span class="fl">.7</span>, <span class="op">-</span><span class="fl">.8</span>], [<span class="fl">.4</span>, <span class="fl">.5</span>]])</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>indici <span class="op">=</span> ((vettori[:, <span class="va">None</span>, :] <span class="op">-</span> codebook[<span class="va">None</span>, :, :])<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(<span class="dv">2</span>).argmin(<span class="dv">1</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.8</span>, <span class="fl">3.6</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>codebook.T, marker<span class="op">=</span><span class="st">"s"</span>, s<span class="op">=</span><span class="dv">100</span>, label<span class="op">=</span><span class="st">"Voci del dizionario (codebook)"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>vettori.T, s<span class="op">=</span><span class="dv">45</span>, label<span class="op">=</span><span class="st">"Vettori latenti continui"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k, punto <span class="kw">in</span> <span class="bu">enumerate</span>(codebook):</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="ss">f"token </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>, punto, xytext<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> punto, k <span class="kw">in</span> <span class="bu">zip</span>(vettori, indici):</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="st">""</span>, xy<span class="op">=</span>codebook[k], xytext<span class="op">=</span>punto, arrowprops<span class="op">=</span>{<span class="st">"arrowstyle"</span>: <span class="st">"-&gt;"</span>})</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlim<span class="op">=</span>(<span class="op">-</span><span class="fl">1.5</span>, <span class="fl">1.6</span>), ylim<span class="op">=</span>(<span class="op">-</span><span class="fl">1.5</span>, <span class="fl">1.6</span>), xlabel<span class="op">=</span><span class="st">"Coordinata 1"</span>, ylabel<span class="op">=</span><span class="st">"Coordinata 2"</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>ax.legend()<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sequenza di token discreti trasmessa al decoder:"</span>, indici)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -799,7 +994,7 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled" title="Demo 2 — Un VAE audio al lavoro: ricostruzione e morphing con RAVE">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -808,43 +1003,43 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>La demo usa i materiali reali prodotti con <strong>RAVE</strong> (<code>voice-multi</code>, addestrato su voci parlate e cantate a <span class="math inline">\(48\,\text{kHz}\)</span>), che comprime ogni blocco di <span class="math inline">\(2048\)</span> campioni (<span class="math inline">\(\approx 42{,}7\,\text{ms}\)</span>) in <strong>11 coordinate latenti</strong>.</p>
 <div id="ai5-vae" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"lab-2026/materiali/05-vae"</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> json.loads((base <span class="op">/</span> <span class="st">"provenienza.json"</span>).read_text())</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>voce1, sr <span class="op">=</span> sf.read(base <span class="op">/</span> <span class="st">"voce1.wav"</span>, dtype<span class="op">=</span><span class="st">"float32"</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>ric1, _ <span class="op">=</span> sf.read(base <span class="op">/</span> <span class="st">"voce1_ricostruita.wav"</span>, dtype<span class="op">=</span><span class="st">"float32"</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>coppia <span class="op">=</span> [librosa.feature.melspectrogram(y<span class="op">=</span>y, sr<span class="op">=</span>sr, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, n_mels<span class="op">=</span><span class="dv">80</span>) <span class="cf">for</span> y <span class="kw">in</span> (voce1, ric1)]</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>rif <span class="op">=</span> <span class="bu">max</span>(<span class="bu">float</span>(M.<span class="bu">max</span>()) <span class="cf">for</span> M <span class="kw">in</span> coppia)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.4</span>), constrained_layout<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, M, tit <span class="kw">in</span> <span class="bu">zip</span>(axes, coppia, [<span class="st">"Voce 1 originale"</span>, <span class="st">"Ricostruita con RAVE (da 11 numeri ogni 2048 campioni)"</span>]):</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    im <span class="op">=</span> librosa.display.specshow(librosa.power_to_db(M, ref<span class="op">=</span>rif, top_db<span class="op">=</span><span class="va">None</span>),</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>                                  sr<span class="op">=</span>sr, hop_length<span class="op">=</span><span class="dv">512</span>, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"mel"</span>,</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>                                  ax<span class="op">=</span>ax, vmin<span class="op">=-</span><span class="dv">80</span>, vmax<span class="op">=</span><span class="dv">0</span>, cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    ax.set_title(tit)</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im, ax<span class="op">=</span>axes, label<span class="op">=</span><span class="st">"Potenza [dB]"</span>)</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>morphs <span class="op">=</span> [sf.read(base <span class="op">/</span> <span class="ss">f"morph_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">.wav"</span>, dtype<span class="op">=</span><span class="st">"float32"</span>)[<span class="dv">0</span>] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">9</span>)]</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> [librosa.feature.melspectrogram(y<span class="op">=</span>y, sr<span class="op">=</span>sr, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, n_mels<span class="op">=</span><span class="dv">80</span>) <span class="cf">for</span> y <span class="kw">in</span> morphs]</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>rif <span class="op">=</span> <span class="bu">max</span>(<span class="bu">float</span>(x.<span class="bu">max</span>()) <span class="cf">for</span> x <span class="kw">in</span> M)</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">9</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">2.2</span>), sharey<span class="op">=</span><span class="va">True</span>, constrained_layout<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, (ax, x, a) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(axes, M, meta[<span class="st">"alpha"</span>])):</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    librosa.display.specshow(librosa.power_to_db(x, ref<span class="op">=</span>rif, top_db<span class="op">=</span><span class="va">None</span>),</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>                             sr<span class="op">=</span>sr, hop_length<span class="op">=</span><span class="dv">512</span>, y_axis<span class="op">=</span><span class="st">"mel"</span>, ax<span class="op">=</span>ax,</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>                             vmin<span class="op">=-</span><span class="dv">80</span>, vmax<span class="op">=</span><span class="dv">0</span>, cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> idx <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        ax.set_ylabel(<span class="st">""</span>)</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"α=</span><span class="sc">{</span>a<span class="sc">:.2g}</span><span class="ss">"</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>)</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>z1 <span class="op">=</span> np.load(base <span class="op">/</span> <span class="st">"latenti.npz"</span>)[<span class="st">"voce1"</span>]</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Latenti: </span><span class="sc">{</span>z1<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> numeri ogni blocco da 2048 campioni | modello: </span><span class="sc">{</span>meta[<span class="st">'file'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"lab-2026/materiali/05-vae"</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> json.loads((base <span class="op">/</span> <span class="st">"provenienza.json"</span>).read_text())</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>voce1, sr <span class="op">=</span> sf.read(base <span class="op">/</span> <span class="st">"voce1.wav"</span>, dtype<span class="op">=</span><span class="st">"float32"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>ric1, _ <span class="op">=</span> sf.read(base <span class="op">/</span> <span class="st">"voce1_ricostruita.wav"</span>, dtype<span class="op">=</span><span class="st">"float32"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>coppia <span class="op">=</span> [librosa.feature.melspectrogram(y<span class="op">=</span>y, sr<span class="op">=</span>sr, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, n_mels<span class="op">=</span><span class="dv">80</span>) <span class="cf">for</span> y <span class="kw">in</span> (voce1, ric1)]</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>rif <span class="op">=</span> <span class="bu">max</span>(<span class="bu">float</span>(M.<span class="bu">max</span>()) <span class="cf">for</span> M <span class="kw">in</span> coppia)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.4</span>), constrained_layout<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, M, tit <span class="kw">in</span> <span class="bu">zip</span>(axes, coppia, [<span class="st">"Voce 1 originale"</span>, <span class="st">"Ricostruita con RAVE (da 11 numeri ogni 2048 campioni)"</span>]):</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    im <span class="op">=</span> librosa.display.specshow(librosa.power_to_db(M, ref<span class="op">=</span>rif, top_db<span class="op">=</span><span class="va">None</span>),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>                                  sr<span class="op">=</span>sr, hop_length<span class="op">=</span><span class="dv">512</span>, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"mel"</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>                                  ax<span class="op">=</span>ax, vmin<span class="op">=-</span><span class="dv">80</span>, vmax<span class="op">=</span><span class="dv">0</span>, cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    ax.set_title(tit)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im, ax<span class="op">=</span>axes, label<span class="op">=</span><span class="st">"Potenza [dB]"</span>)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>morphs <span class="op">=</span> [sf.read(base <span class="op">/</span> <span class="ss">f"morph_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">.wav"</span>, dtype<span class="op">=</span><span class="st">"float32"</span>)[<span class="dv">0</span>] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">9</span>)]</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> [librosa.feature.melspectrogram(y<span class="op">=</span>y, sr<span class="op">=</span>sr, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, n_mels<span class="op">=</span><span class="dv">80</span>) <span class="cf">for</span> y <span class="kw">in</span> morphs]</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>rif <span class="op">=</span> <span class="bu">max</span>(<span class="bu">float</span>(x.<span class="bu">max</span>()) <span class="cf">for</span> x <span class="kw">in</span> M)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">9</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">2.2</span>), sharey<span class="op">=</span><span class="va">True</span>, constrained_layout<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, (ax, x, a) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(axes, M, meta[<span class="st">"alpha"</span>])):</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    librosa.display.specshow(librosa.power_to_db(x, ref<span class="op">=</span>rif, top_db<span class="op">=</span><span class="va">None</span>),</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>                             sr<span class="op">=</span>sr, hop_length<span class="op">=</span><span class="dv">512</span>, y_axis<span class="op">=</span><span class="st">"mel"</span>, ax<span class="op">=</span>ax,</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>                             vmin<span class="op">=-</span><span class="dv">80</span>, vmax<span class="op">=</span><span class="dv">0</span>, cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> idx <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>        ax.set_ylabel(<span class="st">""</span>)</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"α=</span><span class="sc">{</span>a<span class="sc">:.2g}</span><span class="ss">"</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>)</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>z1 <span class="op">=</span> np.load(base <span class="op">/</span> <span class="st">"latenti.npz"</span>)[<span class="st">"voce1"</span>]</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Latenti: </span><span class="sc">{</span>z1<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> numeri ogni blocco da 2048 campioni | modello: </span><span class="sc">{</span>meta[<span class="st">'file'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -924,7 +1119,7 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 </div>
 <p>Poiché lavorare direttamente sui campioni della forma d’onda sarebbe lentissimo, modelli come <strong>AudioLDM</strong> eseguono la diffusione nello <strong>spazio latente compresso</strong> di un VAE addestrato su spettrogrammi log-Mel, usando l’embedding di <strong>CLAP</strong> per condizionare la generazione.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Approfondimento facoltativo — Il processo di diffusione passo dopo passo">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -933,7 +1128,7 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Vediamo con una semplice simulazione visiva e due sole formule come lavorano i controlli di un modello di diffusione latente come AudioLDM:</p>
 <ol type="1">
@@ -942,18 +1137,18 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 <div id="cell-ai5-rumore" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">12</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(<span class="dv">640</span>) <span class="op">/</span> <span class="dv">16000</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>pulito <span class="op">=</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">220</span> <span class="op">*</span> t)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>pulito <span class="op">/=</span> pulito.std()</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>rumore <span class="op">=</span> rng.standard_normal(<span class="bu">len</span>(t))</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">4</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">8.8</span>, <span class="fl">4.8</span>), sharex<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, quota <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="fl">0.</span>, <span class="fl">.25</span>, <span class="fl">.75</span>, <span class="fl">1.</span>]):</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    segnale <span class="op">=</span> np.sqrt(<span class="dv">1</span> <span class="op">-</span> quota) <span class="op">*</span> pulito <span class="op">+</span> np.sqrt(quota) <span class="op">*</span> rumore</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    ax.plot(t <span class="op">*</span> <span class="dv">1000</span>, segnale, lw<span class="op">=</span><span class="fl">1.1</span>, color<span class="op">=</span><span class="st">"#1769C2"</span> <span class="cf">if</span> quota <span class="op">&lt;</span> <span class="fl">0.5</span> <span class="cf">else</span> <span class="st">"#B84252"</span>)</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"Quota di rumore q = </span><span class="sc">{</span>quota<span class="sc">:.0%}</span><span class="ss">"</span>, fontsize<span class="op">=</span><span class="dv">10</span>, loc<span class="op">=</span><span class="st">"right"</span>)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="op">-</span><span class="dv">1</span>].set_xlabel(<span class="st">"Tempo dell'audio [ms]"</span>)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">12</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(<span class="dv">640</span>) <span class="op">/</span> <span class="dv">16000</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>pulito <span class="op">=</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">220</span> <span class="op">*</span> t)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>pulito <span class="op">/=</span> pulito.std()</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>rumore <span class="op">=</span> rng.standard_normal(<span class="bu">len</span>(t))</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">4</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">8.8</span>, <span class="fl">4.8</span>), sharex<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, quota <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="fl">0.</span>, <span class="fl">.25</span>, <span class="fl">.75</span>, <span class="fl">1.</span>]):</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    segnale <span class="op">=</span> np.sqrt(<span class="dv">1</span> <span class="op">-</span> quota) <span class="op">*</span> pulito <span class="op">+</span> np.sqrt(quota) <span class="op">*</span> rumore</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    ax.plot(t <span class="op">*</span> <span class="dv">1000</span>, segnale, lw<span class="op">=</span><span class="fl">1.1</span>, color<span class="op">=</span><span class="st">"#1769C2"</span> <span class="cf">if</span> quota <span class="op">&lt;</span> <span class="fl">0.5</span> <span class="cf">else</span> <span class="st">"#B84252"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"Quota di rumore q = </span><span class="sc">{</span>quota<span class="sc">:.0%}</span><span class="ss">"</span>, fontsize<span class="op">=</span><span class="dv">10</span>, loc<span class="op">=</span><span class="st">"right"</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="op">-</span><span class="dv">1</span>].set_xlabel(<span class="st">"Tempo dell'audio [ms]"</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -1101,35 +1296,35 @@ Guitar_C4.wav → The sound of a guitar playing a note.
 <div id="ai5-live" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ESEGUI_GENERAZIONE <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>DEVICE <span class="op">=</span> <span class="st">"cpu"</span>  <span class="co"># "cuda" o "mps" soltanto su un ambiente predisposto e collaudato</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>cartella <span class="op">=</span> al.generation.OFFLINE_DIR</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> ESEGUI_GENERAZIONE:</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    nome <span class="op">=</span> datetime.now(timezone.utc).strftime(<span class="st">"%Y%m</span><span class="sc">%d</span><span class="st">T%H%M%S_</span><span class="sc">%f</span><span class="st">Z"</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    cartella <span class="op">=</span> al.generate(ROOT <span class="op">/</span> <span class="st">"output/generazione-audio"</span> <span class="op">/</span> nome, device<span class="op">=</span>DEVICE, steps<span class="op">=</span><span class="dv">25</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>ESEGUI_GENERAZIONE <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>DEVICE <span class="op">=</span> <span class="st">"cpu"</span>  <span class="co"># "cuda" o "mps" soltanto su un ambiente predisposto e collaudato</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>cartella <span class="op">=</span> al.generation.OFFLINE_DIR</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> ESEGUI_GENERAZIONE:</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    nome <span class="op">=</span> datetime.now(timezone.utc).strftime(<span class="st">"%Y%m</span><span class="sc">%d</span><span class="st">T%H%M%S_</span><span class="sc">%f</span><span class="st">Z"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    cartella <span class="op">=</span> al.generate(ROOT <span class="op">/</span> <span class="st">"output/generazione-audio"</span> <span class="op">/</span> nome, device<span class="op">=</span>DEVICE, steps<span class="op">=</span><span class="dv">25</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="ai5-offline" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>clips <span class="op">=</span> al.load_samples(cartella)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>picco <span class="op">=</span> <span class="bu">max</span>(<span class="bu">float</span>(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(y))) <span class="cf">for</span> _, y, _, _ <span class="kw">in</span> clips)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>guadagno <span class="op">=</span> <span class="bu">min</span>(<span class="fl">1.0</span>, <span class="fl">0.8</span> <span class="op">/</span> <span class="bu">max</span>(picco, <span class="fl">1e-12</span>))</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>potenze <span class="op">=</span> [librosa.feature.melspectrogram(y<span class="op">=</span>y, sr<span class="op">=</span>sr, n_fft<span class="op">=</span><span class="dv">1024</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>            hop_length<span class="op">=</span><span class="dv">256</span>, n_mels<span class="op">=</span><span class="dv">64</span>) <span class="cf">for</span> _, y, sr, _ <span class="kw">in</span> clips]</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>ref <span class="op">=</span> <span class="bu">max</span>(<span class="bu">float</span>(s.<span class="bu">max</span>()) <span class="cf">for</span> s <span class="kw">in</span> potenze)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">9.5</span>, <span class="fl">6.6</span>), constrained_layout<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (nome, y, sr, meta), S <span class="kw">in</span> <span class="bu">zip</span>(axes, clips, potenze):</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    db <span class="op">=</span> librosa.power_to_db(S, ref<span class="op">=</span><span class="bu">max</span>(ref, <span class="fl">1e-12</span>), top_db<span class="op">=</span><span class="va">None</span>)</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    im <span class="op">=</span> librosa.display.specshow(db, sr<span class="op">=</span>sr, hop_length<span class="op">=</span><span class="dv">256</span>, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"mel"</span>,</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>                                  ax<span class="op">=</span>ax, vmin<span class="op">=-</span><span class="dv">80</span>, vmax<span class="op">=</span><span class="dv">0</span>, cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"Clip </span><span class="sc">{</span>nome<span class="sc">}</span><span class="ss"> — seed </span><span class="sc">{</span>meta[<span class="st">'seed'</span>]<span class="sc">}</span><span class="ss"> — prompt: «</span><span class="sc">{</span>meta[<span class="st">'prompt'</span>]<span class="sc">}</span><span class="ss">»"</span>)</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Clip </span><span class="sc">{</span>nome<span class="sc">}</span><span class="ss">: durata </span><span class="sc">{</span><span class="bu">len</span>(y)<span class="op">/</span>sr<span class="sc">:.1f}</span><span class="ss"> s | inferenza </span><span class="sc">{</span>meta[<span class="st">'inference_seconds'</span>]<span class="sc">:.1f}</span><span class="ss"> s "</span></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"(</span><span class="sc">{</span>meta[<span class="st">'device'</span>]<span class="sc">}</span><span class="ss">) | picco </span><span class="sc">{</span>al<span class="sc">.</span>to_dbfs(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(y)))<span class="sc">:.1f}</span><span class="ss"> dBFS"</span>)</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    display(al.safe_audio(y <span class="op">*</span> guadagno, sr<span class="op">=</span>sr, normalize<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im, ax<span class="op">=</span>axes, label<span class="op">=</span><span class="st">"Potenza [dB rispetto al massimo comune]"</span>)</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>clips <span class="op">=</span> al.load_samples(cartella)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>picco <span class="op">=</span> <span class="bu">max</span>(<span class="bu">float</span>(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(y))) <span class="cf">for</span> _, y, _, _ <span class="kw">in</span> clips)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>guadagno <span class="op">=</span> <span class="bu">min</span>(<span class="fl">1.0</span>, <span class="fl">0.8</span> <span class="op">/</span> <span class="bu">max</span>(picco, <span class="fl">1e-12</span>))</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>potenze <span class="op">=</span> [librosa.feature.melspectrogram(y<span class="op">=</span>y, sr<span class="op">=</span>sr, n_fft<span class="op">=</span><span class="dv">1024</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>            hop_length<span class="op">=</span><span class="dv">256</span>, n_mels<span class="op">=</span><span class="dv">64</span>) <span class="cf">for</span> _, y, sr, _ <span class="kw">in</span> clips]</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>ref <span class="op">=</span> <span class="bu">max</span>(<span class="bu">float</span>(s.<span class="bu">max</span>()) <span class="cf">for</span> s <span class="kw">in</span> potenze)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">9.5</span>, <span class="fl">6.6</span>), constrained_layout<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (nome, y, sr, meta), S <span class="kw">in</span> <span class="bu">zip</span>(axes, clips, potenze):</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    db <span class="op">=</span> librosa.power_to_db(S, ref<span class="op">=</span><span class="bu">max</span>(ref, <span class="fl">1e-12</span>), top_db<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    im <span class="op">=</span> librosa.display.specshow(db, sr<span class="op">=</span>sr, hop_length<span class="op">=</span><span class="dv">256</span>, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"mel"</span>,</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>                                  ax<span class="op">=</span>ax, vmin<span class="op">=-</span><span class="dv">80</span>, vmax<span class="op">=</span><span class="dv">0</span>, cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"Clip </span><span class="sc">{</span>nome<span class="sc">}</span><span class="ss"> — seed </span><span class="sc">{</span>meta[<span class="st">'seed'</span>]<span class="sc">}</span><span class="ss"> — prompt: «</span><span class="sc">{</span>meta[<span class="st">'prompt'</span>]<span class="sc">}</span><span class="ss">»"</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Clip </span><span class="sc">{</span>nome<span class="sc">}</span><span class="ss">: durata </span><span class="sc">{</span><span class="bu">len</span>(y)<span class="op">/</span>sr<span class="sc">:.1f}</span><span class="ss"> s | inferenza </span><span class="sc">{</span>meta[<span class="st">'inference_seconds'</span>]<span class="sc">:.1f}</span><span class="ss"> s "</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"(</span><span class="sc">{</span>meta[<span class="st">'device'</span>]<span class="sc">}</span><span class="ss">) | picco </span><span class="sc">{</span>al<span class="sc">.</span>to_dbfs(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(y)))<span class="sc">:.1f}</span><span class="ss"> dBFS"</span>)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>    display(al.safe_audio(y <span class="op">*</span> guadagno, sr<span class="op">=</span>sr, normalize<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im, ax<span class="op">=</span>axes, label<span class="op">=</span><span class="st">"Potenza [dB rispetto al massimo comune]"</span>)</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Clip A: durata 5.0 s | inferenza 17.3 s (mps) | picco -1.2 dBFS</code></pre>
@@ -1481,28 +1676,8 @@ Mostra la risposta
 <p>Servono ascolti su più prompt e seed, controllo di eventi richiesti, coerenza temporale, naturalezza e artefatti, insieme a costo e durata effettiva. Vanno conservati modello, versione e parametri. La classe predetta da una CNN o una similarità CLAP sono indizi parziali, non sostituiscono l’ascolto né bastano a dimostrare qualità generale.</p>
 </details>
 </section>
-<section id="sec-slide-lezione-5" class="level2" data-number="5.13">
-<h2 data-number="5.13" class="anchored" data-anchor-id="sec-slide-lezione-5"><span class="header-section-number">5.13</span> Slide della lezione</h2>
-<p>Sfoglia le slide direttamente qui sotto (frecce <code>←</code> <code>→</code> o barra spaziatrice per avanzare, <code>F</code> per lo schermo intero) oppure aprile in una scheda dedicata.</p>
-<div class="slide-deck-box">
-  <div class="slide-deck-toolbar">
-    <div class="slide-deck-info">
-      <span class="slide-deck-title">Lezione 5 — AI moderna per il suono: rappresentazioni e generazione</span>
-      <span class="slide-deck-hint">Clicca sulle slide e usa ← → per navigare · tasto F per schermo intero · S per le note</span>
-    </div>
-    <div class="slide-deck-actions">
-      <a class="slide-deck-btn" href="slides/05-ai-moderna-per-il-suono-slides.html" target="_blank" rel="noopener">
-        ⛶ Apri a schermo intero
-      </a>
-    </div>
-  </div>
-  <div class="slide-deck-viewport">
-    <iframe class="slide-deck-iframe" src="slides/05-ai-moderna-per-il-suono-slides.html" title="Slide Lezione 5 — AI moderna per il suono" loading="lazy" allowfullscreen=""></iframe>
-  </div>
-</div>
-</section>
-<section id="sec-cheatsheet-lezione-5" class="level2" data-number="5.14">
-<h2 data-number="5.14" class="anchored" data-anchor-id="sec-cheatsheet-lezione-5"><span class="header-section-number">5.14</span> Cheatsheet della lezione</h2>
+<section id="sec-cheatsheet-lezione-5" class="level2" data-number="5.13">
+<h2 data-number="5.13" class="anchored" data-anchor-id="sec-cheatsheet-lezione-5"><span class="header-section-number">5.13</span> Cheatsheet della lezione</h2>
 <p>Riepilogo compatto dei <strong>quattro ruoli dell’AI audio moderna</strong>, delle <strong>architetture (CLAP, RAVE, EnCodec, MusicGen, AudioLDM)</strong>, delle <strong>formule essenziali</strong> e delle <strong>API <code>audiolab</code></strong> della Lezione 5, consultabile qui sotto oppure apribile e stampabile in una scheda separata.</p>
 <div style="margin: 0.6rem 0 1rem 0;">
   <a class="slide-deck-btn" href="05-ai-moderna-per-il-suono-cheatsheet.html" target="_blank" rel="noopener">
@@ -1510,7 +1685,7 @@ Mostra la risposta
   </a>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Mostra / Nascondi il Cheatsheet completo della Lezione 5 (Embedding/CLAP, VAE/Codec, MusicGen/AudioLDM e API audiolab)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1519,7 +1694,7 @@ Mostra la risposta
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <section id="quattro-ruoli-fondamentali-da-non-confondere" class="level3">
 <h3 class="anchored" data-anchor-id="quattro-ruoli-fondamentali-da-non-confondere">1. Quattro ruoli fondamentali da non confondere</h3>
@@ -1643,25 +1818,45 @@ Mostra la risposta
 </section>
 <section id="prontuario-rapido-delle-funzioni-audiolab-lezione-5" class="level3">
 <h3 class="anchored" data-anchor-id="prontuario-rapido-delle-funzioni-audiolab-lezione-5">5. Prontuario rapido delle funzioni <code>audiolab</code> (Lezione 5)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Spazio condiviso CLAP, matrice di similarità coseno e classificazione zero-shot</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>clap_data <span class="op">=</span> al.load_clap_example()</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> al.cosine_similarity_matrix(clap_data[<span class="st">"audio_emb"</span>], clap_data[<span class="st">"text_emb"</span>])</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>al.plot_similarity_matrix(S, row_labels<span class="op">=</span>clap_data[<span class="st">"audio_names"</span>], col_labels<span class="op">=</span>clap_data[<span class="st">"prompts"</span>])</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Spazio latente VAE (RAVE) e morphing timbrico per interpolazione lineare</span></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>vae_data <span class="op">=</span> al.load_vae_example()</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>z_mix, audio_mix <span class="op">=</span> al.interpolate_latent(vae_data, alpha<span class="op">=</span><span class="fl">0.5</span>)   <span class="co"># alpha in [0.0, 1.0]</span></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">"Sorgente A"</span>, vae_data[<span class="st">"audio_a"</span>]), (<span class="st">"Morphing α=0.5"</span>, audio_mix), (<span class="st">"Sorgente B"</span>, vae_data[<span class="st">"audio_b"</span>])], vae_data[<span class="st">"sr"</span>])</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Ispezione e valutazione multi-criterio di clip generati (MusicGen / AudioLDM)</span></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>gen_pack <span class="op">=</span> al.load_generation_pack()</span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>al.inspect_generated_clips(gen_pack)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Spazio condiviso CLAP, matrice di similarità coseno e classificazione zero-shot</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>clap_data <span class="op">=</span> al.load_clap_example()</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> al.cosine_similarity_matrix(clap_data[<span class="st">"audio_emb"</span>], clap_data[<span class="st">"text_emb"</span>])</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>al.plot_similarity_matrix(S, row_labels<span class="op">=</span>clap_data[<span class="st">"audio_names"</span>], col_labels<span class="op">=</span>clap_data[<span class="st">"prompts"</span>])</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Spazio latente VAE (RAVE) e morphing timbrico per interpolazione lineare</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>vae_data <span class="op">=</span> al.load_vae_example()</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>z_mix, audio_mix <span class="op">=</span> al.interpolate_latent(vae_data, alpha<span class="op">=</span><span class="fl">0.5</span>)   <span class="co"># alpha in [0.0, 1.0]</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">"Sorgente A"</span>, vae_data[<span class="st">"audio_a"</span>]), (<span class="st">"Morphing α=0.5"</span>, audio_mix), (<span class="st">"Sorgente B"</span>, vae_data[<span class="st">"audio_b"</span>])], vae_data[<span class="st">"sr"</span>])</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Ispezione e valutazione multi-criterio di clip generati (MusicGen / AudioLDM)</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>gen_pack <span class="op">=</span> al.load_generation_pack()</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>al.inspect_generated_clips(gen_pack)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
 </div>
+</div>
+</section>
+<section id="sec-slide-lezione-5" class="level2" data-number="5.14">
+<h2 data-number="5.14" class="anchored" data-anchor-id="sec-slide-lezione-5"><span class="header-section-number">5.14</span> Slide della lezione</h2>
+<p>Sfoglia le slide direttamente qui sotto (frecce <code>←</code> <code>→</code> o barra spaziatrice per avanzare, <code>F</code> per lo schermo intero) oppure aprile in una scheda dedicata.</p>
+<div class="slide-deck-box">
+  <div class="slide-deck-toolbar">
+    <div class="slide-deck-info">
+      <span class="slide-deck-title">Lezione 5 — AI moderna per il suono: rappresentazioni e generazione</span>
+      <span class="slide-deck-hint">Clicca sulle slide e usa ← → per navigare · tasto F per schermo intero · S per le note</span>
+    </div>
+    <div class="slide-deck-actions">
+      <a class="slide-deck-btn" href="slides/05-ai-moderna-per-il-suono-slides.html" target="_blank" rel="noopener">
+        ⛶ Apri a schermo intero
+      </a>
+    </div>
+  </div>
+  <div class="slide-deck-viewport">
+    <iframe class="slide-deck-iframe" src="slides/05-ai-moderna-per-il-suono-slides.html" title="Slide Lezione 5 — AI moderna per il suono" loading="lazy" allowfullscreen=""></iframe>
+  </div>
 </div>
 
 

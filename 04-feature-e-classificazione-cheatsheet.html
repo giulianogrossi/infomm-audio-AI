@@ -2358,7 +2358,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Cheatsheet — Lezione 4: Feature audio e classificazione dei suoni</h1>
-<p class="subtitle lead">Formulario rapido di descrittori spettrali, Mel/MFCC, protocollo ML/CNN e API audiolab (Capitolo 4)</p>
+<p class="subtitle lead">Formulario rapido: Mel/MFCC, confronto CNN e API audiolab (Capitolo 4)</p>
 </div>
 
 
@@ -2394,29 +2394,29 @@ window.Quarto = {
 <tr class="header">
 <th>Passaggio</th>
 <th>Formula</th>
-<th>Perché serve e dimensioni tipiche (<span class="math inline">\(F_s=22050, N_{\mathrm{FFT}}=2048, H=512\)</span>)</th>
+<th>Perché serve e dimensioni tipiche (<span class="math inline">\(F_s=22050, N_{\mathrm{FFT}}=1024, H=512\)</span>)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>1. Scala percettiva Mel</strong></td>
 <td><span class="math inline">\(m(f) = 2595\log_{10}\!\left(1 + \frac{f}{700}\right)\)</span></td>
-<td>Lineare sotto <span class="math inline">\(1\text{ kHz}\)</span>, logaritmica sopra <span class="math inline">\(1\text{ kHz}\)</span> (risoluzione cocleare)</td>
+<td>Convenzione HTK: quasi lineare a basse frequenze; nel codice usiamo Slaney</td>
 </tr>
 <tr class="even">
 <td><strong>2. Banco di filtri triangolari (<span class="math inline">\(B\)</span>)</strong></td>
 <td><span class="math inline">\(M = B \cdot |X|^2\)</span></td>
-<td>Raggruppa le <span class="math inline">\(1025\)</span> righe FFT in <strong><span class="math inline">\(N_{\mathrm{mel}} = 64\)</span> o <span class="math inline">\(128\)</span> bande Mel</strong></td>
+<td>Raggruppa le <span class="math inline">\(513\)</span> righe FFT in <strong>64 bande Mel</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>3. Compressione logaritmica (Log-Mel)</strong></td>
 <td><span class="math inline">\(L(\ell, m) = 10\log_{10}\!\bigl(\max(M(\ell, m), \varepsilon)\bigr)\)</span></td>
-<td>Percezione logaritmica dell’intensità; <strong>ingresso 2D ideale per le CNN</strong></td>
+<td>Percezione logaritmica dell’intensità; <strong>uno dei due ingressi della CNN</strong></td>
 </tr>
 <tr class="even">
 <td><strong>4. DCT e coefficienti MFCC</strong></td>
 <td><span class="math inline">\(c_r(m) = \sum_{\ell=0}^{N_{\mathrm{mel}}-1} L(\ell, m)\cos\!\left[\frac{\pi r}{N_{\mathrm{mel}}}\left(\ell + \frac{1}{2}\right)\right]\)</span></td>
-<td>Decorrela le bande e compatta l’<strong>inviluppo spettrale</strong> nei primi <strong><span class="math inline">\(N_{\mathrm{mfcc}} = 13\text{–}20\)</span> coefficienti</strong></td>
+<td>Tende a ridurre la correlazione e compatta l’<strong>inviluppo spettrale</strong> nei primi <strong><span class="math inline">\(N_{\mathrm{mfcc}} = 13\text{–}20\)</span> coefficienti</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2424,9 +2424,9 @@ window.Quarto = {
 <section id="cnn-2d-protocollo-e-metriche" class="level2">
 <h2 class="anchored" data-anchor-id="cnn-2d-protocollo-e-metriche">2. CNN 2D, Protocollo e Metriche</h2>
 <ul>
-<li><strong>CNN 2D su Log-Mel:</strong> opera direttamente sulla mappa <code>(1, N_mel, T)</code> con filtri <code>Conv2d(3×3)</code> + <em>Global Average Pooling</em>.</li>
+<li><strong>Due ingressi per la stessa CNN:</strong> log-mel <code>(1, 64, 173)</code> e MFCC <code>(1, 20, 173)</code>; quattro blocchi convoluzione/pooling e pooling globale finale. Statistiche separate sul solo train, epoca scelta con accuratezza di validazione.</li>
 <li><strong>Prevenzione del <em>Data Leakage</em>:</strong> spezzoni della stessa registrazione sorgente devono stare nello <strong>stesso fold</strong> (usare sempre gli split ufficiali train / validation / test).</li>
-<li><strong>Metriche:</strong> <span class="math inline">\(\mathrm{Accuracy}\)</span>, <span class="math inline">\(\mathrm{Precision}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FP}_c}\)</span>, <span class="math inline">\(\mathrm{Recall}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FN}_c}\)</span>, <span class="math inline">\(F_{1,c} = \frac{2\,\mathrm{Prec}_c\,\mathrm{Rec}_c}{\mathrm{Prec}_c+\mathrm{Rec}_c}\)</span> e <strong>matrice di confusione</strong>.</li>
+<li><strong>Accuratezza:</strong> numero di clip corretti / numero totale di clip. Nella matrice di confusione le righe sono vere e le colonne predette; la somma della diagonale conta le risposte corrette.</li>
 </ul>
 </section>
 <section id="prontuario-rapido-delle-funzioni-audiolab-lezione-4" class="level2">
@@ -2438,7 +2438,9 @@ window.Quarto = {
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> B <span class="op">@</span> P</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> al.log_mel(suono, <span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> al.mfcc_matrix(suono, <span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>, n_mfcc<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Apprendimento e valutazione: esempi 5 e 6 del notebook.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>X_mel, norma_mel <span class="op">=</span> al.prepare_cnn_inputs(dati, <span class="st">&quot;log-mel&quot;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>X_mfcc, norma_mfcc <span class="op">=</span> al.prepare_cnn_inputs(dati, <span class="st">&quot;mfcc&quot;</span>, n_mfcc<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Apprendimento e confronto: esempi 5 e 6 del notebook.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 
 </main>

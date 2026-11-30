@@ -109,12 +109,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-<script>
-window.PlotlyConfig = {MathJaxConfig: 'local'};
-if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
-</script>
-<script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
-
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -307,11 +301,15 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#compressione-in-decibel-proprietà-della-dct" id="toc-compressione-in-decibel-proprietà-della-dct" class="nav-link" data-scroll-target="#compressione-in-decibel-proprietà-della-dct">Compressione in decibel, proprietà della DCT</a></li>
   </ul></li>
-  <li><a href="#sec-fc-cnn" id="toc-sec-fc-cnn" class="nav-link" data-scroll-target="#sec-fc-cnn"><span class="header-section-number">4.6</span> Una CNN sulla matrice tempo-frequenza</a>
+  <li><a href="#sec-fc-cnn" id="toc-sec-fc-cnn" class="nav-link" data-scroll-target="#sec-fc-cnn"><span class="header-section-number">4.6</span> La stessa CNN su log-mel e MFCC</a>
   <ul class="collapse">
+  <li><a href="#due-ingressi-lo-stesso-esperimento" id="toc-due-ingressi-lo-stesso-esperimento" class="nav-link" data-scroll-target="#due-ingressi-lo-stesso-esperimento">Due ingressi, lo stesso esperimento</a></li>
   <li><a href="#addestrare-e-scegliere-lepoca" id="toc-addestrare-e-scegliere-lepoca" class="nav-link" data-scroll-target="#addestrare-e-scegliere-lepoca">Addestrare e scegliere l’epoca</a></li>
   </ul></li>
-  <li><a href="#sec-fc-confronto" id="toc-sec-fc-confronto" class="nav-link" data-scroll-target="#sec-fc-confronto"><span class="header-section-number">4.7</span> Valutare la CNN: misurare e ascoltare</a></li>
+  <li><a href="#sec-fc-confronto" id="toc-sec-fc-confronto" class="nav-link" data-scroll-target="#sec-fc-confronto"><span class="header-section-number">4.7</span> Valutare le due CNN: tabella e matrici di confusione</a>
+  <ul class="collapse">
+  <li><a href="#risultati-dellesperimento-registrato" id="toc-risultati-dellesperimento-registrato" class="nav-link" data-scroll-target="#risultati-dellesperimento-registrato">Risultati dell’esperimento registrato</a></li>
+  </ul></li>
   <li><a href="#sec-fc-limiti" id="toc-sec-fc-limiti" class="nav-link" data-scroll-target="#sec-fc-limiti"><span class="header-section-number">4.8</span> Limiti: il suono cambia, la classe può restare uguale</a></li>
   <li><a href="#sec-fc-ponte" id="toc-sec-fc-ponte" class="nav-link" data-scroll-target="#sec-fc-ponte"><span class="header-section-number">4.9</span> Il ponte verso gli embedding preaddestrati</a></li>
   <li><a href="#sec-fc-approfondimenti" id="toc-sec-fc-approfondimenti" class="nav-link" data-scroll-target="#sec-fc-approfondimenti"><span class="header-section-number">4.10</span> Approfondimenti facoltativi</a>
@@ -386,10 +384,10 @@ window.Quarto = {
 <td><a href="#sec-fc-mfcc">MFCC: il significato dei coefficienti</a></td>
 </tr>
 <tr class="even">
-<td><a href="#sec-fc-cnn">Una CNN sulla matrice tempo-frequenza</a></td>
+<td><a href="#sec-fc-cnn">La stessa CNN su log-mel e MFCC</a></td>
 </tr>
 <tr class="odd">
-<td><a href="#sec-fc-confronto">Valutare la CNN: misurare e ascoltare</a></td>
+<td><a href="#sec-fc-confronto">Valutare le due CNN: tabella e matrici di confusione</a></td>
 </tr>
 <tr class="even">
 <td><a href="#sec-fc-limiti">Limiti: il suono cambia, la classe può restare uguale</a></td>
@@ -426,8 +424,8 @@ window.Quarto = {
 <h2 data-number="4.1" class="anchored" data-anchor-id="sec-fc-intro"><span class="header-section-number">4.1</span> Introduzione</h2>
 <p>Nei capitoli precedenti abbiamo imparato a <strong>descrivere e trasformare</strong> il suono: rappresentarlo digitalmente, leggerlo nel tempo e in frequenza, modificarlo con filtri ed effetti. Ora facciamo un passo diverso: costruire una rappresentazione che permetta a un sistema automatico di <strong>riconoscere che cosa sta ascoltando</strong>, per esempio un clacson, una sirena o un cane che abbaia.</p>
 <p>Le applicazioni sono concrete: monitoraggio acustico, ricerca in archivi sonori, dispositivi di accessibilità che segnalano un allarme. Qui studiamo la <strong>classificazione di un clip</strong>, cioè l’assegnazione di una delle etichette previste. Rilevare quando un evento inizia e finisce, oppure riconoscere più eventi contemporaneamente, sono compiti diversi.</p>
-<p>Il filo conduttore è una domanda: <strong>quale informazione conserviamo del suono, e quale perdiamo?</strong> Le feature progettate a mano riassumono il segnale in pochi numeri leggibili; una rete convoluzionale può imparare pattern da una matrice tempo-frequenza. Nessuna delle due strade è automaticamente migliore: bisogna confrontarle sugli stessi dati e con lo stesso protocollo.</p>
-<p>Partiremo da esempi sintetici per costruire lo spettrogramma Mel e gli MFCC passo per passo; passeremo poi a <strong>UrbanSound8K</strong>, addestrando e valutando una CNN sul log-mel. Impareremo a distinguere addestramento, validazione e test, a leggere gli errori e a riconoscere i limiti di un esperimento. Gli embedding preaddestrati chiuderanno il percorso come ponte al capitolo successivo.</p>
+<p>Il filo conduttore è una domanda: <strong>come cambia il riconoscimento se cambia la rappresentazione del suono?</strong> Confronteremo due matrici di ingresso, log-mel e MFCC, usando la stessa architettura CNN e gli stessi file. Entrambe conservano la sequenza dei frame; cambiano il significato e il numero delle righe.</p>
+<p>Partiremo da esempi sintetici per costruire lo spettrogramma Mel e gli MFCC passo per passo; passeremo poi a <strong>UrbanSound8K</strong>, confrontando la stessa CNN su due ingressi: log-mel e MFCC. Impareremo a distinguere addestramento, validazione e test, a leggere gli errori e a riconoscere i limiti di un esperimento. Gli embedding preaddestrati chiuderanno il percorso come ponte al capitolo successivo.</p>
 </section>
 <section id="sec-fc-preparazione" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="sec-fc-preparazione"><span class="header-section-number">4.2</span> Preparazione: strumenti e convenzioni</h2>
@@ -459,7 +457,7 @@ window.Quarto = {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> librosa.display</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Audio, display</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> accuracy_score, f1_score, ConfusionMatrixDisplay</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> ConfusionMatrixDisplay</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> (Path.cwd(), <span class="op">*</span>Path.cwd().parents)</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (p <span class="op">/</span> <span class="st">"lab-2026/audiolab"</span>).is_dir())</span>
@@ -498,8 +496,8 @@ window.Quarto = {
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="python-demo" data-demo="4-1-results">
-  <p class="python-demo-instructions"><strong>Risultati già calcolati, senza riaddestramento.</strong> Al primo avvio: <strong>Run → Run All Cells</strong>. Modificare i parametri e rieseguire la demo con <strong>Shift + Invio</strong>. <a href="_jupyterlite/notebooks/index.html?release=7d72d9199c0963cd&amp;path=04-demo-1-results-audiolab.ipynb" target="_blank" rel="noopener">Apri in una scheda separata ↗</a></p>
-  <iframe data-demo-src="_jupyterlite/notebooks/index.html?release=7d72d9199c0963cd&amp;path=04-demo-1-results-audiolab.ipynb" title="Demo 1 — Un elenco di file condiviso da tutti i modelli: risultati registrati con audiolab" width="100%" height="880" style="display:block;width:100%;height:880px;border:1px solid #cbd5e1;border-radius:8px;background:white;" loading="lazy" allowfullscreen=""></iframe>
+  <p class="python-demo-instructions"><strong>Risultati già calcolati, senza riaddestramento.</strong> Al primo avvio: <strong>Run → Run All Cells</strong>. Modificare i parametri e rieseguire la demo con <strong>Shift + Invio</strong>. <a href="_jupyterlite/notebooks/index.html?release=08844a45a80cac49&amp;path=04-demo-1-results-audiolab.ipynb" target="_blank" rel="noopener">Apri in una scheda separata ↗</a></p>
+  <iframe data-demo-src="_jupyterlite/notebooks/index.html?release=08844a45a80cac49&amp;path=04-demo-1-results-audiolab.ipynb" title="Demo 1 — Un elenco di file condiviso da tutti i modelli: risultati registrati con audiolab" width="100%" height="880" style="display:block;width:100%;height:880px;border:1px solid #cbd5e1;border-radius:8px;background:white;" loading="lazy" allowfullscreen=""></iframe>
 </div>
 <p><strong>Per ripetere l’esperimento in Jupyter:</strong> <a href="_jupyterlite/files/04-feature-e-classificazione-jupyter.ipynb" download="04-feature-e-classificazione-demo.ipynb">scarica il notebook completo con le API <code>audiolab</code></a>. Richiede il dataset UrbanSound8K del corso; le celle della CNN richiedono anche PyTorch. Eseguire le celle in ordine con <strong>Run → Run All Cells</strong>.</p>
 </div>
@@ -658,7 +656,7 @@ k &amp;= [\;\;64,\;\;\;\; 93,\;\; 129,\;\; 174,\;\; 232,\;\; 304,\;\; 396,\;\; 5
 </section>
 <section id="sec-fc-mfcc" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="sec-fc-mfcc"><span class="header-section-number">4.5</span> MFCC: il significato dei coefficienti</h2>
-<p>Gli <strong>MFCC</strong> (<em>Mel-Frequency Cepstral Coefficients</em>) descrivono la forma del profilo log-mel di ciascun frame tramite una DCT. Il coefficiente <span class="math inline">\(c_0\)</span> è proporzionale alla media dei livelli log-mel; i primi coefficienti successivi descrivono soprattutto variazioni ampie attraverso le bande. Le righe sono coefficienti, non frequenze. Le colonne restano i frame: nel notebook passiamo da 12 bande a 5 coefficienti, poi ne proviamo 8. La CNN successiva riceve invece il log-mel.</p>
+<p>Gli <strong>MFCC</strong> (<em>Mel-Frequency Cepstral Coefficients</em>) descrivono la forma del profilo log-mel di ciascun frame tramite una DCT. Il coefficiente <span class="math inline">\(c_0\)</span> è proporzionale alla media dei livelli log-mel; i primi coefficienti successivi descrivono soprattutto variazioni ampie attraverso le bande. Le righe sono coefficienti, non frequenze. Le colonne restano i frame: nel notebook passiamo da 12 bande a 5 coefficienti, poi ne proviamo 8. Nel confronto CNN useremo invece due ingressi: 64 bande log-mel oppure 20 MFCC per frame.</p>
 <section id="compressione-in-decibel-proprietà-della-dct" class="level3">
 <h3 class="anchored" data-anchor-id="compressione-in-decibel-proprietà-della-dct">Compressione in decibel, proprietà della DCT</h3>
 <p>Riepiloghiamo ora il significato fisico e numerico delle due ultime operazioni della catena:</p>
@@ -689,8 +687,8 @@ k &amp;= [\;\;64,\;\;\;\; 93,\;\; 129,\;\; 174,\;\; 232,\;\; 304,\;\; 396,\;\; 5
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="python-demo" data-demo="4-3">
-  <p class="python-demo-instructions">Al primo avvio: <strong>Run → Run All Cells</strong>. Poi modificare la demo e rieseguirla con <strong>Shift + Invio</strong>. <a href="_jupyterlite/notebooks/index.html?release=7d72d9199c0963cd&amp;path=04-demo-3-audiolab.ipynb" target="_blank" rel="noopener">Apri in una scheda separata ↗</a></p>
-  <iframe data-demo-src="_jupyterlite/notebooks/index.html?release=7d72d9199c0963cd&amp;path=04-demo-3-audiolab.ipynb" title="Demo 3 — Lo stesso clip in tre rappresentazioni: Python con audiolab" width="100%" height="880" style="display:block;width:100%;height:880px;border:1px solid #cbd5e1;border-radius:8px;background:white;" loading="lazy" allowfullscreen=""></iframe>
+  <p class="python-demo-instructions">Al primo avvio: <strong>Run → Run All Cells</strong>. Poi modificare la demo e rieseguirla con <strong>Shift + Invio</strong>. <a href="_jupyterlite/notebooks/index.html?release=08844a45a80cac49&amp;path=04-demo-3-audiolab.ipynb" target="_blank" rel="noopener">Apri in una scheda separata ↗</a></p>
+  <iframe data-demo-src="_jupyterlite/notebooks/index.html?release=08844a45a80cac49&amp;path=04-demo-3-audiolab.ipynb" title="Demo 3 — Lo stesso clip in tre rappresentazioni: Python con audiolab" width="100%" height="880" style="display:block;width:100%;height:880px;border:1px solid #cbd5e1;border-radius:8px;background:white;" loading="lazy" allowfullscreen=""></iframe>
 </div>
 <p>Le scale cromatiche delle tre rappresentazioni hanno significati differenti; non si confrontano direttamente i colori di un MFCC con quelli di uno spettrogramma.</p>
 <p>La versione browser analizza un singolo clip reale, indicato nel notebook. Le demo successive esplorano la CNN sugli split fissati; il notebook Jupyter completo permette di ripetere l’addestramento.</p>
@@ -748,7 +746,7 @@ k &amp;= [\;\;64,\;\;\;\; 93,\;\; 129,\;\; 174,\;\; 232,\;\; 304,\;\; 396,\;\; 5
 </section>
 </section>
 <section id="sec-fc-cnn" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="sec-fc-cnn"><span class="header-section-number">4.6</span> Una CNN sulla matrice tempo-frequenza</h2>
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-fc-cnn"><span class="header-section-number">4.6</span> La stessa CNN su log-mel e MFCC</h2>
 <p>Un log-mel è una matrice numerica: la rete riceve i valori, <strong>non la figura colorata con assi e legenda</strong>. Le convoluzioni cercano pattern locali, come componenti persistenti o successioni di attacchi. Tempo e frequenza hanno significati diversi: una traslazione in frequenza può cambiare l’altezza, e non tutte le trasformazioni usate sulle fotografie sono appropriate all’audio.</p>
 <p>La CNN scelta ha quattro blocchi <strong>convoluzione 3×3 → ReLU → max-pooling 2×2</strong>, con 8, 16, 32 e 64 canali. Il pooling riduce le dimensioni delle attivazioni; non riduce automaticamente il numero di pesi delle convoluzioni successive. Un pooling medio globale finale produce 64 valori, seguiti da uno strato lineare con dieci uscite.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -778,90 +776,178 @@ Parametri: 25034</code></pre>
 </div>
 <p>Le dimensioni sono <strong>64×173 → 32×86 → 16×43 → 8×21 → 4×10</strong>. La dimensione del batch e i canali sono assi aggiuntivi. Il pooling globale accetta dimensioni residue diverse, ma i quattro pooling richiedono ingressi sufficientemente grandi; per batch ordinari usiamo clip della stessa lunghezza.</p>
 <p>La rete restituisce <strong>logit</strong>, punteggi grezzi. <code>CrossEntropyLoss</code> combina log-softmax e perdita di classificazione: non aggiungiamo una softmax prima della loss. La softmax può essere utile in inferenza, ma i suoi valori non sono automaticamente confidenze calibrate.</p>
+<section id="due-ingressi-lo-stesso-esperimento" class="level3">
+<h3 class="anchored" data-anchor-id="due-ingressi-lo-stesso-esperimento">Due ingressi, lo stesso esperimento</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Log-mel</th>
+<th>MFCC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Matrice per clip di 4 s</td>
+<td>64 bande × 173 frame</td>
+<td>20 coefficienti × 173 frame</td>
+</tr>
+<tr class="even">
+<td>Significato delle righe</td>
+<td>Bande di frequenza vicine</td>
+<td>Coefficienti DCT globali, da 0 a 19</td>
+</tr>
+<tr class="odd">
+<td>Dopo i quattro pooling</td>
+<td>4 × 10</td>
+<td>1 × 10</td>
+</tr>
+<tr class="even">
+<td>Parametri della CNN</td>
+<td>25.034</td>
+<td>25.034</td>
+</tr>
+</tbody>
+</table>
+<p>Gli MFCC sono calcolati <strong>dagli stessi log-mel, prima della standardizzazione</strong>, con DCT-II ortonormale lungo le bande e selezione dei primi 20 coefficienti. Il tempo resta sulle colonne: non facciamo la media dei frame. I 13 coefficienti illustrati nella sezione teorica sono un esempio comune; qui ne scegliamo <strong>20</strong>, perché i quattro pooling richiedono almeno 16 righe: 20 → 10 → 5 → 2 → 1. Questa è una scelta dell’esperimento, non la definizione degli MFCC.</p>
+<p>La rete riceve <code>(batch, 1, 64, 173)</code> oppure <code>(batch, 1, 20, 173)</code>. Il pooling globale produce sempre 64 valori e quindi lo stesso numero di parametri. Per ciascun ingresso addestriamo pesi distinti, con la stessa inizializzazione, seed 42, 8 epoche, batch 32 e Adam con passo 0,001. La DCT cambia la geometria: coefficienti adiacenti non sono frequenze vicine. Il confronto valuta queste due pipeline con la CNN fissata; non presume che la stessa architettura sia ottimale per entrambe.</p>
+</section>
 <section id="addestrare-e-scegliere-lepoca" class="level3">
 <h3 class="anchored" data-anchor-id="addestrare-e-scegliere-lepoca">Addestrare e scegliere l’epoca</h3>
-<p>Standardizziamo il log-mel con <strong>una media e una deviazione standard globali calcolate solo sul train</strong>, poi applichiamo quelle stesse costanti a validazione e test. Non stiamo normalizzando ogni banda separatamente.</p>
-<div id="demo-cap4-5" class="callout callout-style-default callout-note callout-titled" title="Demo 5 — Curve train/validation e checkpoint">
+<p>Per ciascuna rappresentazione stimiamo <strong>una propria media e deviazione standard globali sul solo train</strong>, da applicare identiche a validazione e test. Non riusiamo le statistiche log-mel sugli MFCC e non normalizziamo ogni riga separatamente.</p>
+<div id="demo-cap4-5" class="callout callout-style-default callout-note callout-titled" title="Demo 5 — Due ingressi per la stessa CNN">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Demo 5 — Curve train/validation e checkpoint
+<span class="screen-reader-only">Nota</span>Demo 5 — Due ingressi per la stessa CNN
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La funzione salva i pesi dell’epoca con macro-F1 di validazione più alta, configurazione e storia delle curve. Se trova lo stesso esperimento già calcolato, ricarica i pesi: rieseguire la pagina non richiede riaddestramento. La chiave comprende dati, preprocessing, codice e versioni delle librerie interessate.</p>
-<p>Loss e punteggi possono oscillare. Un miglioramento sul train accompagnato da un peggioramento persistente sulla validazione suggerisce overfitting. Aumentare epoche o profondità non è una soluzione automatica; ogni modifica va scelta sulla validazione.</p>
-<div class="python-demo" data-demo="4-5-results">
-  <p class="python-demo-instructions"><strong>Risultati già calcolati, senza riaddestramento.</strong> Al primo avvio: <strong>Run → Run All Cells</strong>. Modificare i parametri e rieseguire la demo con <strong>Shift + Invio</strong>. <a href="_jupyterlite/notebooks/index.html?release=7d72d9199c0963cd&amp;path=04-demo-5-results-audiolab.ipynb" target="_blank" rel="noopener">Apri in una scheda separata ↗</a></p>
-  <iframe data-demo-src="_jupyterlite/notebooks/index.html?release=7d72d9199c0963cd&amp;path=04-demo-5-results-audiolab.ipynb" title="Demo 5 — Curve train/validation e checkpoint: risultati registrati con audiolab" width="100%" height="880" style="display:block;width:100%;height:880px;border:1px solid #cbd5e1;border-radius:8px;background:white;" loading="lazy" allowfullscreen=""></iframe>
+<div id="fc-cnn-train" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Mostra il codice</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dati, chiave <span class="op">=</span> al.prepare_features(split, OUTPUT)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>X_mel, norma_mel <span class="op">=</span> al.prepare_cnn_inputs(dati, <span class="st">"log-mel"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>X_mfcc, norma_mfcc <span class="op">=</span> al.prepare_cnn_inputs(dati, <span class="st">"mfcc"</span>, n_mfcc<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>rete_mel, info_mel <span class="op">=</span> al.train_or_load_cnn(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    X_mel[<span class="st">"train"</span>], dati[<span class="st">"train_y"</span>], X_mel[<span class="st">"val"</span>], dati[<span class="st">"val_y"</span>],</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    OUTPUT, chiave, epochs<span class="op">=</span><span class="dv">8</span>, seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>rete_mfcc, info_mfcc <span class="op">=</span> al.train_or_load_cnn(</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    X_mfcc[<span class="st">"train"</span>], dati[<span class="st">"train_y"</span>], X_mfcc[<span class="st">"val"</span>], dati[<span class="st">"val_y"</span>],</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    OUTPUT, chiave, epochs<span class="op">=</span><span class="dv">8</span>, seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, info <span class="kw">in</span> ((<span class="st">"Log-mel"</span>, info_mel), (<span class="st">"MFCC"</span>, info_mfcc)):</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nome, <span class="st">"— epoca scelta:"</span>, info[<span class="st">"best_epoch"</span>])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Feature ricaricate dalla cache.
+Preparazione feature: 0.1 s (cache inclusa).
+Pesi ricaricati: cnn-4b8a058601e553c2-05381c39.pt
+Pesi ricaricati: cnn-4b8a058601e553c2-f8acf607.pt
+Log-mel — epoca scelta: 8
+MFCC — epoca scelta: 8</code></pre>
 </div>
-<p><strong>Per ripetere l’esperimento in Jupyter:</strong> <a href="_jupyterlite/files/04-feature-e-classificazione-jupyter.ipynb" download="04-feature-e-classificazione-demo.ipynb">scarica il notebook completo con le API <code>audiolab</code></a>. Richiede il dataset UrbanSound8K del corso; le celle della CNN richiedono anche PyTorch. Eseguire le celle in ordine con <strong>Run → Run All Cells</strong>.</p>
+</div>
+<p>La funzione conserva i pesi dell’epoca con <strong>accuratezza di validazione più alta</strong> (la prima in caso di parità). Il test non entra nella selezione. La cache distingue dati, ingressi effettivi, configurazione e codice: ricarica i pesi solo per lo stesso esperimento.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/fig-curve-confronto.png" class="img-fluid figure-img"></p>
+<figcaption>Accuratezza train e validazione per le due rappresentazioni; le linee verticali segnano i checkpoint scelti.</figcaption>
+</figure>
+</div>
+<p>Nel <a href="lab-2026/04-feature-e-classificazione-TODO.ipynb">notebook TODO</a> il log-mel è svolto; l’<strong>esercizio 5</strong> richiede di preparare e addestrare la variante MFCC con le stesse API. Il <a href="lab-2026/04-feature-e-classificazione-SOLUZ.ipynb">SOLUZ</a> completa entrambi. Loss e accuratezza misurano aspetti diversi: la loss guida l’apprendimento, l’accuratezza conta le risposte corrette. Migliorare sul train non garantisce di migliorare su dati nuovi.</p>
 </div>
 </div>
 </div>
 </section>
 </section>
 <section id="sec-fc-confronto" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="sec-fc-confronto"><span class="header-section-number">4.7</span> Valutare la CNN: misurare e ascoltare</h2>
-<p>Dopo aver scelto l’epoca sulla validazione, valutiamo una sola volta la configurazione fissata sul test. L’accuratezza è la frazione di clip corretti; la macro-F1 media gli F1 delle classi con uguale peso.</p>
-<p><span class="math display">\[P_c=\frac{TP_c}{TP_c+FP_c},\quad R_c=\frac{TP_c}{TP_c+FN_c},\quad F_{1,c}=\frac{2P_cR_c}{P_c+R_c}.\]</span></p>
-<div id="cell-fc-test" class="cell" data-execution_count="6">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-fc-confronto"><span class="header-section-number">4.7</span> Valutare le due CNN: tabella e matrici di confusione</h2>
+<p>Fissate le due configurazioni e scelte le epoche sulla validazione, valutiamo entrambi i modelli sugli <strong>stessi 150 clip di test</strong>. Usiamo solo l’accuratezza:</p>
+<p><span class="math display">\[\mathrm{accuratezza}=\frac{\text{numero di clip classificati correttamente}}{\text{numero totale di clip}}.\]</span></p>
+<div id="fc-test" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pred_test <span class="op">=</span> al.predict(rete, X[<span class="st">"test"</span>])</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>veri <span class="op">=</span> dati[<span class="st">"test_y"</span>]</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>metriche <span class="op">=</span> al.classification_metrics(veri, pred_test)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Accuratezza:"</span>, <span class="bu">round</span>(metriche[<span class="st">"accuracy"</span>], <span class="dv">3</span>))</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Macro-F1:"</span>, <span class="bu">round</span>(metriche[<span class="st">"macro_f1"</span>], <span class="dv">3</span>))</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>al.plot_confusion(veri, pred_test, al.URBAN_CLASSES)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>errori <span class="op">=</span> np.flatnonzero(pred_test <span class="op">!=</span> veri)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> errori[:<span class="dv">3</span>]:</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Vero:"</span>, al.URBAN_CLASSES[veri[i]], <span class="st">"predetto:"</span>, al.URBAN_CLASSES[pred_test[i]])</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    al.listen(al.load_clip(split[<span class="st">"test"</span>][i][<span class="st">"file"</span>], sr<span class="op">=</span>FS), FS)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>risultati <span class="op">=</span> []</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>predizioni <span class="op">=</span> {}</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, rete, X, info <span class="kw">in</span> ((<span class="st">"Log-mel"</span>, rete_mel, X_mel, info_mel),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                            (<span class="st">"MFCC"</span>, rete_mfcc, X_mfcc, info_mfcc)):</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    pred_val <span class="op">=</span> al.predict(rete, X[<span class="st">"val"</span>])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    pred_test <span class="op">=</span> al.predict(rete, X[<span class="st">"test"</span>])</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    acc_val <span class="op">=</span> al.classification_metrics(dati[<span class="st">"val_y"</span>], pred_val)[<span class="st">"accuracy"</span>]</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    acc_test <span class="op">=</span> al.classification_metrics(dati[<span class="st">"test_y"</span>], pred_test)[<span class="st">"accuracy"</span>]</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    risultati.append([nome, info[<span class="st">"best_epoch"</span>], acc_val, acc_test])</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    predizioni[nome] <span class="op">=</span> pred_test</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Feature  | Epoca | Acc. val | Acc. test"</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, epoca, acc_val, acc_test <span class="kw">in</span> risultati:</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nome<span class="sc">:8s}</span><span class="ss"> | </span><span class="sc">{</span>epoca<span class="sc">:5d}</span><span class="ss"> | </span><span class="sc">{</span>acc_val<span class="sc">:8.1%}</span><span class="ss"> | </span><span class="sc">{</span>acc_test<span class="sc">:9.1%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Accuratezza: 0.293
-Macro-F1: 0.248</code></pre>
-</div>
-<div id="fc-test" class="cell-output cell-output-display">
-<div style="height:560px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="89c405f1-2e79-4acd-ac32-4b6bdb4973e5" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("89c405f1-2e79-4acd-ac32-4b6bdb4973e5")) {                    Plotly.newPlot(                        "89c405f1-2e79-4acd-ac32-4b6bdb4973e5",                        [{"colorscale":[[0.0,"rgb(247,251,255)"],[0.125,"rgb(222,235,247)"],[0.25,"rgb(198,219,239)"],[0.375,"rgb(158,202,225)"],[0.5,"rgb(107,174,214)"],[0.625,"rgb(66,146,198)"],[0.75,"rgb(33,113,181)"],[0.875,"rgb(8,81,156)"],[1.0,"rgb(8,48,107)"]],"hovertemplate":"vera %{y}\u003cbr\u003epredetta %{x}\u003cbr\u003e%{z}\u003cextra\u003e\u003c\u002fextra\u003e","text":[["","","5","","","1","","9","",""],["","3","1","","6","2","2","","","1"],["2","","11","","","","","","2",""],["","5","2","3","","","2","","1","2"],["","2","","","9","2","","2","",""],["1","","1","","","11","","1","","1"],["","9","","3","","","3","","",""],["","","1","","10","2","","2","",""],["","3","6","2","2","","","","","2"],["1","","7","","2","3","","","","2"]],"texttemplate":"%{text}","x":["air_conditioner","car_horn","children_playing","dog_bark","drilling","engine_idling","gun_shot","jackhammer","siren","street_music"],"y":["air_conditioner","car_horn","children_playing","dog_bark","drilling","engine_idling","gun_shot","jackhammer","siren","street_music"],"z":{"dtype":"i1","bdata":"AAAFAAABAAkAAAADAQAGAgIAAAECAAsAAAAAAAIAAAUCAwAAAgABAgACAAAJAgACAAABAAEAAAsAAQABAAkAAwAAAwAAAAAAAQAKAgACAAAAAwYCAgAAAAACAQAHAAIDAAAAAg==","shape":"10, 10"},"type":"heatmap"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"yaxis":{"title":{"text":"classe vera"},"autorange":"reversed"},"title":{"text":"Matrice di confusione"},"xaxis":{"title":{"text":"classe predetta"}},"height":560},                        {"responsive": true}                    ).then(function(){
-                            
-var gd = document.getElementById('89c405f1-2e79-4acd-ac32-4b6bdb4973e5');
-var x = new MutationObserver(function (mutations, observer) {{
-        var display = window.getComputedStyle(gd).display;
-        if (!display || display === 'none') {{
-            console.log([gd, 'removed!']);
-            Plotly.purge(gd);
-            observer.disconnect();
-        }}
-}});
-
-// Listen for the removal of the full notebook cells
-var notebookContainer = gd.closest('#notebook-container');
-if (notebookContainer) {{
-    x.observe(notebookContainer, {childList: true});
-}}
-
-// Listen for the clearing of the current output cell
-var outputEl = gd.closest('.output');
-if (outputEl) {{
-    x.observe(outputEl, {childList: true});
-}}
-
-                        })                };            </script>        </div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Vero: air_conditioner predetto: jackhammer
-Vero: air_conditioner predetto: engine_idling
-Vero: air_conditioner predetto: jackhammer</code></pre>
+<pre><code>Feature  | Epoca | Acc. val | Acc. test
+Log-mel  |     8 |    44.0% |     29.3%
+MFCC     |     8 |    41.0% |     42.7%</code></pre>
 </div>
 </div>
-<p>La matrice mostra conteggi: righe vere e colonne predette. Gli elementi fuori diagonale sono errori. L’ascolto suggerisce ipotesi, ma non autorizza a scegliere iperparametri sul test. I risultati riguardano questo sottoinsieme e non garantiscono le stesse prestazioni su altri suoni.</p>
+<section id="risultati-dellesperimento-registrato" class="level3">
+<h3 class="anchored" data-anchor-id="risultati-dellesperimento-registrato">Risultati dell’esperimento registrato</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ingresso</th>
+<th>Matrice per clip</th>
+<th style="text-align: right;">Epoca scelta</th>
+<th style="text-align: right;">Accuratezza val (100 clip)</th>
+<th style="text-align: right;">Accuratezza test (150 clip)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Log-mel</td>
+<td>64 × 173</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">44.0%</td>
+<td style="text-align: right;">29.3%</td>
+</tr>
+<tr class="even">
+<td>MFCC</td>
+<td>20 × 173</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">41.0%</td>
+<td style="text-align: right;">42.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Con 600 clip di train, 8 epoche e seed 42, log-mel riconosce <strong>44 clip su 150</strong>, MFCC <strong>64 su 150</strong>. La graduatoria sul test è diversa da quella in validazione: non scegliamo una nuova epoca o un nuovo numero di coefficienti dopo aver visto il test. Questo singolo esperimento didattico non dimostra una superiorità generale degli MFCC; per una conclusione più ampia occorrono più fold e seed con lo stesso protocollo.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/fig-confusione-logmel.png" class="img-fluid figure-img"></p>
+<figcaption>Matrice di confusione della CNN log-mel sul test: conteggi dei clip.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/fig-confusione-mfcc.png" class="img-fluid figure-img"></p>
+<figcaption>Matrice di confusione della CNN MFCC sul medesimo test: conteggi dei clip.</figcaption>
+</figure>
+</div>
+<p>Le righe sono le <strong>classi vere</strong>, le colonne quelle <strong>predette</strong>, nello stesso ordine in entrambe le matrici. Ogni riga somma a 15 e tutta la matrice a 150. La diagonale contiene le classificazioni corrette: la sua somma divisa per 150 dà l’accuratezza della tabella. Le altre celle indicano gli errori. Nel notebook le matrici si costruiscono con <code>al.plot_confusion</code>.</p>
+<p>L’<strong>esercizio 6</strong> completa la riga MFCC della tabella e la seconda matrice, confrontando una classe e ascoltando un errore. L’ascolto suggerisce ipotesi per nuovi esperimenti; non autorizza a ottimizzare sul test già osservato.</p>
+</section>
 </section>
 <section id="sec-fc-limiti" class="level2" data-number="4.8">
 <h2 data-number="4.8" class="anchored" data-anchor-id="sec-fc-limiti"><span class="header-section-number">4.8</span> Limiti: il suono cambia, la classe può restare uguale</h2>
@@ -869,12 +955,12 @@ Vero: air_conditioner predetto: jackhammer</code></pre>
 <div id="fc-robustezza" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> al.load_clip(split[<span class="st">"val"</span>][<span class="dv">0</span>][<span class="st">"file"</span>], sr<span class="op">=</span>FS)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y_rumoroso <span class="op">=</span> al.add_noise(y, snr_db<span class="op">=</span><span class="dv">10</span>, seed<span class="op">=</span><span class="dv">11</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, audio <span class="kw">in</span> ((<span class="st">"Originale"</span>, y), (<span class="st">"Con rumore"</span>, y_rumoroso)):</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    mel <span class="op">=</span> al.log_mel(audio, FS)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    ingresso <span class="op">=</span> ((mel<span class="op">-</span>media)<span class="op">/</span>std)[<span class="va">None</span>, <span class="va">None</span>].astype(<span class="st">"float32"</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nome, <span class="st">"→"</span>, al.URBAN_CLASSES[al.predict(rete, ingresso)[<span class="dv">0</span>]])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> al.load_clip(split[<span class="st">"val"</span>][<span class="dv">0</span>][<span class="st">"file"</span>], sr<span class="op">=</span>FS)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y_rumoroso <span class="op">=</span> al.add_noise(y, snr_db<span class="op">=</span><span class="dv">10</span>, seed<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, audio <span class="kw">in</span> ((<span class="st">"Originale"</span>, y), (<span class="st">"Con rumore"</span>, y_rumoroso)):</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    mel <span class="op">=</span> al.log_mel(audio, FS)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    ingresso <span class="op">=</span> ((mel<span class="op">-</span>norma_mel[<span class="st">"mean"</span>])<span class="op">/</span>norma_mel[<span class="st">"std"</span>])[<span class="va">None</span>, <span class="va">None</span>].astype(<span class="st">"float32"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nome, <span class="st">"→"</span>, al.URBAN_CLASSES[al.predict(rete_mel, ingresso)[<span class="dv">0</span>]])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Originale → children_playing
@@ -888,7 +974,7 @@ Con rumore → children_playing</code></pre>
 <h2 data-number="4.9" class="anchored" data-anchor-id="sec-fc-ponte"><span class="header-section-number">4.9</span> Il ponte verso gli embedding preaddestrati</h2>
 <p>Gli MFCC seguono una ricetta fissa; la CNN impara una rappresentazione sui nostri dati. Un modello <strong>preaddestrato</strong> offre una terza strada: riusare vettori, o embedding, appresi su raccolte molto più grandi e allenare soltanto un classificatore leggero.</p>
 <p>Nel prossimo capitolo studieremo anche modelli audio-testo come CLAP. La classificazione <strong>zero-shot</strong> non richiede esempi etichettati per addestrare il classificatore sul compito bersaglio; non garantisce che le categorie fossero assenti dai dati di preaddestramento. La similarità fra audio e descrizioni dipende inoltre dalle frasi candidate: aggiungere una frase può cambiare i punteggi relativi.</p>
-<p>Il confronto fra MFCC, CNN ed embedding va condotto sullo stesso protocollo; non esiste una graduatoria di accuratezza valida per ogni dominio.</p>
+<p>Il confronto fra CNN su log-mel, CNN su MFCC ed embedding va condotto sullo stesso protocollo; non esiste una graduatoria di accuratezza valida per ogni dominio.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -899,7 +985,7 @@ Con rumore → children_playing</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Una feature è un riassunto progettato con una formula esplicita: rende il segnale confrontabile per un modello leggero, ma scarta parte dell’informazione originale. Aggregare una matrice tempo-frequenza con media e deviazione standard cancella l’ordine dei frame; conservarla come immagine 2D permette a una CNN di leggere pattern locali, ma richiede più dati per non andare in overfitting. Un confronto scientifico valido esige gli stessi clip, l’assenza di data leakage tra sorgenti, la scelta degli iperparametri sulla sola validazione e l’ispezione acustica degli errori sul test.</p>
+<p>Una feature è un riassunto progettato con una formula esplicita: rende il segnale confrontabile per un modello leggero, ma scarta parte dell’informazione originale. Log-mel e MFCC conservano entrambi la sequenza temporale; cambia il significato delle righe. La CNN apprende i filtri sui dati e può andare in overfitting. Un confronto scientifico valido esige gli stessi clip, l’assenza di data leakage tra sorgenti, la scelta degli iperparametri sulla sola validazione e l’ispezione acustica degli errori sul test.</p>
 </div>
 </div>
 </section>
@@ -911,13 +997,13 @@ Con rumore → children_playing</code></pre>
 <div id="cell-fc-chroma" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(FS)<span class="op">/</span>FS</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>accordo <span class="op">=</span> <span class="bu">sum</span>(np.sin(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>librosa.midi_to_hz(m)<span class="op">*</span>t) <span class="cf">for</span> m <span class="kw">in</span> (<span class="dv">60</span>, <span class="dv">64</span>, <span class="dv">67</span>))<span class="op">/</span><span class="dv">6</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>profilo <span class="op">=</span> librosa.feature.chroma_stft(y<span class="op">=</span>accordo, sr<span class="op">=</span>FS).mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>ax.bar([<span class="st">"C"</span>, <span class="st">"C#"</span>, <span class="st">"D"</span>, <span class="st">"D#"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>, <span class="st">"F#"</span>, <span class="st">"G"</span>, <span class="st">"G#"</span>, <span class="st">"A"</span>, <span class="st">"A#"</span>, <span class="st">"B"</span>], profilo)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Accordo sintetico Do–Mi–Sol"</span>, ylabel<span class="op">=</span><span class="st">"Chroma medio"</span>)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(FS)<span class="op">/</span>FS</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>accordo <span class="op">=</span> <span class="bu">sum</span>(np.sin(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>librosa.midi_to_hz(m)<span class="op">*</span>t) <span class="cf">for</span> m <span class="kw">in</span> (<span class="dv">60</span>, <span class="dv">64</span>, <span class="dv">67</span>))<span class="op">/</span><span class="dv">6</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>profilo <span class="op">=</span> librosa.feature.chroma_stft(y<span class="op">=</span>accordo, sr<span class="op">=</span>FS).mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>ax.bar([<span class="st">"C"</span>, <span class="st">"C#"</span>, <span class="st">"D"</span>, <span class="st">"D#"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>, <span class="st">"F#"</span>, <span class="st">"G"</span>, <span class="st">"G#"</span>, <span class="st">"A"</span>, <span class="st">"A#"</span>, <span class="st">"B"</span>], profilo)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Accordo sintetico Do–Mi–Sol"</span>, ylabel<span class="op">=</span><span class="st">"Chroma medio"</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -969,20 +1055,20 @@ Con rumore → children_playing</code></pre>
 </tr>
 <tr class="odd">
 <td><strong>Apprendimento su mappa 2D</strong></td>
-<td>CNN 2D su <span class="math inline">\(L_{\text{Mel}} \in \mathbb{R}^{1\times 64\times 173}\)</span> con <span class="math inline">\(\text{Conv}(3\times 3) \to \text{Pool}(2\times 2) \to \text{GAP}\)</span></td>
+<td>CNN 2D su log-mel <span class="math inline">\(64\times173\)</span> o MFCC <span class="math inline">\(20\times173\)</span> con <span class="math inline">\(\text{Conv}(3\times 3) \to \text{Pool}(2\times 2) \to \text{GAP}\)</span></td>
 <td>Standardizzazione calcolata <strong>solo sul train</strong>; epoca migliore selezionata sul picco di accuratezza in <strong>validazione</strong></td>
 </tr>
 <tr class="even">
 <td><strong>Valutazione multiclasse</strong></td>
-<td><span class="math inline">\(\text{Acc}\)</span>, <span class="math inline">\(\text{Precision}_c\)</span>, <span class="math inline">\(\text{Recall}_c\)</span>, <span class="math inline">\(F_{1,c} = \frac{2P_c R_c}{P_c + R_c}\)</span>, Matrice di confusione <span class="math inline">\(C_{i,j}\)</span></td>
-<td>Confrontare modelli sugli stessi clip di test e <strong>ascoltare i falsi positivi/negativi</strong> risalendo al file audio originale</td>
+<td>Accuratezza = clip corretti / clip totali; matrice di confusione</td>
+<td>Stessi clip di test, righe vere e colonne predette; ascoltare gli errori</td>
 </tr>
 </tbody>
 </table>
 <section id="tre-idee-da-portare-al-capitolo-successivo" class="level3">
 <h3 class="anchored" data-anchor-id="tre-idee-da-portare-al-capitolo-successivo">Tre idee da portare al capitolo successivo</h3>
 <ol type="1">
-<li><strong>Feature progettate a mano vs rappresentazioni apprese</strong>: gli MFCC comprimono il timbro con una formula fissa che funziona bene anche con poche centinaia di clip; una CNN impara i filtri dai dati ma soffre quando il dataset di addestramento è piccolo.</li>
+<li><strong>Rappresentazione e modello hanno ruoli distinti</strong>: log-mel e MFCC sono due ingressi calcolati con formule fisse; la CNN apprende i propri filtri su ciascuno. Il confronto tiene fissi file e architettura.</li>
 <li><strong>Il trasferimento di rappresentazione (embedding preaddestrati)</strong>: invece di addestrare una rete da zero su pochi esempi, nel Capitolo 5 useremo reti preaddestrate su milioni di clip per estrarre vettori ricchi di significato semantico (<em>embedding</em>) su cui allenare classificatori leggerissimi.</li>
 <li><strong>Dai classificatori a classi chiuse ai modelli multimodali (audio-testo)</strong>: supereremo il limite delle dieci etichette fisse proiettando suoni e descrizioni testuali nello stesso spazio vettoriale (CLAP), aprendo la strada alla ricerca per similarità e alla classificazione <em>zero-shot</em>.</li>
 </ol>
@@ -1001,7 +1087,7 @@ Con rumore → children_playing</code></pre>
 </section>
 <section id="sec-fc-laboratorio" class="level2" data-number="4.13">
 <h2 data-number="4.13" class="anchored" data-anchor-id="sec-fc-laboratorio"><span class="header-section-number">4.13</span> Laboratorio: Mel e MFCC passo per passo</h2>
-<p>I notebook <a href="lab-2026/04-feature-e-classificazione-TODO.ipynb">TODO</a>, <a href="lab-2026/04-feature-e-classificazione-SOLUZ.ipynb">SOLUZ</a> e <a href="lab-2026/04-feature-e-classificazione-demo.ipynb">demo</a> usano esclusivamente <code>audiolab</code> e segnali sintetici di un secondo. I primi quattro esercizi richiedono di cambiare un parametro; gli ultimi due guidano l’apprendimento della CNN e l’interpretazione dei risultati. Ogni esempio include spiegazione Markdown, codice, indicazioni su che cosa osservare e una consegna esplicita.</p>
+<p>I notebook <a href="lab-2026/04-feature-e-classificazione-TODO.ipynb">TODO</a>, <a href="lab-2026/04-feature-e-classificazione-SOLUZ.ipynb">SOLUZ</a> e <a href="lab-2026/04-feature-e-classificazione-demo.ipynb">demo</a> usano <code>audiolab</code> per le elaborazioni audio e per la CNN: segnali sintetici di un secondo nei primi quattro esempi e clip UrbanSound8K di quattro secondi nei successivi. I primi quattro esercizi richiedono di cambiare un parametro; gli ultimi due presentano il log-mel svolto e lasciano agli studenti la CNN su MFCC e il confronto dei risultati. Ogni esempio include spiegazione Markdown, codice, indicazioni su che cosa osservare e una consegna esplicita.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1038,13 +1124,13 @@ Con rumore → children_playing</code></pre>
 </tr>
 <tr class="odd">
 <td>5. Apprendimento CNN</td>
-<td><code>al.prepare_features</code>, <code>al.train_or_load_cnn</code></td>
-<td>Leggere loss, F1 ed epoca scelta</td>
+<td><code>al.prepare_features</code>, <code>al.prepare_cnn_inputs</code>, <code>al.train_or_load_cnn</code></td>
+<td>Ripetere con MFCC il training log-mel svolto</td>
 </tr>
 <tr class="even">
 <td>6. Risultati</td>
 <td><code>al.predict</code>, <code>al.classification_metrics</code>, <code>al.plot_confusion</code></td>
-<td>Metriche e ascolto di un errore</td>
+<td>Completare tabella e matrice MFCC, confrontare e ascoltare</td>
 </tr>
 </tbody>
 </table>
@@ -1109,19 +1195,19 @@ Mostra la risposta
 </summary>
 <p>Nella DCT del log-Mel, il coefficiente zero è proporzionale alla media dei livelli logaritmici delle bande del frame. È quindi legato al livello complessivo della rappresentazione, non alla frequenza fondamentale. Il suo significato preciso dipende anche dalla normalizzazione e dall’eventuale sostituzione con una misura d’energia.</p>
 </details>
-<p><strong>9. Come si possono riassumere gli MFCC di un intero clip audio con pochi valori?</strong></p>
+<p><strong>9. Perché nell’esercizio CNN usiamo matrici MFCC da 20 × 173 e non un vettore medio?</strong></p>
 <details class="risposta">
 <summary>
 Mostra la risposta
 </summary>
-<p>Per ciascun coefficiente si possono calcolare la media e la deviazione standard nel tempo. La media descrive il profilo timbrico medio e la deviazione standard quanto varia durante il clip. Si ottiene così un vettore di lunghezza fissa, perdendo però l’ordine in cui si presentano le variazioni.</p>
+<p>Conserviamo tutti i frame per confrontare due mappe 2D sulla stessa CNN. I 20 coefficienti derivano dalle 64 bande log-mel; quattro pooling dimezzano le righe fino a una. I 13 coefficienti dell’esempio teorico non basterebbero per questi quattro pooling. Il pooling globale finale mantiene uguale il numero di parametri della rete.</p>
 </details>
-<p><strong>10. Come si definiscono precisione, richiamo e macro-F1, e perché integrano l’accuratezza in presenza di classi sbilanciate?</strong></p>
+<p><strong>10. Come ricavi l’accuratezza dalla matrice di confusione?</strong></p>
 <details class="risposta">
 <summary>
 Mostra la risposta
 </summary>
-<p>Per una classe, <span class="math inline">\(P=TP/(TP+FP)\)</span>, <span class="math inline">\(R=TP/(TP+FN)\)</span> e <span class="math inline">\(F_1=2PR/(P+R)\)</span>: <span class="math inline">\(TP\)</span> sono veri positivi, <span class="math inline">\(FP\)</span> falsi positivi e <span class="math inline">\(FN\)</span> falsi negativi. La macro-F1 è <span class="math inline">\(\frac1C\sum_{c=1}^C F_{1,c}\)</span> e pesa ugualmente le <span class="math inline">\(C\)</span> classi; l’accuratezza può invece favorire quelle numerose. I casi con denominatore nullo richiedono una convenzione dichiarata.</p>
+<p>Sommi i conteggi sulla diagonale, cioè le classificazioni corrette, e dividi per la somma di tutte le celle. Per esempio 64 clip corretti su 150 danno circa 42,7%. Le celle fuori diagonale mostrano quali classi sono state confuse.</p>
 </details>
 <p><strong>11. Perché una CNN può usare uno spettrogramma log-Mel come ingresso e quali ruoli hanno convoluzioni, pooling e global average pooling?</strong></p>
 <details class="risposta">
@@ -1174,7 +1260,7 @@ Mostra la risposta
 </section>
 <section id="sec-cheatsheet-lezione-4" class="level2" data-number="4.16">
 <h2 data-number="4.16" class="anchored" data-anchor-id="sec-cheatsheet-lezione-4"><span class="header-section-number">4.16</span> Cheatsheet della lezione</h2>
-<p>Riepilogo compatto di tutti i <strong>descrittori acustici</strong>, della catena <strong>STFT <span class="math inline">\(\to\)</span> Mel <span class="math inline">\(\to\)</span> Log-Mel <span class="math inline">\(\to\)</span> MFCC</strong>, del <strong>protocollo di valutazione</strong> e delle <strong>API <code>audiolab</code></strong> della Lezione 4, consultabile qui sotto oppure apribile e stampabile in una scheda separata.</p>
+<p>Riepilogo compatto della catena <strong>STFT <span class="math inline">\(\to\)</span> Mel <span class="math inline">\(\to\)</span> Log-Mel <span class="math inline">\(\to\)</span> MFCC</strong>, del <strong>confronto CNN log-mel/MFCC</strong> e delle <strong>API <code>audiolab</code></strong> della Lezione 4, consultabile qui sotto oppure apribile e stampabile in una scheda separata.</p>
 <div style="margin: 0.6rem 0 1rem 0;">
   <a class="slide-deck-btn" href="04-feature-e-classificazione-cheatsheet.html" target="_blank" rel="noopener">
     🖨️ Apri / Stampa il Cheatsheet in una scheda separata ↗
@@ -1205,29 +1291,29 @@ Mostra la risposta
 <tr class="header">
 <th>Passaggio</th>
 <th>Formula</th>
-<th>Perché serve e dimensioni tipiche (<span class="math inline">\(F_s=22050, N_{\mathrm{FFT}}=2048, H=512\)</span>)</th>
+<th>Perché serve e dimensioni tipiche (<span class="math inline">\(F_s=22050, N_{\mathrm{FFT}}=1024, H=512\)</span>)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>1. Scala percettiva Mel</strong></td>
 <td><span class="math inline">\(m(f) = 2595\log_{10}\!\left(1 + \frac{f}{700}\right)\)</span></td>
-<td>Lineare sotto <span class="math inline">\(1\text{ kHz}\)</span>, logaritmica sopra <span class="math inline">\(1\text{ kHz}\)</span> (risoluzione cocleare)</td>
+<td>Convenzione HTK: quasi lineare a basse frequenze; nel codice usiamo Slaney</td>
 </tr>
 <tr class="even">
 <td><strong>2. Banco di filtri triangolari (<span class="math inline">\(B\)</span>)</strong></td>
 <td><span class="math inline">\(M = B \cdot |X|^2\)</span></td>
-<td>Raggruppa le <span class="math inline">\(1025\)</span> righe FFT in <strong><span class="math inline">\(N_{\mathrm{mel}} = 64\)</span> o <span class="math inline">\(128\)</span> bande Mel</strong></td>
+<td>Raggruppa le <span class="math inline">\(513\)</span> righe FFT in <strong>64 bande Mel</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>3. Compressione logaritmica (Log-Mel)</strong></td>
 <td><span class="math inline">\(L(\ell, m) = 10\log_{10}\!\bigl(\max(M(\ell, m), \varepsilon)\bigr)\)</span></td>
-<td>Percezione logaritmica dell’intensità; <strong>ingresso 2D ideale per le CNN</strong></td>
+<td>Percezione logaritmica dell’intensità; <strong>uno dei due ingressi della CNN</strong></td>
 </tr>
 <tr class="even">
 <td><strong>4. DCT e coefficienti MFCC</strong></td>
 <td><span class="math inline">\(c_r(m) = \sum_{\ell=0}^{N_{\mathrm{mel}}-1} L(\ell, m)\cos\!\left[\frac{\pi r}{N_{\mathrm{mel}}}\left(\ell + \frac{1}{2}\right)\right]\)</span></td>
-<td>Decorrela le bande e compatta l’<strong>inviluppo spettrale</strong> nei primi <strong><span class="math inline">\(N_{\mathrm{mfcc}} = 13\text{–}20\)</span> coefficienti</strong></td>
+<td>Tende a ridurre la correlazione e compatta l’<strong>inviluppo spettrale</strong> nei primi <strong><span class="math inline">\(N_{\mathrm{mfcc}} = 13\text{–}20\)</span> coefficienti</strong></td>
 </tr>
 </tbody>
 </table>
@@ -1235,21 +1321,23 @@ Mostra la risposta
 <section id="cnn-2d-protocollo-e-metriche" class="level3">
 <h3 class="anchored" data-anchor-id="cnn-2d-protocollo-e-metriche">3. CNN 2D, Protocollo e Metriche</h3>
 <ul>
-<li><strong>CNN 2D su Log-Mel:</strong> opera direttamente sulla mappa <code>(1, N_mel, T)</code> con filtri <code>Conv2d(3×3)</code> + <em>Global Average Pooling</em>.</li>
+<li><strong>Due ingressi per la stessa CNN:</strong> log-mel <code>(1, 64, 173)</code> e MFCC <code>(1, 20, 173)</code>; quattro blocchi convoluzione/pooling e pooling globale finale. Statistiche separate sul solo train, epoca scelta con accuratezza di validazione.</li>
 <li><strong>Prevenzione del <em>Data Leakage</em>:</strong> spezzoni della stessa registrazione sorgente devono stare nello <strong>stesso fold</strong> (usare sempre gli split ufficiali train / validation / test).</li>
-<li><strong>Metriche:</strong> <span class="math inline">\(\mathrm{Accuracy}\)</span>, <span class="math inline">\(\mathrm{Precision}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FP}_c}\)</span>, <span class="math inline">\(\mathrm{Recall}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FN}_c}\)</span>, <span class="math inline">\(F_{1,c} = \frac{2\,\mathrm{Prec}_c\,\mathrm{Rec}_c}{\mathrm{Prec}_c+\mathrm{Rec}_c}\)</span> e <strong>matrice di confusione</strong>.</li>
+<li><strong>Accuratezza:</strong> numero di clip corretti / numero totale di clip. Nella matrice di confusione le righe sono vere e le colonne predette; la somma della diagonale conta le risposte corrette.</li>
 </ul>
 </section>
 <section id="prontuario-rapido-delle-funzioni-audiolab-lezione-4" class="level3">
 <h3 class="anchored" data-anchor-id="prontuario-rapido-delle-funzioni-audiolab-lezione-4">4. Prontuario rapido delle funzioni <code>audiolab</code> (Lezione 4)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>suono <span class="op">=</span> al.sine(<span class="dv">440</span>, <span class="dv">1</span>, <span class="dv">22050</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>frequenze, P <span class="op">=</span> al.stft_power(suono, <span class="dv">22050</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> al.mel_filterbank(<span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> B <span class="op">@</span> P</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> al.log_mel(suono, <span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> al.mfcc_matrix(suono, <span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>, n_mfcc<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Apprendimento e valutazione: esempi 5 e 6 del notebook.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>suono <span class="op">=</span> al.sine(<span class="dv">440</span>, <span class="dv">1</span>, <span class="dv">22050</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>frequenze, P <span class="op">=</span> al.stft_power(suono, <span class="dv">22050</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> al.mel_filterbank(<span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> B <span class="op">@</span> P</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> al.log_mel(suono, <span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> al.mfcc_matrix(suono, <span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">12</span>, n_mfcc<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>X_mel, norma_mel <span class="op">=</span> al.prepare_cnn_inputs(dati, <span class="st">"log-mel"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>X_mfcc, norma_mfcc <span class="op">=</span> al.prepare_cnn_inputs(dati, <span class="st">"mfcc"</span>, n_mfcc<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Apprendimento e confronto: esempi 5 e 6 del notebook.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
 </div>

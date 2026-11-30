@@ -268,6 +268,56 @@ def prepare_features(split, directory, config=URBAN_CONFIG):
     return data, key
 
 
+def prepare_cnn_inputs(data, representation="log-mel", n_mfcc=20):
+    """Prepare log-mel or MFCC matrices for the same small CNN.
+
+    MFCCs are computed from the cached, unstandardised log-mel matrices with
+    an orthonormal DCT-II along the bands. Time frames are preserved. One
+    global mean and standard deviation are fitted on training values only,
+    independently for each representation, and reused on validation and test.
+
+    Parameters
+    ----------
+    data : dict
+        Arrays returned by ``prepare_features()``.
+    representation : str, default "log-mel"
+        Either "log-mel" or "mfcc".
+    n_mfcc : int, default 20
+        Retained coefficients, including coefficient zero; used for "mfcc".
+        At least 16 are needed for the four 2x2 pooling layers of this CNN.
+
+    Returns
+    -------
+    (dict, dict)
+        Inputs keyed by train/val/test, shaped (clips, 1, rows, frames),
+        and normalisation metadata (mean, std, representation, n_mfcc).
+
+    Examples
+    --------
+    >>> X_mel, norm_mel = al.prepare_cnn_inputs(data, "log-mel")
+    >>> X_mfcc, norm_mfcc = al.prepare_cnn_inputs(data, "mfcc", n_mfcc=20)
+    """
+    if representation not in ("log-mel", "mfcc"):
+        raise ValueError('representation must be "log-mel" or "mfcc"')
+    matrices = {name: np.asarray(data[f"{name}_mel"])
+                for name in ("train", "val", "test")}
+    if representation == "mfcc":
+        if not isinstance(n_mfcc, int) or not 16 <= n_mfcc <= matrices["train"].shape[-2]:
+            raise ValueError("n_mfcc must be between 16 and the number of Mel bands")
+        matrices = {name: np.stack([librosa.feature.mfcc(S=mel, n_mfcc=n_mfcc)
+                                   for mel in values])
+                    for name, values in matrices.items()}
+    if any(values.ndim != 3 or min(values.shape[-2:]) < 16
+           for values in matrices.values()):
+        raise ValueError("Each clip needs at least 16 rows and 16 time frames")
+    mean = float(matrices["train"].mean())
+    std = max(float(matrices["train"].std()), 1e-6)
+    X = {name: ((values - mean) / std)[:, None].astype(np.float32)
+         for name, values in matrices.items()}
+    return X, dict(mean=mean, std=std, representation=representation,
+                   n_mfcc=n_mfcc if representation == "mfcc" else None)
+
+
 def build_cnn(n_classes=10, channels=(16, 32, 64, 128)):
     """A simple CNN for the urban sounds: four convolution+ReLU+pool blocks, an
     adaptive pooling and a final linear layer.
@@ -391,7 +441,7 @@ def predict(net, X, batch=32):
 def train_or_load_cnn(X_train, y_train, X_val, y_val, directory, key, epochs=8, seed=42):
     """Train the small network (or reload the weights from the cache).
 
-    Model selection uses the macro-F1 of the validation split; the test split is
+    Model selection uses the accuracy of the validation split (first best epoch); the test split is
     never touched.
 
     Parameters
@@ -421,13 +471,25 @@ def train_or_load_cnn(X_train, y_train, X_val, y_val, directory, key, epochs=8, 
     import torch
     from torch import nn
     from torch.utils.data import DataLoader, TensorDataset
-    from sklearn.metrics import f1_score
 
     torch.set_num_threads(min(4, torch.get_num_threads()))
     torch.manual_seed(seed)
     torch.use_deterministic_algorithms(True)
     net = build_sound_cnn()
-    spec = dict(epochs=epochs, seed=seed, batch=32, lr=0.001, torch=str(torch.__version__))
+    if epochs < 1:
+        raise ValueError("epochs must be at least 1")
+    # Fingerprint actual inputs/labels: different representations cannot reuse
+    # each other's weights, even when the caller supplies the same dataset key.
+    fingerprint = hashlib.sha256()
+    for values in (X_train, y_train, X_val, y_val):
+        array = np.ascontiguousarray(values)
+        fingerprint.update(str((array.shape, str(array.dtype))).encode())
+        fingerprint.update(array.tobytes())
+    spec = dict(epochs=epochs, seed=seed, batch=32, lr=0.001,
+                selection_metric="accuracy", inputs=fingerprint.hexdigest(),
+                implementation=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                torch=str(torch.__version__))
+    Path(directory).mkdir(parents=True, exist_ok=True)
     tag = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:8]
     path = Path(directory) / f"cnn-{key}-{tag}.pt"
     info = path.with_suffix(".json")
@@ -457,16 +519,15 @@ def train_or_load_cnn(X_train, y_train, X_val, y_val, directory, key, epochs=8, 
             total += loss.item() * len(yb)
         pred_train = predict(net, X_train)
         pred_val = predict(net, X_val)
-        f1 = f1_score(y_val, pred_val, labels=range(10), average="macro", zero_division=0)
+        accuracy = float(np.mean(y_val == pred_val))
         history.append(dict(epoch=epoch, loss=total / len(y_train),
-                            train_f1=float(f1_score(y_train, pred_train, labels=range(10),
-                                                    average="macro", zero_division=0)),
-                            val_f1=float(f1)))
-        if f1 > best:
-            best = f1
+                            train_accuracy=float(np.mean(y_train == pred_train)),
+                            val_accuracy=accuracy))
+        if accuracy > best:
+            best = accuracy
             state = copy.deepcopy(net.state_dict())
             best_epoch = epoch
-        print(f"Epoca {epoch}: loss {total / len(y_train):.3f}, macro-F1 val {f1:.3f}",
+        print(f"Epoca {epoch}: loss {total / len(y_train):.3f}, accuratezza val {accuracy:.3f}",
               flush=True)
     net.load_state_dict(state)
     meta = dict(config=spec, history=history, best_epoch=best_epoch,
