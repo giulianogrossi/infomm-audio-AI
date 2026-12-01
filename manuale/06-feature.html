@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>feature – audiolab · Manuale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4469d617958d98ac575a98bb526105ec.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="manuale.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-feature.html">Feature audio</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Ricerca" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Ricerca"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guida alla libreria audiolab</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-file-ascolto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">File, percorsi e ascolto</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-misure-grafici.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misure e grafici</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-segnali-onde.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segnali sintetici e onde</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-spettro-stft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spettro e spettrogrammi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-filtri-effetti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Filtri ed effetti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-feature.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Feature audio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-classificazione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classificazione</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-modelli-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelli IA preaddestrati</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-analisi-portabile.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analisi portabile nel browser</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-fusione-audio-video.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fusione audio-video</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./indice-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Indice alfabetico delle funzioni</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">In questa pagina</h2>
+   
+  <ul>
+  <li><a href="#06-feature" id="toc-06-feature" class="nav-link active" data-scroll-target="#06-feature">Feature audio</a>
+  <ul class="collapse">
+  <li><a href="#in-questa-sezione" id="toc-in-questa-sezione" class="nav-link" data-scroll-target="#in-questa-sezione">In questa sezione</a></li>
+  <li><a href="#modulo-features" id="toc-modulo-features" class="nav-link" data-scroll-target="#modulo-features">Modulo <code>features</code></a>
+  <ul class="collapse">
+  <li><a href="#fn-mel_spectrogram" id="toc-fn-mel_spectrogram" class="nav-link" data-scroll-target="#fn-mel_spectrogram"><code>mel_spectrogram</code></a></li>
+  <li><a href="#fn-stft_power" id="toc-fn-stft_power" class="nav-link" data-scroll-target="#fn-stft_power"><code>stft_power</code></a></li>
+  <li><a href="#fn-mel_filterbank" id="toc-fn-mel_filterbank" class="nav-link" data-scroll-target="#fn-mel_filterbank"><code>mel_filterbank</code></a></li>
+  <li><a href="#fn-mel_frequencies" id="toc-fn-mel_frequencies" class="nav-link" data-scroll-target="#fn-mel_frequencies"><code>mel_frequencies</code></a></li>
+  <li><a href="#fn-log_mel" id="toc-fn-log_mel" class="nav-link" data-scroll-target="#fn-log_mel"><code>log_mel</code></a></li>
+  <li><a href="#fn-mfcc_matrix" id="toc-fn-mfcc_matrix" class="nav-link" data-scroll-target="#fn-mfcc_matrix"><code>mfcc_matrix</code></a></li>
+  <li><a href="#fn-delta" id="toc-fn-delta" class="nav-link" data-scroll-target="#fn-delta"><code>delta</code></a></li>
+  <li><a href="#fn-add_noise" id="toc-fn-add_noise" class="nav-link" data-scroll-target="#fn-add_noise"><code>add_noise</code></a></li>
+  <li><a href="#fn-chroma_profile" id="toc-fn-chroma_profile" class="nav-link" data-scroll-target="#fn-chroma_profile"><code>chroma_profile</code></a></li>
+  <li><a href="#fn-plot_mel_filterbank" id="toc-fn-plot_mel_filterbank" class="nav-link" data-scroll-target="#fn-plot_mel_filterbank"><code>plot_mel_filterbank</code></a></li>
+  <li><a href="#fn-plot_mfcc" id="toc-fn-plot_mfcc" class="nav-link" data-scroll-target="#fn-plot_mfcc"><code>plot_mfcc</code></a></li>
+  <li><a href="#fn-plot_chroma" id="toc-fn-plot_chroma" class="nav-link" data-scroll-target="#fn-plot_chroma"><code>plot_chroma</code></a></li>
+  <li><a href="#fn-time_features" id="toc-fn-time_features" class="nav-link" data-scroll-target="#fn-time_features"><code>time_features</code></a></li>
+  <li><a href="#fn-spectral_features" id="toc-fn-spectral_features" class="nav-link" data-scroll-target="#fn-spectral_features"><code>spectral_features</code></a></li>
+  <li><a href="#fn-mfcc_features" id="toc-fn-mfcc_features" class="nav-link" data-scroll-target="#fn-mfcc_features"><code>mfcc_features</code></a></li>
+  <li><a href="#fn-all_features" id="toc-fn-all_features" class="nav-link" data-scroll-target="#fn-all_features"><code>all_features</code></a></li>
+  <li><a href="#fn-chord_templates" id="toc-fn-chord_templates" class="nav-link" data-scroll-target="#fn-chord_templates"><code>chord_templates</code></a></li>
+  <li><a href="#fn-recognize_chord" id="toc-fn-recognize_chord" class="nav-link" data-scroll-target="#fn-recognize_chord"><code>recognize_chord</code></a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="06-feature" class="level1">
+<h1>Feature audio</h1>
+<p>Calcolare descrittori, rappresentazioni Mel, MFCC e chroma.</p>
+<section id="in-questa-sezione" class="level2">
+<h2 class="anchored" data-anchor-id="in-questa-sezione">In questa sezione</h2>
+<ul>
+<li><a href="#fn-mel_spectrogram"><code>mel_spectrogram</code></a> — Mel spectrogram in decibels (reference: the maximum of the clip).</li>
+<li><a href="#fn-stft_power"><code>stft_power</code></a> — Power spectrogram <code>|X[k, t]|^2</code> and the frequencies of its rows.</li>
+<li><a href="#fn-mel_filterbank"><code>mel_filterbank</code></a> — The Mel filter bank: one row per band, one column per FFT bin.</li>
+<li><a href="#fn-mel_frequencies"><code>mel_frequencies</code></a> — The centre frequencies of the Mel bands, in Hz.</li>
+<li><a href="#fn-log_mel"><code>log_mel</code></a> — Log-Mel spectrogram in decibels, with a fixed reference.</li>
+<li><a href="#fn-mfcc_matrix"><code>mfcc_matrix</code></a> — MFCC matrix (coefficients x frames) from the log-Mel spectrogram.</li>
+<li><a href="#fn-delta"><code>delta</code></a> — First derivative of the coefficients along time: the delta features.</li>
+<li><a href="#fn-add_noise"><code>add_noise</code></a> — Add white noise at a chosen signal-to-noise ratio.</li>
+<li><a href="#fn-chroma_profile"><code>chroma_profile</code></a> — Average chroma profile: twelve pitch classes, one number each.</li>
+<li><a href="#fn-plot_mel_filterbank"><code>plot_mel_filterbank</code></a> — The Mel filter banks plotted with Plotly: how the spectrum is folded to</li>
+<li><a href="#fn-plot_mfcc"><code>plot_mfcc</code></a> — The MFCC coefficients as a time-coefficient heat map, Plotly style.</li>
+<li><a href="#fn-plot_chroma"><code>plot_chroma</code></a> — The chroma as a time-pitch-class heat map, Plotly style.</li>
+<li><a href="#fn-time_features"><code>time_features</code></a> — Two numbers from the time domain: RMS and zero crossings per second.</li>
+<li><a href="#fn-spectral_features"><code>spectral_features</code></a> — Four numbers describing the shape of the spectrum: centroid, bandwidth,</li>
+<li><a href="#fn-mfcc_features"><code>mfcc_features</code></a> — The vector of MFCCs averaged over time: the aggregation used by the</li>
+<li><a href="#fn-all_features"><code>all_features</code></a> — All the features together: time, spectral and MFCC concatenated.</li>
+<li><a href="#fn-chord_templates"><code>chord_templates</code></a> — The 24 chord templates: 12 major and 12 minor, as binary vectors on the</li>
+<li><a href="#fn-recognize_chord"><code>recognize_chord</code></a> — The chord most similar to a chroma profile, by cosine similarity with the</li>
+</ul>
+</section>
+<section id="modulo-features" class="level2">
+<h2 class="anchored" data-anchor-id="modulo-features">Modulo <code>features</code></h2>
+<section id="fn-mel_spectrogram" class="level3">
+<h3 class="anchored" data-anchor-id="fn-mel_spectrogram"><code>mel_spectrogram</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>al.mel_spectrogram(signal, sr, n_mels<span class="op">=</span><span class="dv">64</span>, n_fft<span class="op">=</span><span class="dv">1024</span>, hop<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Mel spectrogram in decibels (reference: the maximum of the clip).</p>
+<p>Fixed shape <code>n_mels</code> times number of windows: the “image” the network receives.</p>
+<section id="parametri" class="level4">
+<h4 class="anchored" data-anchor-id="parametri">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>n_mels</code></td>
+<td>int</td>
+<td><code>64</code></td>
+<td>Number of Mel bands.</td>
+</tr>
+<tr class="even">
+<td><code>n_fft</code></td>
+<td>int</td>
+<td><code>1024</code></td>
+<td>Analysis window length.</td>
+</tr>
+<tr class="odd">
+<td><code>hop</code></td>
+<td>int</td>
+<td><code>512</code></td>
+<td>Hop between windows.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato" class="level4">
+<h4 class="anchored" data-anchor-id="risultato">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The matrix (Mel bands x windows), in dB (<code>float32</code>).</li>
+</ul>
+</section>
+<section id="esempio" class="level4">
+<h4 class="anchored" data-anchor-id="esempio">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> al.mel_spectrogram(al.load_clip(path, sr<span class="op">=</span><span class="dv">22050</span>), sr<span class="op">=</span><span class="dv">22050</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(S.shape)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-stft_power" class="level3">
+<h3 class="anchored" data-anchor-id="fn-stft_power"><code>stft_power</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>al.stft_power(signal, sr, n_fft<span class="op">=</span><span class="dv">1024</span>, hop<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Power spectrogram <code>|X[k, t]|^2</code> and the frequencies of its rows.</p>
+<section id="parametri-1" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-1">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>n_fft</code></td>
+<td>int</td>
+<td><code>1024</code></td>
+<td>Analysis window length.</td>
+</tr>
+<tr class="even">
+<td><code>hop</code></td>
+<td>int</td>
+<td><code>512</code></td>
+<td>Hop between windows.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-1" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-1">Risultato</h4>
+<ul>
+<li><strong>(numpy.ndarray, numpy.ndarray)</strong>: The frequencies in Hz (513 values with <code>n_fft=1024</code>) and the power matrix (frequencies x windows).</li>
+</ul>
+</section>
+<section id="esempio-1" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-1">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>f, P <span class="op">=</span> al.stft_power(y, <span class="dv">22050</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(P.shape)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-mel_filterbank" class="level3">
+<h3 class="anchored" data-anchor-id="fn-mel_filterbank"><code>mel_filterbank</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>al.mel_filterbank(sr, n_mels<span class="op">=</span><span class="dv">64</span>, n_fft<span class="op">=</span><span class="dv">1024</span>, htk<span class="op">=</span><span class="va">False</span>, norm<span class="op">=</span><span class="st">'slaney'</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The Mel filter bank: one row per band, one column per FFT bin.</p>
+<p>The matrix to multiply by the power spectrogram: <code>B @ P</code> gives the Mel bands. The default convention is Slaney (<code>htk=False</code>), as in librosa.</p>
+<section id="parametri-2" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-2">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="even">
+<td><code>n_mels</code></td>
+<td>int</td>
+<td><code>64</code></td>
+<td>Number of Mel bands.</td>
+</tr>
+<tr class="odd">
+<td><code>n_fft</code></td>
+<td>int</td>
+<td><code>1024</code></td>
+<td>Analysis window length.</td>
+</tr>
+<tr class="even">
+<td><code>htk</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Use the HTK Mel formula instead of the Slaney one.</td>
+</tr>
+<tr class="odd">
+<td><code>norm</code></td>
+<td>str or None</td>
+<td><code>'slaney'</code></td>
+<td>Area normalisation of the triangles.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-2" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-2">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The matrix (Mel bands x FFT bins).</li>
+</ul>
+</section>
+<section id="esempio-2" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-2">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> al.mel_filterbank(<span class="dv">22050</span>, n_mels<span class="op">=</span><span class="dv">6</span>, n_fft<span class="op">=</span><span class="dv">1024</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B.shape)     <span class="co"># (6, 513)</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-mel_frequencies" class="level3">
+<h3 class="anchored" data-anchor-id="fn-mel_frequencies"><code>mel_frequencies</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>al.mel_frequencies(n_mels<span class="op">=</span><span class="dv">64</span>, sr<span class="op">=</span><span class="dv">44100</span>, fmin<span class="op">=</span><span class="fl">0.0</span>, fmax<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The centre frequencies of the Mel bands, in Hz.</p>
+<p>Returns <code>n_mels + 2</code> values (the two edges included), as librosa does.</p>
+<section id="parametri-3" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-3">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>n_mels</code></td>
+<td>int</td>
+<td><code>64</code></td>
+<td>Number of Mel bands.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Sampling rate.</td>
+</tr>
+<tr class="odd">
+<td><code>fmin</code></td>
+<td>float</td>
+<td><code>0.0</code></td>
+<td>Lowest frequency of the bank.</td>
+</tr>
+<tr class="even">
+<td><code>fmax</code></td>
+<td>float or None</td>
+<td><code>None</code></td>
+<td>Highest frequency; with None, <code>sr / 2</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-3" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-3">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The frequencies in Hz.</li>
+</ul>
+</section>
+<section id="esempio-3" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-3">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> al.mel_frequencies(<span class="dv">12</span>, <span class="dv">22050</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>((f <span class="op">&lt;</span> <span class="dv">1000</span>).<span class="bu">sum</span>()), <span class="st">"bande sotto 1 kHz"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-log_mel" class="level3">
+<h3 class="anchored" data-anchor-id="fn-log_mel"><code>log_mel</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>al.log_mel(signal, sr, n_mels<span class="op">=</span><span class="dv">64</span>, n_fft<span class="op">=</span><span class="dv">1024</span>, hop<span class="op">=</span><span class="dv">512</span>, ref<span class="op">=</span><span class="fl">1.0</span>, top_db<span class="op">=</span><span class="dv">80</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Log-Mel spectrogram in decibels, with a fixed reference.</p>
+<p>The fixed reference (<code>ref=1.0</code>) keeps the levels comparable between clips; <code>top_db</code> sets the floor, 80 dB below the maximum of the matrix.</p>
+<section id="parametri-4" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-4">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>n_mels</code></td>
+<td>int</td>
+<td><code>64</code></td>
+<td>Number of Mel bands.</td>
+</tr>
+<tr class="even">
+<td><code>n_fft</code></td>
+<td>int</td>
+<td><code>1024</code></td>
+<td>Analysis window length.</td>
+</tr>
+<tr class="odd">
+<td><code>hop</code></td>
+<td>int</td>
+<td><code>512</code></td>
+<td>Hop between windows.</td>
+</tr>
+<tr class="even">
+<td><code>ref</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Reference of the decibel scale.</td>
+</tr>
+<tr class="odd">
+<td><code>top_db</code></td>
+<td>float</td>
+<td><code>80</code></td>
+<td>Dynamic range kept below the maximum.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-4" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-4">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The matrix (Mel bands x windows), in dB.</li>
+</ul>
+</section>
+<section id="esempio-4" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-4">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> al.log_mel(y, <span class="dv">22050</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(S.shape, S.<span class="bu">min</span>().<span class="bu">round</span>(<span class="dv">1</span>), S.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-mfcc_matrix" class="level3">
+<h3 class="anchored" data-anchor-id="fn-mfcc_matrix"><code>mfcc_matrix</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>al.mfcc_matrix(signal, sr, n_mfcc<span class="op">=</span><span class="dv">13</span>, n_mels<span class="op">=</span><span class="dv">64</span>, n_fft<span class="op">=</span><span class="dv">1024</span>, hop<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>MFCC matrix (coefficients x frames) from the log-Mel spectrogram.</p>
+<section id="parametri-5" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-5">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>n_mfcc</code></td>
+<td>int</td>
+<td><code>13</code></td>
+<td>Number of coefficients kept.</td>
+</tr>
+<tr class="even">
+<td><code>n_mels</code></td>
+<td>int</td>
+<td><code>64</code></td>
+<td>Number of Mel bands.</td>
+</tr>
+<tr class="odd">
+<td><code>n_fft</code></td>
+<td>int</td>
+<td><code>1024</code></td>
+<td>Analysis window length.</td>
+</tr>
+<tr class="even">
+<td><code>hop</code></td>
+<td>int</td>
+<td><code>512</code></td>
+<td>Hop between windows.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-5" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-5">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The matrix (coefficients x frames); row 0 is the overall energy.</li>
+</ul>
+</section>
+<section id="esempio-5" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-5">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> al.mfcc_matrix(y, <span class="dv">22050</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C.shape)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-delta" class="level3">
+<h3 class="anchored" data-anchor-id="fn-delta"><code>delta</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>al.delta(coeffs, width<span class="op">=</span><span class="dv">9</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>First derivative of the coefficients along time: the delta features.</p>
+<section id="parametri-6" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-6">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>coeffs</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The matrix (coefficients x frames).</td>
+</tr>
+<tr class="even">
+<td><code>width</code></td>
+<td>int</td>
+<td><code>9</code></td>
+<td>Number of frames of the regression window (odd).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-6" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-6">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The deltas, same shape as the input.</li>
+</ul>
+</section>
+<section id="esempio-6" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-6">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> al.delta(al.mfcc_matrix(y, <span class="dv">22050</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-add_noise" class="level3">
+<h3 class="anchored" data-anchor-id="fn-add_noise"><code>add_noise</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>al.add_noise(signal, snr_db<span class="op">=</span><span class="fl">10.0</span>, seed<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add white noise at a chosen signal-to-noise ratio.</p>
+<section id="parametri-7" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-7">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The clean signal.</td>
+</tr>
+<tr class="even">
+<td><code>snr_db</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Signal-to-noise ratio, in dB.</td>
+</tr>
+<tr class="odd">
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Seed of the noise generator.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-7" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-7">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The noisy signal, same length as the input.</li>
+</ul>
+</section>
+<section id="esempio-7" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-7">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>rumoroso <span class="op">=</span> al.add_noise(y, snr_db<span class="op">=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-chroma_profile" class="level3">
+<h3 class="anchored" data-anchor-id="fn-chroma_profile"><code>chroma_profile</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>al.chroma_profile(signal, sr, hop<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Average chroma profile: twelve pitch classes, one number each.</p>
+<section id="parametri-8" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-8">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>hop</code></td>
+<td>int</td>
+<td><code>512</code></td>
+<td>Hop between windows.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-8" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-8">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The twelve values (C, C#, D, …), averaged over time.</li>
+</ul>
+</section>
+<section id="esempio-8" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-8">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>profilo <span class="op">=</span> al.chroma_profile(accordo, <span class="dv">22050</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(al.recognize_chord(profilo))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-plot_mel_filterbank" class="level3">
+<h3 class="anchored" data-anchor-id="fn-plot_mel_filterbank"><code>plot_mel_filterbank</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>al.plot_mel_filterbank(sr, n_mels<span class="op">=</span><span class="dv">12</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, up_to<span class="op">=</span><span class="va">None</span>, title<span class="op">=</span><span class="st">'Banchi di filtri Mel'</span>, <span class="op">*</span>, show: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The Mel filter banks plotted with Plotly: how the spectrum is folded to the Mel scale.</p>
+<section id="parametri-9" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-9">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="even">
+<td><code>n_mels</code></td>
+<td>int</td>
+<td><code>12</code></td>
+<td>Number of banks.</td>
+</tr>
+<tr class="odd">
+<td><code>n_fft</code></td>
+<td>int</td>
+<td><code>2048</code></td>
+<td>FFT length the banks refer to.</td>
+</tr>
+<tr class="even">
+<td><code>up_to</code></td>
+<td>float or None</td>
+<td><code>None</code></td>
+<td>Upper limit of the frequency axis, in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>title</code></td>
+<td>str</td>
+<td><code>'Banchi di filtri Mel'</code></td>
+<td>Title of the figure.</td>
+</tr>
+<tr class="even">
+<td><code>show</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Display the figure in the notebook; with <code>show=False</code> the function only returns it.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-9" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-9">Risultato</h4>
+<ul>
+<li><strong>plotly.graph_objects.Figure</strong>: The figure when <code>show=False</code>; with the default <code>show=True</code> the figure is displayed and <code>None</code> is returned.</li>
+</ul>
+</section>
+<section id="esempio-9" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-9">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>al.plot_mel_filterbank(al.SAMPLE_RATE, n_mels<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-plot_mfcc" class="level3">
+<h3 class="anchored" data-anchor-id="fn-plot_mfcc"><code>plot_mfcc</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>al.plot_mfcc(signal, sr, n_mfcc<span class="op">=</span><span class="dv">13</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop<span class="op">=</span><span class="va">None</span>, with_delta<span class="op">=</span><span class="va">False</span>, columns<span class="op">=</span><span class="va">None</span>, title<span class="op">=</span><span class="st">'MFCC nel tempo'</span>, <span class="op">*</span>, show: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The MFCC coefficients as a time-coefficient heat map, Plotly style.</p>
+<p>With <code>with_delta=True</code> the figure has three stacked panels: MFCC, delta and delta-delta, on the same time axis. It accepts a single signal, a pair (name, signal) or a list of pairs: with several signals you get a grid, one panel per signal (with <code>columns</code> the number of columns is fixed).</p>
+<section id="parametri-10" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-10">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>ndarray or (str, ndarray) or list of pairs</td>
+<td>Obbligatorio</td>
+<td>The signal(s) to analyse, with their names (used as titles).</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>n_mfcc</code></td>
+<td>int</td>
+<td><code>13</code></td>
+<td>Number of coefficients.</td>
+</tr>
+<tr class="even">
+<td><code>n_fft</code></td>
+<td>int</td>
+<td><code>2048</code></td>
+<td>Analysis window length.</td>
+</tr>
+<tr class="odd">
+<td><code>hop</code></td>
+<td>int or None</td>
+<td><code>None</code></td>
+<td>Hop between windows; when absent, one quarter of n_fft.</td>
+</tr>
+<tr class="even">
+<td><code>with_delta</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>If True, also show delta and delta-delta in two panels below (single signal only).</td>
+</tr>
+<tr class="odd">
+<td><code>columns</code></td>
+<td>int or None</td>
+<td><code>None</code></td>
+<td>Number of columns of the grid when there is more than one signal.</td>
+</tr>
+<tr class="even">
+<td><code>title</code></td>
+<td>str</td>
+<td><code>'MFCC nel tempo'</code></td>
+<td>Title of the figure.</td>
+</tr>
+<tr class="odd">
+<td><code>show</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Display the figure in the notebook; with <code>show=False</code> the function only returns it.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-10" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-10">Risultato</h4>
+<ul>
+<li><strong>plotly.graph_objects.Figure</strong>: The figure when <code>show=False</code>; with the default <code>show=True</code> the figure is displayed and <code>None</code> is returned.</li>
+</ul>
+</section>
+<section id="esempio-10" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-10">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>signal, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"speech1.wav"</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>al.plot_mfcc(signal, sr, with_delta<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>al.plot_mfcc([(<span class="st">"flauto"</span>, ya), (<span class="st">"archi"</span>, yb)], al.SAMPLE_RATE, columns<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-plot_chroma" class="level3">
+<h3 class="anchored" data-anchor-id="fn-plot_chroma"><code>plot_chroma</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>al.plot_chroma(signal, sr, hop<span class="op">=</span><span class="dv">512</span>, with_means<span class="op">=</span><span class="va">False</span>, method<span class="op">=</span><span class="st">'stft'</span>, title<span class="op">=</span><span class="st">'Chroma: le dodici classi di altezza'</span>, <span class="op">*</span>, show: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The chroma as a time-pitch-class heat map, Plotly style.</p>
+<p>With <code>with_means=True</code> it adds the average profile per class below; <code>method</code> chooses the chroma estimate (“stft” or “cqt”).</p>
+<section id="parametri-11" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-11">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>hop</code></td>
+<td>int</td>
+<td><code>512</code></td>
+<td>Hop between windows, in samples.</td>
+</tr>
+<tr class="even">
+<td><code>with_means</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>If True, also show the per-class means in a bar panel.</td>
+</tr>
+<tr class="odd">
+<td><code>method</code></td>
+<td>str</td>
+<td><code>'stft'</code></td>
+<td>“stft” or “cqt”.</td>
+</tr>
+<tr class="even">
+<td><code>title</code></td>
+<td>str</td>
+<td><code>'Chroma: le dodici classi di altezza'</code></td>
+<td>Title of the figure.</td>
+</tr>
+<tr class="odd">
+<td><code>show</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Display the figure in the notebook; with <code>show=False</code> the function only returns it.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-11" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-11">Risultato</h4>
+<ul>
+<li><strong>plotly.graph_objects.Figure</strong>: The figure when <code>show=False</code>; with the default <code>show=True</code> the figure is displayed and <code>None</code> is returned.</li>
+</ul>
+</section>
+<section id="esempio-11" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-11">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>signal, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"C-major-scale.wav"</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>al.plot_chroma(signal, sr, method<span class="op">=</span><span class="st">"cqt"</span>, with_means<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-time_features" class="level3">
+<h3 class="anchored" data-anchor-id="fn-time_features"><code>time_features</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>al.time_features(signal, sr<span class="op">=</span><span class="dv">44100</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Two numbers from the time domain: RMS and zero crossings per second.</p>
+<section id="parametri-12" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-12">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Sampling rate.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-12" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-12">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The vector [RMS, crossings per second].</li>
+</ul>
+</section>
+<section id="esempio-12" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-12">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(al.time_features(al.synthetic_timbre(<span class="st">"percussioni"</span>), <span class="dv">22050</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-spectral_features" class="level3">
+<h3 class="anchored" data-anchor-id="fn-spectral_features"><code>spectral_features</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>al.spectral_features(signal, sr<span class="op">=</span><span class="dv">44100</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Four numbers describing the shape of the spectrum: centroid, bandwidth, flatness and rolloff, averaged over time.</p>
+<section id="parametri-13" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-13">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Sampling rate.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-13" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-13">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The vector [centroid, bandwidth, flatness, rolloff].</li>
+</ul>
+</section>
+<section id="esempio-13" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-13">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(al.spectral_features(al.synthetic_timbre(<span class="st">"archi"</span>), <span class="dv">22050</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-mfcc_features" class="level3">
+<h3 class="anchored" data-anchor-id="fn-mfcc_features"><code>mfcc_features</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>al.mfcc_features(signal, sr<span class="op">=</span><span class="dv">44100</span>, n_mfcc<span class="op">=</span><span class="dv">13</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The vector of MFCCs averaged over time: the aggregation used by the classifier.</p>
+<section id="parametri-14" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-14">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Sampling rate.</td>
+</tr>
+<tr class="odd">
+<td><code>n_mfcc</code></td>
+<td>int</td>
+<td><code>13</code></td>
+<td>Number of coefficients.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-14" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-14">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The vector of the mean coefficients.</li>
+</ul>
+</section>
+<section id="esempio-14" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-14">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> al.mfcc_features(al.synthetic_timbre(<span class="st">"clarinetto"</span>, midi_note<span class="op">=</span><span class="dv">64</span>), <span class="dv">22050</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-all_features" class="level3">
+<h3 class="anchored" data-anchor-id="fn-all_features"><code>all_features</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>al.all_features(signal, sr<span class="op">=</span><span class="dv">44100</span>, n_mfcc<span class="op">=</span><span class="dv">13</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>All the features together: time, spectral and MFCC concatenated.</p>
+<section id="parametri-15" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-15">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Sampling rate.</td>
+</tr>
+<tr class="odd">
+<td><code>n_mfcc</code></td>
+<td>int</td>
+<td><code>13</code></td>
+<td>Number of MFCC coefficients.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-15" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-15">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The vector [time, spectral, MFCC] (19 numbers with the defaults).</li>
+</ul>
+</section>
+<section id="esempio-15" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-15">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(al.all_features(al.synthetic_timbre(<span class="st">"archi"</span>), <span class="dv">22050</span>)))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-chord_templates" class="level3">
+<h3 class="anchored" data-anchor-id="fn-chord_templates"><code>chord_templates</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>al.chord_templates()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The 24 chord templates: 12 major and 12 minor, as binary vectors on the twelve pitch classes (1 on the notes of the chord, 0 elsewhere).</p>
+<section id="risultato-16" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-16">Risultato</h4>
+<ul>
+<li><strong>dict</strong>: Chord name (for example “C maggiore”) and 12-component vector.</li>
+</ul>
+</section>
+<section id="esempio-16" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-16">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>templates <span class="op">=</span> al.chord_templates()</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(templates)[:<span class="dv">2</span>])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-recognize_chord" class="level3">
+<h3 class="anchored" data-anchor-id="fn-recognize_chord"><code>recognize_chord</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>al.recognize_chord(chroma_profile)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The chord most similar to a chroma profile, by cosine similarity with the templates.</p>
+<section id="parametri-16" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-16">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>chroma_profile</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The 12-component profile (for example the mean of a chromagram).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-17" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-17">Risultato</h4>
+<ul>
+<li><strong>(str, float)</strong>: The name of the recognised chord and the cosine similarity.</li>
+</ul>
+</section>
+<section id="esempio-17" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-17">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>chord <span class="op">=</span> al.synthetic_chord([<span class="dv">60</span>, <span class="dv">64</span>, <span class="dv">67</span>], seed<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>chroma <span class="op">=</span> librosa.feature.chroma_stft(y<span class="op">=</span>chord, sr<span class="op">=</span><span class="dv">22050</span>).mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(al.recognize_chord(chroma))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

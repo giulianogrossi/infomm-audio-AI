@@ -260,6 +260,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#conservare-e-modificare-una-figura" id="toc-conservare-e-modificare-una-figura" class="nav-link" data-scroll-target="#conservare-e-modificare-una-figura">Conservare e modificare una figura</a></li>
   <li><a href="#percorso-per-le-lezioni" id="toc-percorso-per-le-lezioni" class="nav-link" data-scroll-target="#percorso-per-le-lezioni">Percorso per le lezioni</a></li>
   <li><a href="#le-demo-nel-browser" id="toc-le-demo-nel-browser" class="nav-link" data-scroll-target="#le-demo-nel-browser">Le demo nel browser</a></li>
+  <li><a href="#embedding-e-fusione-audio-video" id="toc-embedding-e-fusione-audio-video" class="nav-link" data-scroll-target="#embedding-e-fusione-audio-video">Embedding e fusione audio-video</a></li>
   <li><a href="#come-leggere-una-scheda" id="toc-come-leggere-una-scheda" class="nav-link" data-scroll-target="#come-leggere-una-scheda">Come leggere una scheda</a></li>
   <li><a href="#01-file-ascolto" id="toc-01-file-ascolto" class="nav-link" data-scroll-target="#01-file-ascolto"><span class="header-section-number">B.1</span> File, percorsi e ascolto</a>
   <ul class="collapse">
@@ -445,6 +446,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#fn-analysis-load" id="toc-fn-analysis-load" class="nav-link" data-scroll-target="#fn-analysis-load"><code>analysis.load</code></a></li>
   <li><a href="#fn-analysis-specshow" id="toc-fn-analysis-specshow" class="nav-link" data-scroll-target="#fn-analysis-specshow"><code>analysis.specshow</code></a></li>
   </ul></li>
+  <li><a href="#10-fusione-audio-video" id="toc-10-fusione-audio-video" class="nav-link" data-scroll-target="#10-fusione-audio-video"><span class="header-section-number">B.10</span> Fusione audio-video</a>
+  <ul class="collapse">
+  <li><a href="#fn-has_audio_stream" id="toc-fn-has_audio_stream" class="nav-link" data-scroll-target="#fn-has_audio_stream"><code>has_audio_stream</code></a></li>
+  <li><a href="#fn-video_duration_seconds" id="toc-fn-video_duration_seconds" class="nav-link" data-scroll-target="#fn-video_duration_seconds"><code>video_duration_seconds</code></a></li>
+  <li><a href="#fn-load_ucf_manifest" id="toc-fn-load_ucf_manifest" class="nav-link" data-scroll-target="#fn-load_ucf_manifest"><code>load_ucf_manifest</code></a></li>
+  <li><a href="#fn-extract_audio_from_video" id="toc-fn-extract_audio_from_video" class="nav-link" data-scroll-target="#fn-extract_audio_from_video"><code>extract_audio_from_video</code></a></li>
+  <li><a href="#fn-extract_frames_from_video" id="toc-fn-extract_frames_from_video" class="nav-link" data-scroll-target="#fn-extract_frames_from_video"><code>extract_frames_from_video</code></a></li>
+  <li><a href="#fn-load_pretrained_av_encoders" id="toc-fn-load_pretrained_av_encoders" class="nav-link" data-scroll-target="#fn-load_pretrained_av_encoders"><code>load_pretrained_av_encoders</code></a></li>
+  <li><a href="#fn-extract_av_embeddings_for_clip" id="toc-fn-extract_av_embeddings_for_clip" class="nav-link" data-scroll-target="#fn-extract_av_embeddings_for_clip"><code>extract_av_embeddings_for_clip</code></a></li>
+  <li><a href="#fn-prepare_ucf_embeddings" id="toc-fn-prepare_ucf_embeddings" class="nav-link" data-scroll-target="#fn-prepare_ucf_embeddings"><code>prepare_ucf_embeddings</code></a></li>
+  <li><a href="#fn-load_ucf_embeddings" id="toc-fn-load_ucf_embeddings" class="nav-link" data-scroll-target="#fn-load_ucf_embeddings"><code>load_ucf_embeddings</code></a></li>
+  <li><a href="#fn-build_fusion_mlp" id="toc-fn-build_fusion_mlp" class="nav-link" data-scroll-target="#fn-build_fusion_mlp"><code>build_fusion_mlp</code></a></li>
+  <li><a href="#fn-train_mlp_classifier" id="toc-fn-train_mlp_classifier" class="nav-link" data-scroll-target="#fn-train_mlp_classifier"><code>train_mlp_classifier</code></a></li>
+  <li><a href="#fn-predict_mlp" id="toc-fn-predict_mlp" class="nav-link" data-scroll-target="#fn-predict_mlp"><code>predict_mlp</code></a></li>
+  </ul></li>
   <li><a href="#indice-funzioni" id="toc-indice-funzioni" class="nav-link" data-scroll-target="#indice-funzioni">Indice alfabetico delle funzioni</a></li>
   </ul>
 </nav>
@@ -484,6 +500,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="#07-classificazione">Classificazione</a> — Preparare dati, addestrare modelli e valutarne le previsioni.</li>
 <li><a href="#08-modelli-ia">Modelli IA preaddestrati</a> — Usare CLAP, ricostruzione con RAVE e generazione audio.</li>
 <li><a href="#09-analisi-portabile">Analisi portabile nel browser</a> — Calcolare STFT, feature e conversioni con NumPy e SciPy nelle demo Pyodide.</li>
+<li><a href="#10-fusione-audio-video">Fusione audio-video</a> — Estrarre embedding CLAP e VideoMAE dai video e addestrare classificatori MLP.</li>
 </ul>
 </section>
 <section id="il-primo-esperimento" class="level2 unnumbered">
@@ -521,6 +538,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="percorso-per-le-lezioni" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="percorso-per-le-lezioni">Percorso per le lezioni</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Lezione</th>
@@ -548,6 +569,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>5 · IA</td>
 <td>Modelli preaddestrati</td>
 </tr>
+<tr class="even">
+<td>Fusione audio-video</td>
+<td>Manifest UCF101, embedding audio/video e classificatori MLP</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -555,6 +580,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="unnumbered anchored" data-anchor-id="le-demo-nel-browser">Le demo nel browser</h2>
 <p>Il modulo <code>al.analysis</code> offre le operazioni di analisi usate dalle demo Pyodide, con NumPy e SciPy. Nei laboratori desktop le funzioni di servizio continuano a usare librosa. Le funzioni portabili si chiamano con il nome del modulo, per esempio <code>al.analysis.stft(y)</code>; controlla i valori predefiniti nella scheda, perché possono differire da quelli delle funzioni <code>al.*</code>.</p>
 <p>Per consultare esperimenti di classificazione già registrati usa <code>al.load_classification_results()</code> e <code>al.classification_metrics()</code>. <code>al.load_result_clip()</code> è asincrona: nei notebook si usa con <code>await al.load_result_clip(...)</code> per caricare il campione associato a una previsione.</p>
+</section>
+<section id="embedding-e-fusione-audio-video" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="embedding-e-fusione-audio-video">Embedding e fusione audio-video</h2>
+<p><code>al.download_clap_model()</code> prepara i pesi locali di CLAP; <code>al.compute_clap_embeddings()</code> calcola gli embedding di file audio e frasi. <code>al.plot_similarity()</code> mostra la matrice delle similarità. Per confrontare log-Mel e MFCC nella CNN usa <code>al.prepare_cnn_inputs()</code>, che calcola la normalizzazione sul solo training set.</p>
+<p>Il modulo <code>al.multimodal</code> gestisce i video di UCF101: manifest, estrazione di audio e fotogrammi, embedding CLAP e VideoMAE, addestramento e previsione con un MLP. L’estrazione richiede <code>ffmpeg</code> e <code>ffprobe</code>; gli encoder richiedono PyTorch, Transformers e i pesi indicati nelle schede. <code>load_ucf_embeddings()</code> avvia l’estrazione se l’archivio non esiste ancora.</p>
 <p>Il manuale documenta <code>audiolab</code>, non tutte le API delle librerie esterne usate nelle lezioni 6 e 7.</p>
 </section>
 <section id="come-leggere-una-scheda" class="level2 unnumbered">
@@ -2168,6 +2198,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>int</td>
 <td><code>360</code></td>
 <td>Height of the figure in pixels.</td>
+</tr>
+<tr class="odd">
+<td><code>show</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Display the figure in the notebook and return None. With False, return the Plotly figure without displaying it.</td>
 </tr>
 </tbody>
 </table>
@@ -9887,9 +9923,748 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </section>
 </section>
+<section id="10-fusione-audio-video" class="level2" data-number="B.10">
+<h2 data-number="B.10" class="anchored" data-anchor-id="10-fusione-audio-video"><span class="header-section-number">B.10</span> Fusione audio-video</h2>
+<p>Estrarre embedding CLAP e VideoMAE dai video e addestrare classificatori MLP.</p>
+<section id="in-questa-sezione-9" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="in-questa-sezione-9">In questa sezione</h3>
+<ul>
+<li><a href="#fn-has_audio_stream"><code>has_audio_stream</code></a> — Controlla se ffprobe rileva una traccia video e una traccia audio.</li>
+<li><a href="#fn-video_duration_seconds"><code>video_duration_seconds</code></a> — Legge la durata di un video tramite ffprobe.</li>
+<li><a href="#fn-load_ucf_manifest"><code>load_ucf_manifest</code></a> — Scansiona <code>datasets/UCF101_subset</code> (train/val/test) e costruisce il manifest.</li>
+<li><a href="#fn-extract_audio_from_video"><code>extract_audio_from_video</code></a> — Decodifica l’audio di un video in mono float32 tramite ffmpeg.</li>
+<li><a href="#fn-extract_frames_from_video"><code>extract_frames_from_video</code></a> — Estrae fotogrammi RGB distribuiti lungo il video tramite ffmpeg.</li>
+<li><a href="#fn-load_pretrained_av_encoders"><code>load_pretrained_av_encoders</code></a> — Carica i processori e gli encoder audio CLAP e video VideoMAE.</li>
+<li><a href="#fn-extract_av_embeddings_for_clip"><code>extract_av_embeddings_for_clip</code></a> — Estrae gli embedding audio e video normalizzati di un singolo clip.</li>
+<li><a href="#fn-prepare_ucf_embeddings"><code>prepare_ucf_embeddings</code></a> — Estrae e salva gli embedding CLAP e VideoMAE dei clip UCF101.</li>
+<li><a href="#fn-load_ucf_embeddings"><code>load_ucf_embeddings</code></a> — Legge gli embedding audio-video UCF101 e i metadati di provenienza.</li>
+<li><a href="#fn-build_fusion_mlp"><code>build_fusion_mlp</code></a> — Costruisce il classificatore MLP per feature audio, video o concatenate.</li>
+<li><a href="#fn-train_mlp_classifier"><code>train_mlp_classifier</code></a> — Addestra un MLP e seleziona il checkpoint sulla validazione.</li>
+<li><a href="#fn-predict_mlp"><code>predict_mlp</code></a> — Calcola classi predette e probabilità softmax con un MLP addestrato.</li>
+</ul>
+<p>Il flusso usa gli split <code>train</code>, <code>val</code> e <code>test</code> di <code>UCF101_subset</code>. Gli embedding audio e video sono normalizzati separatamente; concatenandoli si ottiene l’ingresso del classificatore di fusione. Il checkpoint del MLP viene scelto sulla validazione. Le funzioni di lettura video richiedono <code>ffmpeg</code>/<code>ffprobe</code>; l’estrazione degli embedding e il MLP richiedono PyTorch e i modelli descritti nelle schede.</p>
+<section id="modulo-multimodal" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="modulo-multimodal">Modulo <code>multimodal</code></h4>
+</section>
+</section>
+<section id="fn-has_audio_stream" class="level3">
+<h3 class="anchored" data-anchor-id="fn-has_audio_stream"><code>has_audio_stream</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb289"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb289-1"><a href="#cb289-1" aria-hidden="true" tabindex="-1"></a>al.has_audio_stream(video_path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Controlla se ffprobe rileva una traccia video e una traccia audio.</p>
+<section id="parametri-153" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-153">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>video_path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Percorso del file video locale.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-157" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-157">Risultato</h4>
+<ul>
+<li><strong>bool</strong>: True quando sono presenti entrambi i tipi di traccia; False se ffprobe termina con errore o uno dei due tipi manca.</li>
+</ul>
+</section>
+<section id="note-2" class="level4">
+<h4 class="anchored" data-anchor-id="note-2">Note</h4>
+<p>Richiede ffprobe nel PATH. Il controllo riguarda i metadati delle tracce, non prova la decodifica dei campioni.</p>
+</section>
+<section id="esempio-129" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-129">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb290"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb290-1"><a href="#cb290-1" aria-hidden="true" tabindex="-1"></a>contiene_audio <span class="op">=</span> al.has_audio_stream(<span class="st">"clip.avi"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-video_duration_seconds" class="level3">
+<h3 class="anchored" data-anchor-id="fn-video_duration_seconds"><code>video_duration_seconds</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb291"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb291-1"><a href="#cb291-1" aria-hidden="true" tabindex="-1"></a>al.multimodal.video_duration_seconds(video_path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Legge la durata di un video tramite ffprobe.</p>
+<section id="parametri-154" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-154">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>video_path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Percorso del file video locale.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-158" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-158">Risultato</h4>
+<ul>
+<li><strong>float</strong>: Durata in secondi, limitata inferiormente a 0.5. Restituisce 4.0 se ffprobe termina con errore o la durata non è convertibile in numero.</li>
+</ul>
+</section>
+<section id="note-3" class="level4">
+<h4 class="anchored" data-anchor-id="note-3">Note</h4>
+<p>Richiede ffprobe nel PATH. Questa funzione si chiama al.multimodal.video_duration_seconds().</p>
+</section>
+<section id="esempio-130" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-130">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb292"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb292-1"><a href="#cb292-1" aria-hidden="true" tabindex="-1"></a>durata <span class="op">=</span> al.multimodal.video_duration_seconds(<span class="st">"clip.avi"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-load_ucf_manifest" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_ucf_manifest"><code>load_ucf_manifest</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb293"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb293-1"><a href="#cb293-1" aria-hidden="true" tabindex="-1"></a>al.load_ucf_manifest(dataset_dir<span class="op">=</span><span class="va">None</span>, only_with_audio<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Scansiona <code>datasets/UCF101_subset</code> (train/val/test) e costruisce il manifest.</p>
+<section id="parametri-155" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-155">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dataset_dir</code></td>
+<td>str or pathlib.Path or None</td>
+<td><code>None</code></td>
+<td>Cartella radice di <code>UCF101_subset</code>.</td>
+</tr>
+<tr class="even">
+<td><code>only_with_audio</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Se <code>True</code> (default), mantiene solo i clip dotati sia di traccia video sia di traccia audio (evitando le 3 classi mute di UCF101 che introdurrebbero una scorciatoia artificiale nel classificatore audio).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-159" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-159">Risultato</h4>
+<ul>
+<li><strong>list of dict</strong>: Elenco dei clip con chiavi <code>video_id</code>, <code>split</code>, <code>label_id</code>, <code>label</code>, <code>label_it</code>, <code>file</code>, <code>path</code>, <code>size_bytes</code>, <code>has_audio</code>.</li>
+</ul>
+</section>
+</section>
+<section id="fn-extract_audio_from_video" class="level3">
+<h3 class="anchored" data-anchor-id="fn-extract_audio_from_video"><code>extract_audio_from_video</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb294"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb294-1"><a href="#cb294-1" aria-hidden="true" tabindex="-1"></a>al.extract_audio_from_video(video_path, sr<span class="op">=</span><span class="dv">48000</span>, max_duration<span class="op">=</span><span class="fl">10.0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Decodifica l’audio di un video in mono float32 tramite ffmpeg.</p>
+<section id="parametri-156" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-156">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>video_path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Percorso del file video locale.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>48000</code></td>
+<td>Frequenza di campionamento dell’audio estratto, in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>max_duration</code></td>
+<td>float or None</td>
+<td><code>10.0</code></td>
+<td>Durata massima da decodificare, in secondi; None mantiene tutta la traccia.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-160" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-160">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: Vettore mono alla frequenza sr. Se la decodifica fallisce o non produce campioni, restituisce un secondo di silenzio (sr zeri).</li>
+</ul>
+</section>
+<section id="note-4" class="level4">
+<h4 class="anchored" data-anchor-id="note-4">Note</h4>
+<p>Richiede ffmpeg nel PATH. max_duration limita il tratto iniziale del video. Il silenzio restituito in caso di errore non distingue una traccia assente da un errore di decodifica.</p>
+</section>
+<section id="esempio-131" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-131">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb295"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb295-1"><a href="#cb295-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> al.extract_audio_from_video(<span class="st">"clip.avi"</span>, sr<span class="op">=</span><span class="dv">48000</span>, max_duration<span class="op">=</span><span class="fl">5.0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-extract_frames_from_video" class="level3">
+<h3 class="anchored" data-anchor-id="fn-extract_frames_from_video"><code>extract_frames_from_video</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb296"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb296-1"><a href="#cb296-1" aria-hidden="true" tabindex="-1"></a>al.extract_frames_from_video(video_path, n_frames<span class="op">=</span><span class="dv">16</span>, size<span class="op">=</span>(<span class="dv">224</span>, <span class="dv">224</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Estrae fotogrammi RGB distribuiti lungo il video tramite ffmpeg.</p>
+<section id="parametri-157" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-157">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>video_path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Percorso del file video locale.</td>
+</tr>
+<tr class="even">
+<td><code>n_frames</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Numero di fotogrammi richiesti per ciascun video; usare un valore positivo compatibile con il modello VideoMAE.</td>
+</tr>
+<tr class="odd">
+<td><code>size</code></td>
+<td>tuple of (int, int)</td>
+<td><code>(224, 224)</code></td>
+<td>Dimensioni (larghezza, altezza) dei fotogrammi RGB, in pixel.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-161" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-161">Risultato</h4>
+<ul>
+<li><strong>list of numpy.ndarray</strong>: Lista di n_frames immagini uint8 di forma (altezza, larghezza, 3). Se i fotogrammi non bastano ripete l’ultimo; se la decodifica fallisce parte da un’immagine nera.</li>
+</ul>
+</section>
+<section id="note-5" class="level4">
+<h4 class="anchored" data-anchor-id="note-5">Note</h4>
+<p>Richiede ffmpeg e ffprobe nel PATH. Il filtro fps distribuisce i fotogrammi sulla durata stimata; size viene passato al ridimensionamento di ffmpeg.</p>
+</section>
+<section id="esempio-132" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-132">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb297"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb297-1"><a href="#cb297-1" aria-hidden="true" tabindex="-1"></a>frames <span class="op">=</span> al.extract_frames_from_video(<span class="st">"clip.avi"</span>, n_frames<span class="op">=</span><span class="dv">16</span>, size<span class="op">=</span>(<span class="dv">224</span>, <span class="dv">224</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-load_pretrained_av_encoders" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_pretrained_av_encoders"><code>load_pretrained_av_encoders</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb298"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb298-1"><a href="#cb298-1" aria-hidden="true" tabindex="-1"></a>al.load_pretrained_av_encoders(clap_dir<span class="op">=</span><span class="va">None</span>, videomae_dir<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Carica i processori e gli encoder audio CLAP e video VideoMAE.</p>
+<section id="parametri-158" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-158">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>clap_dir</code></td>
+<td>str or pathlib.Path or None</td>
+<td><code>None</code></td>
+<td>Cartella dei pesi CLAP; None usa al.embeddings.CLAP_MODEL_DIR. I pesi mancanti vengono scaricati tramite download_clap_model.</td>
+</tr>
+<tr class="even">
+<td><code>videomae_dir</code></td>
+<td>str or pathlib.Path or None</td>
+<td><code>None</code></td>
+<td>Cartella dei pesi VideoMAE; None usa al.VIDEOMAE_MODEL_DIR. I pesi devono essere già presenti.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-162" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-162">Risultato</h4>
+<ul>
+<li><strong>tuple</strong>: (clap_processor, clap_model, videomae_processor, videomae_model). I modelli PyTorch sono caricati su CPU e impostati in modalità eval().</li>
+</ul>
+</section>
+<section id="note-6" class="level4">
+<h4 class="anchored" data-anchor-id="note-6">Note</h4>
+<p>Richiede PyTorch, Transformers e huggingface_hub. CLAP viene scaricato se manca; VideoMAE viene caricato solo da file locali e genera FileNotFoundError se config.json non esiste. La funzione imposta a quattro i thread di PyTorch.</p>
+</section>
+<section id="esempio-133" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-133">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb299"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb299-1"><a href="#cb299-1" aria-hidden="true" tabindex="-1"></a>encoders <span class="op">=</span> al.load_pretrained_av_encoders()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-extract_av_embeddings_for_clip" class="level3">
+<h3 class="anchored" data-anchor-id="fn-extract_av_embeddings_for_clip"><code>extract_av_embeddings_for_clip</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb300"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb300-1"><a href="#cb300-1" aria-hidden="true" tabindex="-1"></a>al.extract_av_embeddings_for_clip(video_path, clap_processor, clap_model, videomae_processor, videomae_model, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Estrae gli embedding audio e video normalizzati di un singolo clip.</p>
+<section id="parametri-159" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-159">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>video_path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Percorso del file video locale.</td>
+</tr>
+<tr class="even">
+<td><code>clap_processor</code></td>
+<td>transformers.ClapProcessor</td>
+<td>Obbligatorio</td>
+<td>Processore CLAP restituito da load_pretrained_av_encoders.</td>
+</tr>
+<tr class="odd">
+<td><code>clap_model</code></td>
+<td>transformers.ClapModel</td>
+<td>Obbligatorio</td>
+<td>Encoder CLAP su CPU, in modalità di valutazione.</td>
+</tr>
+<tr class="even">
+<td><code>videomae_processor</code></td>
+<td>transformers.VideoMAEImageProcessor</td>
+<td>Obbligatorio</td>
+<td>Processore VideoMAE restituito da load_pretrained_av_encoders.</td>
+</tr>
+<tr class="odd">
+<td><code>videomae_model</code></td>
+<td>transformers.VideoMAEModel</td>
+<td>Obbligatorio</td>
+<td>Encoder VideoMAE su CPU, in modalità di valutazione.</td>
+</tr>
+<tr class="even">
+<td><code>n_frames</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Numero di fotogrammi richiesti per ciascun video; usare un valore positivo compatibile con il modello VideoMAE.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-163" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-163">Risultato</h4>
+<ul>
+<li><strong>(numpy.ndarray, numpy.ndarray)</strong>: (e_audio, e_video), due vettori float32: 512 e 384 componenti con i modelli predefiniti. L’audio silenzioso restituisce un vettore nullo; gli altri embedding sono normalizzati L2.</li>
+</ul>
+</section>
+<section id="note-7" class="level4">
+<h4 class="anchored" data-anchor-id="note-7">Note</h4>
+<p>L’audio è decodificato alla frequenza attesa da CLAP, per un massimo di 10 secondi. VideoMAE analizza n_frames fotogrammi distribuiti sul video; il suo embedding è la media dei token spazio-temporali. Richiede ffmpeg, ffprobe, PyTorch e gli encoder su CPU.</p>
+</section>
+<section id="esempio-134" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-134">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb301"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb301-1"><a href="#cb301-1" aria-hidden="true" tabindex="-1"></a>e_audio, e_video <span class="op">=</span> al.extract_av_embeddings_for_clip(<span class="st">"clip.avi"</span>, <span class="op">*</span>encoders)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-prepare_ucf_embeddings" class="level3">
+<h3 class="anchored" data-anchor-id="fn-prepare_ucf_embeddings"><code>prepare_ucf_embeddings</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb302"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb302-1"><a href="#cb302-1" aria-hidden="true" tabindex="-1"></a>al.prepare_ucf_embeddings(dataset_dir<span class="op">=</span><span class="va">None</span>, output_dir<span class="op">=</span><span class="va">None</span>, only_with_audio<span class="op">=</span><span class="va">True</span>, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Estrae e salva gli embedding CLAP e VideoMAE dei clip UCF101.</p>
+<section id="parametri-160" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-160">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dataset_dir</code></td>
+<td>str or pathlib.Path or None</td>
+<td><code>None</code></td>
+<td>Radice delle cartelle train/val/test; None usa al.UCF_SUBSET_DIR (datasets/UCF101_subset).</td>
+</tr>
+<tr class="even">
+<td><code>output_dir</code></td>
+<td>str or pathlib.Path or None</td>
+<td><code>None</code></td>
+<td>Cartella in cui scrivere embedding e provenienza; None usa al.AV_MATERIALS_DIR (lab-2026/materiali/06-fusione-av).</td>
+</tr>
+<tr class="odd">
+<td><code>only_with_audio</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Se True, mantiene solo i file in cui ffprobe rileva sia una traccia video sia una traccia audio.</td>
+</tr>
+<tr class="even">
+<td><code>n_frames</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Numero di fotogrammi richiesti per ciascun video; usare un valore positivo compatibile con il modello VideoMAE.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-164" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-164">Risultato</h4>
+<ul>
+<li><strong>pathlib.Path</strong>: Percorso di embeddings_ucf_av.npz. L’archivio contiene audio, video, labels, splits, video_ids e files; provenienza_ucf.json registra modelli, dimensioni e nomi delle classi.</li>
+</ul>
+</section>
+<section id="note-8" class="level4">
+<h4 class="anchored" data-anchor-id="note-8">Note</h4>
+<p>Scansiona i file AVI nelle cartelle train/val/test, poi carica gli encoder dai percorsi predefiniti. Scrive nella cartella di destinazione e sostituisce gli archivi omonimi. Richiede almeno un clip, ffmpeg, ffprobe, PyTorch, Transformers e i pesi VideoMAE locali; CLAP può essere scaricato se manca.</p>
+</section>
+<section id="esempio-135" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-135">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb303"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb303-1"><a href="#cb303-1" aria-hidden="true" tabindex="-1"></a>archivio <span class="op">=</span> al.prepare_ucf_embeddings(only_with_audio<span class="op">=</span><span class="va">True</span>, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-load_ucf_embeddings" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_ucf_embeddings"><code>load_ucf_embeddings</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb304"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb304-1"><a href="#cb304-1" aria-hidden="true" tabindex="-1"></a>al.load_ucf_embeddings(materials_dir<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Legge gli embedding audio-video UCF101 e i metadati di provenienza.</p>
+<section id="parametri-161" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-161">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>materials_dir</code></td>
+<td>str or pathlib.Path or None</td>
+<td><code>None</code></td>
+<td>Cartella dell’archivio e dei metadati; None usa al.AV_MATERIALS_DIR.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-165" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-165">Risultato</h4>
+<ul>
+<li><strong>dict</strong>: Chiavi audio, video, labels, splits, video_ids, files, class_names_en, class_names_it e meta. Le righe di audio e video corrispondono agli stessi clip e allo stesso ordine delle etichette.</li>
+</ul>
+</section>
+<section id="note-9" class="level4">
+<h4 class="anchored" data-anchor-id="note-9">Note</h4>
+<p>Se embeddings_ucf_av.npz non esiste, avvia automaticamente prepare_ucf_embeddings(output_dir=base) usando dataset e modelli predefiniti. Se l’archivio esiste, legge i materiali senza caricare gli encoder. provenienza_ucf.json deve essere presente insieme all’archivio.</p>
+</section>
+<section id="esempio-136" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-136">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb305"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb305-1"><a href="#cb305-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb305-2"><a href="#cb305-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> al.load_ucf_embeddings()</span>
+<span id="cb305-3"><a href="#cb305-3" aria-hidden="true" tabindex="-1"></a>fused <span class="op">=</span> np.concatenate([data[<span class="st">"audio"</span>], data[<span class="st">"video"</span>]], axis<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-build_fusion_mlp" class="level3">
+<h3 class="anchored" data-anchor-id="fn-build_fusion_mlp"><code>build_fusion_mlp</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb306"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb306-1"><a href="#cb306-1" aria-hidden="true" tabindex="-1"></a>al.build_fusion_mlp(input_dim, num_classes, hidden_dim<span class="op">=</span><span class="dv">128</span>, dropout<span class="op">=</span><span class="fl">0.3</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Costruisce il classificatore MLP per feature audio, video o concatenate.</p>
+<section id="parametri-162" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-162">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>input_dim</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>Numero di feature per esempio: 512 per CLAP, 384 per VideoMAE-small, 896 per la concatenazione dei due modelli predefiniti.</td>
+</tr>
+<tr class="even">
+<td><code>num_classes</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>Numero di classi. Le etichette intere devono essere comprese tra 0 e num_classes - 1.</td>
+</tr>
+<tr class="odd">
+<td><code>hidden_dim</code></td>
+<td>int</td>
+<td><code>128</code></td>
+<td>Numero di unità nello strato nascosto.</td>
+</tr>
+<tr class="even">
+<td><code>dropout</code></td>
+<td>float</td>
+<td><code>0.3</code></td>
+<td>Probabilità di dropout durante l’addestramento.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-166" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-166">Risultato</h4>
+<ul>
+<li><strong>torch.nn.Sequential</strong>: Rete non addestrata: Linear(input_dim, hidden_dim), ReLU, Dropout(dropout), Linear(hidden_dim, num_classes). L’uscita contiene logits, senza softmax.</li>
+</ul>
+</section>
+<section id="note-10" class="level4">
+<h4 class="anchored" data-anchor-id="note-10">Note</h4>
+<p>Richiede PyTorch. Gli embedding audio e video sono normalizzati separatamente prima dell’eventuale concatenazione; questa funzione non normalizza i dati.</p>
+</section>
+<section id="esempio-137" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-137">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb307"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb307-1"><a href="#cb307-1" aria-hidden="true" tabindex="-1"></a>net <span class="op">=</span> al.build_fusion_mlp(input_dim<span class="op">=</span><span class="dv">896</span>, num_classes<span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-train_mlp_classifier" class="level3">
+<h3 class="anchored" data-anchor-id="fn-train_mlp_classifier"><code>train_mlp_classifier</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb308"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb308-1"><a href="#cb308-1" aria-hidden="true" tabindex="-1"></a>al.train_mlp_classifier(X_train, y_train, X_val, y_val, num_classes, hidden_dim<span class="op">=</span><span class="dv">128</span>, dropout<span class="op">=</span><span class="fl">0.3</span>, lr<span class="op">=</span><span class="fl">0.001</span>, weight_decay<span class="op">=</span><span class="fl">0.01</span>, epochs<span class="op">=</span><span class="dv">100</span>, seed<span class="op">=</span><span class="dv">42</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Addestra un MLP e seleziona il checkpoint sulla validazione.</p>
+<section id="parametri-163" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-163">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>X_train</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>Matrice delle feature di training, di forma (esempi, input_dim), convertita in float32.</td>
+</tr>
+<tr class="even">
+<td><code>y_train</code></td>
+<td>array_like</td>
+<td>Obbligatorio</td>
+<td>Etichette intere del training, nello stesso ordine di X_train.</td>
+</tr>
+<tr class="odd">
+<td><code>X_val</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>Matrice delle feature di validazione, con lo stesso numero di colonne del training.</td>
+</tr>
+<tr class="even">
+<td><code>y_val</code></td>
+<td>array_like</td>
+<td>Obbligatorio</td>
+<td>Etichette intere della validazione, nello stesso ordine di X_val.</td>
+</tr>
+<tr class="odd">
+<td><code>num_classes</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>Numero di classi. Le etichette intere devono essere comprese tra 0 e num_classes - 1.</td>
+</tr>
+<tr class="even">
+<td><code>hidden_dim</code></td>
+<td>int</td>
+<td><code>128</code></td>
+<td>Numero di unità nello strato nascosto.</td>
+</tr>
+<tr class="odd">
+<td><code>dropout</code></td>
+<td>float</td>
+<td><code>0.3</code></td>
+<td>Probabilità di dropout durante l’addestramento.</td>
+</tr>
+<tr class="even">
+<td><code>lr</code></td>
+<td>float</td>
+<td><code>0.001</code></td>
+<td>Learning rate dell’ottimizzatore AdamW.</td>
+</tr>
+<tr class="odd">
+<td><code>weight_decay</code></td>
+<td>float</td>
+<td><code>0.01</code></td>
+<td>Coefficiente di weight decay dell’ottimizzatore AdamW.</td>
+</tr>
+<tr class="even">
+<td><code>epochs</code></td>
+<td>int</td>
+<td><code>100</code></td>
+<td>Numero di epoche; ogni epoca usa l’intero training set in un solo batch.</td>
+</tr>
+<tr class="odd">
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed impostato per PyTorch e NumPy.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-167" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-167">Risultato</h4>
+<ul>
+<li><strong>(torch.nn.Module, dict)</strong>: Modello con i pesi del miglior checkpoint, in modalità eval(), e storico con train_loss, val_loss, train_acc, val_acc (una voce per epoca).</li>
+</ul>
+</section>
+<section id="note-11" class="level4">
+<h4 class="anchored" data-anchor-id="note-11">Note</h4>
+<p>Richiede PyTorch. Usa AdamW e cross-entropy, con un aggiornamento full-batch per epoca. Seleziona la massima accuracy di validazione e, a parità, la minima loss di validazione; il test non viene usato. Reimposta i seed globali di PyTorch e NumPy. Le feature non sono normalizzate dalla funzione.</p>
+</section>
+<section id="esempio-138" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-138">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb309"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb309-1"><a href="#cb309-1" aria-hidden="true" tabindex="-1"></a>net, history <span class="op">=</span> al.train_mlp_classifier(X_train, y_train, X_val, y_val, num_classes<span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-predict_mlp" class="level3">
+<h3 class="anchored" data-anchor-id="fn-predict_mlp"><code>predict_mlp</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb310"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb310-1"><a href="#cb310-1" aria-hidden="true" tabindex="-1"></a>al.predict_mlp(model, X)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Calcola classi predette e probabilità softmax con un MLP addestrato.</p>
+<section id="parametri-164" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-164">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>model</code></td>
+<td>torch.nn.Module</td>
+<td>Obbligatorio</td>
+<td>MLP addestrato su CPU; la funzione lo imposta in modalità di valutazione.</td>
+</tr>
+<tr class="even">
+<td><code>X</code></td>
+<td>array_like</td>
+<td>Obbligatorio</td>
+<td>Matrice delle feature da classificare, di forma (esempi, input_dim).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-168" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-168">Risultato</h4>
+<ul>
+<li><strong>(numpy.ndarray, numpy.ndarray)</strong>: (y_pred, probs): etichette argmax di forma (esempi,) e probabilità softmax di forma (esempi, num_classes).</li>
+</ul>
+</section>
+<section id="note-12" class="level4">
+<h4 class="anchored" data-anchor-id="note-12">Note</h4>
+<p>Richiede PyTorch. Converte X in float32 su CPU e lascia il modello in modalità eval(). Le probabilità softmax sono i punteggi del modello, senza una calibrazione aggiuntiva.</p>
+</section>
+<section id="esempio-139" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-139">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb311"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb311-1"><a href="#cb311-1" aria-hidden="true" tabindex="-1"></a>predicted, probabilities <span class="op">=</span> al.predict_mlp(net, X_test)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
 <section id="indice-funzioni" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="indice-funzioni">Indice alfabetico delle funzioni</h2>
-<p>157 funzioni, raggruppate per attività nelle sezioni di questa appendice.</p>
+<p>169 funzioni, raggruppate per attività nelle sezioni di questa appendice.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -10019,120 +10794,136 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
 <tr class="odd">
+<td><a href="#fn-build_fusion_mlp"><code>build_fusion_mlp</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
+</tr>
+<tr class="even">
 <td><a href="#fn-build_sound_cnn"><code>build_sound_cnn</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-chirp"><code>chirp</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-chord_templates"><code>chord_templates</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-chroma_profile"><code>chroma_profile</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-classification_metrics"><code>classification_metrics</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-compare_audio"><code>compare_audio</code></a></td>
 <td><a href="#01-file-ascolto">File, percorsi e ascolto</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-compress"><code>compress</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-compressor_curve"><code>compressor_curve</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-compute_clap_embeddings"><code>compute_clap_embeddings</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-convolve"><code>convolve</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-crest_factor"><code>crest_factor</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-db_intensity"><code>db_intensity</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-db_pressure"><code>db_pressure</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-db_spectrum"><code>db_spectrum</code></a></td>
 <td><a href="#04-spettro-stft">Spettro e spettrogrammi</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-decaying_tone"><code>decaying_tone</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-delay_by"><code>delay_by</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-delay_signal"><code>delay_signal</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-delta"><code>delta</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-design_filter"><code>design_filter</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-download_clap_model"><code>download_clap_model</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-download_model"><code>download_model</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-downsample"><code>downsample</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-duration_seconds"><code>duration_seconds</code></a></td>
 <td><a href="#01-file-ascolto">File, percorsi e ascolto</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-envelope"><code>envelope</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-eq_bell"><code>eq_bell</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-eq_shelf"><code>eq_shelf</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-estimate_frequency"><code>estimate_frequency</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-estimate_t20"><code>estimate_t20</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-evaluate_features"><code>evaluate_features</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
+</tr>
+<tr class="odd">
+<td><a href="#fn-extract_audio_from_video"><code>extract_audio_from_video</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
+</tr>
+<tr class="even">
+<td><a href="#fn-extract_av_embeddings_for_clip"><code>extract_av_embeddings_for_clip</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
+</tr>
+<tr class="odd">
+<td><a href="#fn-extract_frames_from_video"><code>extract_frames_from_video</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
 <tr class="even">
 <td><a href="#fn-fade_edges"><code>fade_edges</code></a></td>
@@ -10175,32 +10966,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><a href="#04-spettro-stft">Spettro e spettrogrammi</a></td>
 </tr>
 <tr class="even">
+<td><a href="#fn-has_audio_stream"><code>has_audio_stream</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
+</tr>
+<tr class="odd">
 <td><a href="#fn-instantaneous_frequency"><code>instantaneous_frequency</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-listen"><code>listen</code></a></td>
 <td><a href="#01-file-ascolto">File, percorsi e ascolto</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-load_audio"><code>load_audio</code></a></td>
 <td><a href="#01-file-ascolto">File, percorsi e ascolto</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-load_channels"><code>load_channels</code></a></td>
 <td><a href="#01-file-ascolto">File, percorsi e ascolto</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-load_classification_results"><code>load_classification_results</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-load_clip"><code>load_clip</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-load_materials"><code>load_materials</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
+</tr>
+<tr class="even">
+<td><a href="#fn-load_pretrained_av_encoders"><code>load_pretrained_av_encoders</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
 <tr class="odd">
 <td><a href="#fn-load_result_clip"><code>load_result_clip</code></a></td>
@@ -10209,6 +11008,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><a href="#fn-load_samples"><code>load_samples</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
+</tr>
+<tr class="odd">
+<td><a href="#fn-load_ucf_embeddings"><code>load_ucf_embeddings</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
+</tr>
+<tr class="even">
+<td><a href="#fn-load_ucf_manifest"><code>load_ucf_manifest</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
 <tr class="odd">
 <td><a href="#fn-log_mel"><code>log_mel</code></a></td>
@@ -10335,16 +11142,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
 <tr class="even">
+<td><a href="#fn-predict_mlp"><code>predict_mlp</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
+</tr>
+<tr class="odd">
 <td><a href="#fn-prepare_clap_embeddings"><code>prepare_clap_embeddings</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-prepare_cnn_inputs"><code>prepare_cnn_inputs</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-prepare_features"><code>prepare_features</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
+</tr>
+<tr class="even">
+<td><a href="#fn-prepare_ucf_embeddings"><code>prepare_ucf_embeddings</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
 <tr class="odd">
 <td><a href="#fn-prepare_urban_data"><code>prepare_urban_data</code></a></td>
@@ -10495,24 +11310,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
 <tr class="even">
+<td><a href="#fn-train_mlp_classifier"><code>train_mlp_classifier</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
+</tr>
+<tr class="odd">
 <td><a href="#fn-train_network"><code>train_network</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-train_or_load_cnn"><code>train_or_load_cnn</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-tremolo"><code>tremolo</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-urban_dataset_dir"><code>urban_dataset_dir</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-urban_metadata"><code>urban_metadata</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
+</tr>
+<tr class="even">
+<td><a href="#fn-video_duration_seconds"><code>video_duration_seconds</code></a></td>
+<td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
 <tr class="odd">
 <td><a href="#fn-voice_eq_chain"><code>voice_eq_chain</code></a></td>

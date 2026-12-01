@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>classificazione – audiolab · Manuale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4469d617958d98ac575a98bb526105ec.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="manuale.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-classificazione.html">Classificazione</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Ricerca" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Ricerca"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guida alla libreria audiolab</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-file-ascolto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">File, percorsi e ascolto</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-misure-grafici.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misure e grafici</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-segnali-onde.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segnali sintetici e onde</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-spettro-stft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spettro e spettrogrammi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-filtri-effetti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Filtri ed effetti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-feature.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Feature audio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-classificazione.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Classificazione</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-modelli-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelli IA preaddestrati</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-analisi-portabile.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analisi portabile nel browser</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-fusione-audio-video.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fusione audio-video</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./indice-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Indice alfabetico delle funzioni</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">In questa pagina</h2>
+   
+  <ul>
+  <li><a href="#07-classificazione" id="toc-07-classificazione" class="nav-link active" data-scroll-target="#07-classificazione">Classificazione</a>
+  <ul class="collapse">
+  <li><a href="#in-questa-sezione" id="toc-in-questa-sezione" class="nav-link" data-scroll-target="#in-questa-sezione">In questa sezione</a></li>
+  <li><a href="#modulo-classification" id="toc-modulo-classification" class="nav-link" data-scroll-target="#modulo-classification">Modulo <code>classification</code></a>
+  <ul class="collapse">
+  <li><a href="#fn-urban_dataset_dir" id="toc-fn-urban_dataset_dir" class="nav-link" data-scroll-target="#fn-urban_dataset_dir"><code>urban_dataset_dir</code></a></li>
+  <li><a href="#fn-urban_metadata" id="toc-fn-urban_metadata" class="nav-link" data-scroll-target="#fn-urban_metadata"><code>urban_metadata</code></a></li>
+  <li><a href="#fn-split_dataset" id="toc-fn-split_dataset" class="nav-link" data-scroll-target="#fn-split_dataset"><code>split_dataset</code></a></li>
+  <li><a href="#fn-load_clip" id="toc-fn-load_clip" class="nav-link" data-scroll-target="#fn-load_clip"><code>load_clip</code></a></li>
+  <li><a href="#fn-representations" id="toc-fn-representations" class="nav-link" data-scroll-target="#fn-representations"><code>representations</code></a></li>
+  <li><a href="#fn-prepare_features" id="toc-fn-prepare_features" class="nav-link" data-scroll-target="#fn-prepare_features"><code>prepare_features</code></a></li>
+  <li><a href="#fn-prepare_cnn_inputs" id="toc-fn-prepare_cnn_inputs" class="nav-link" data-scroll-target="#fn-prepare_cnn_inputs"><code>prepare_cnn_inputs</code></a></li>
+  <li><a href="#fn-build_cnn" id="toc-fn-build_cnn" class="nav-link" data-scroll-target="#fn-build_cnn"><code>build_cnn</code></a></li>
+  <li><a href="#fn-build_sound_cnn" id="toc-fn-build_sound_cnn" class="nav-link" data-scroll-target="#fn-build_sound_cnn"><code>build_sound_cnn</code></a></li>
+  <li><a href="#fn-predict" id="toc-fn-predict" class="nav-link" data-scroll-target="#fn-predict"><code>predict</code></a></li>
+  <li><a href="#fn-train_or_load_cnn" id="toc-fn-train_or_load_cnn" class="nav-link" data-scroll-target="#fn-train_or_load_cnn"><code>train_or_load_cnn</code></a></li>
+  <li><a href="#fn-prepare_urban_data" id="toc-fn-prepare_urban_data" class="nav-link" data-scroll-target="#fn-prepare_urban_data"><code>prepare_urban_data</code></a></li>
+  <li><a href="#fn-train_network" id="toc-fn-train_network" class="nav-link" data-scroll-target="#fn-train_network"><code>train_network</code></a></li>
+  <li><a href="#fn-plot_confusion" id="toc-fn-plot_confusion" class="nav-link" data-scroll-target="#fn-plot_confusion"><code>plot_confusion</code></a></li>
+  <li><a href="#fn-evaluate_features" id="toc-fn-evaluate_features" class="nav-link" data-scroll-target="#fn-evaluate_features"><code>evaluate_features</code></a></li>
+  </ul></li>
+  <li><a href="#modulo-results" id="toc-modulo-results" class="nav-link" data-scroll-target="#modulo-results">Modulo <code>results</code></a>
+  <ul class="collapse">
+  <li><a href="#fn-load_classification_results" id="toc-fn-load_classification_results" class="nav-link" data-scroll-target="#fn-load_classification_results"><code>load_classification_results</code></a></li>
+  <li><a href="#fn-classification_metrics" id="toc-fn-classification_metrics" class="nav-link" data-scroll-target="#fn-classification_metrics"><code>classification_metrics</code></a></li>
+  <li><a href="#fn-load_result_clip" id="toc-fn-load_result_clip" class="nav-link" data-scroll-target="#fn-load_result_clip"><code>load_result_clip</code></a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="07-classificazione" class="level1">
+<h1>Classificazione</h1>
+<p>Preparare dati, addestrare modelli e valutarne le previsioni.</p>
+<section id="in-questa-sezione" class="level2">
+<h2 class="anchored" data-anchor-id="in-questa-sezione">In questa sezione</h2>
+<ul>
+<li><a href="#fn-urban_dataset_dir"><code>urban_dataset_dir</code></a> — Directory of the UrbanSound8K dataset.</li>
+<li><a href="#fn-urban_metadata"><code>urban_metadata</code></a> — Read the metadata of UrbanSound8K, from the official CSV or the course copy.</li>
+<li><a href="#fn-split_dataset"><code>split_dataset</code></a> — Split the records into train, validation and test by official folds.</li>
+<li><a href="#fn-load_clip"><code>load_clip</code></a> — Load a clip in mono and bring it exactly to <code>seconds</code> seconds.</li>
+<li><a href="#fn-representations"><code>representations</code></a> — Log-Mel spectrogram and MFCC statistics of a clip.</li>
+<li><a href="#fn-prepare_features"><code>prepare_features</code></a> — Compute (or reload) the feature cache for a split.</li>
+<li><a href="#fn-prepare_cnn_inputs"><code>prepare_cnn_inputs</code></a> — Prepare log-mel or MFCC matrices for the same small CNN.</li>
+<li><a href="#fn-build_cnn"><code>build_cnn</code></a> — A simple CNN for the urban sounds: four convolution+ReLU+pool blocks, an</li>
+<li><a href="#fn-build_sound_cnn"><code>build_sound_cnn</code></a> — The small network used by the cached training pipeline of chapter 4.</li>
+<li><a href="#fn-predict"><code>predict</code></a> — Class predictions for a batch of spectrograms.</li>
+<li><a href="#fn-train_or_load_cnn"><code>train_or_load_cnn</code></a> — Train the small network (or reload the weights from the cache).</li>
+<li><a href="#fn-prepare_urban_data"><code>prepare_urban_data</code></a> — Extract a subset of clips for training (folds other than <code>fold_test</code>)</li>
+<li><a href="#fn-train_network"><code>train_network</code></a> — Train the network and print one line per epoch; return the history.</li>
+<li><a href="#fn-plot_confusion"><code>plot_confusion</code></a> — The confusion matrix as a Plotly heat map, with the counts in the cells.</li>
+<li><a href="#fn-evaluate_features"><code>evaluate_features</code></a> — Compare several feature sets on the same labelled dataset.</li>
+<li><a href="#fn-load_classification_results"><code>load_classification_results</code></a> — Read the versioned chapter-4 results, splits and model predictions.</li>
+<li><a href="#fn-classification_metrics"><code>classification_metrics</code></a> — Compute accuracy, macro-F1 and a count confusion matrix on fixed labels.</li>
+<li><a href="#fn-load_result_clip"><code>load_result_clip</code></a> — Load the original test audio associated with a recorded prediction.</li>
+</ul>
+</section>
+<section id="modulo-classification" class="level2">
+<h2 class="anchored" data-anchor-id="modulo-classification">Modulo <code>classification</code></h2>
+<section id="fn-urban_dataset_dir" class="level3">
+<h3 class="anchored" data-anchor-id="fn-urban_dataset_dir"><code>urban_dataset_dir</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>al.urban_dataset_dir()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Directory of the UrbanSound8K dataset.</p>
+<p>Uses the <code>URBANSOUND8K</code> environment variable when set, otherwise the default <code>~/Downloads/UrbanSound8K</code>.</p>
+<section id="risultato" class="level4">
+<h4 class="anchored" data-anchor-id="risultato">Risultato</h4>
+<ul>
+<li><strong>pathlib.Path</strong>: The dataset directory.</li>
+</ul>
+</section>
+<section id="esempio" class="level4">
+<h4 class="anchored" data-anchor-id="esempio">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> al.urban_dataset_dir()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-urban_metadata" class="level3">
+<h3 class="anchored" data-anchor-id="fn-urban_metadata"><code>urban_metadata</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>al.urban_metadata(folder)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read the metadata of UrbanSound8K, from the official CSV or the course copy.</p>
+<section id="parametri" class="level4">
+<h4 class="anchored" data-anchor-id="parametri">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>folder</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>The dataset directory (the one containing <code>metadata/UrbanSound8K.csv</code>).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-1" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-1">Risultato</h4>
+<ul>
+<li><strong>list of dict</strong>: One dictionary per clip, with the keys <code>file</code> (pathlib.Path string), <code>fold</code> (int), <code>label</code> (int class id) and <code>source</code> (file stem before the first dash, used to detect clips from the same recording).</li>
+</ul>
+</section>
+<section id="esempio-1" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-1">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>records <span class="op">=</span> al.urban_metadata(al.urban_dataset_dir())</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(records), <span class="st">"clip"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-split_dataset" class="level3">
+<h3 class="anchored" data-anchor-id="fn-split_dataset"><code>split_dataset</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>al.split_dataset(records, config<span class="op">=</span>al.URBAN_CONFIG)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Split the records into train, validation and test by official folds.</p>
+<p>Sources appearing on more than one fold are excluded, so clips from the same recording never end up in different splits.</p>
+<section id="parametri-1" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-1">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>records</code></td>
+<td>list of dict</td>
+<td>Obbligatorio</td>
+<td>The list produced by <code>urban_metadata()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>config</code></td>
+<td>dict</td>
+<td><code>al.URBAN_CONFIG</code></td>
+<td>The pipeline configuration (seeds and per-class caps).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-2" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-2">Risultato</h4>
+<ul>
+<li><strong>dict</strong>: The keys “train”, “val” and “test”, each with a list of records.</li>
+</ul>
+</section>
+<section id="esempio-2" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-2">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>split <span class="op">=</span> al.split_dataset(records)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-load_clip" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_clip"><code>load_clip</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>al.load_clip(path, sr<span class="op">=</span><span class="dv">44100</span>, seconds<span class="op">=</span><span class="fl">4.0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Load a clip in mono and bring it exactly to <code>seconds</code> seconds.</p>
+<p>Shorter files are padded with zeros at the end.</p>
+<section id="parametri-2" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-2">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>The audio file.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Working sampling rate.</td>
+</tr>
+<tr class="odd">
+<td><code>seconds</code></td>
+<td>float</td>
+<td><code>4.0</code></td>
+<td>Requested duration, in seconds.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-3" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-3">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The fixed-length signal (<code>float32</code>).</li>
+</ul>
+</section>
+<section id="esempio-3" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-3">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>clip <span class="op">=</span> al.load_clip(records[<span class="dv">0</span>][<span class="st">"file"</span>], sr<span class="op">=</span><span class="dv">22050</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(clip) <span class="op">/</span> <span class="dv">22050</span>)   <span class="co"># 4.0</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-representations" class="level3">
+<h3 class="anchored" data-anchor-id="fn-representations"><code>representations</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>al.representations(signal, config<span class="op">=</span>al.URBAN_CONFIG)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Log-Mel spectrogram and MFCC statistics of a clip.</p>
+<section id="parametri-3" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-3">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The clip.</td>
+</tr>
+<tr class="even">
+<td><code>config</code></td>
+<td>dict</td>
+<td><code>al.URBAN_CONFIG</code></td>
+<td>Analysis parameters.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-4" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-4">Risultato</h4>
+<ul>
+<li><strong>(numpy.ndarray, numpy.ndarray)</strong>: The log-Mel spectrogram and the vector of mean and standard deviation of the MFCCs (26 numbers with the defaults).</li>
+</ul>
+</section>
+<section id="esempio-4" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-4">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>logmel, mfcc_stats <span class="op">=</span> al.representations(al.load_clip(path, sr<span class="op">=</span><span class="dv">22050</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-prepare_features" class="level3">
+<h3 class="anchored" data-anchor-id="fn-prepare_features"><code>prepare_features</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>al.prepare_features(split, directory, config<span class="op">=</span>al.URBAN_CONFIG)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compute (or reload) the feature cache for a split.</p>
+<p>The cache is invalidated by changes in the configuration, in this module’s code, in the library versions or in the audio files.</p>
+<section id="parametri-4" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-4">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>split</code></td>
+<td>dict</td>
+<td>Obbligatorio</td>
+<td>The splits produced by <code>split_dataset()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>directory</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Where the cache is written.</td>
+</tr>
+<tr class="odd">
+<td><code>config</code></td>
+<td>dict</td>
+<td><code>al.URBAN_CONFIG</code></td>
+<td>The pipeline configuration.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-5" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-5">Risultato</h4>
+<ul>
+<li><strong>(dict, str)</strong>: The data (keys such as “train_mel”, “train_feat”, “train_y”) and the cache key.</li>
+</ul>
+</section>
+<section id="esempio-5" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-5">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>data, key <span class="op">=</span> al.prepare_features(split, al.project_root() <span class="op">/</span> <span class="st">"output/classificazione"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-prepare_cnn_inputs" class="level3">
+<h3 class="anchored" data-anchor-id="fn-prepare_cnn_inputs"><code>prepare_cnn_inputs</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>al.prepare_cnn_inputs(data, representation<span class="op">=</span><span class="st">'log-mel'</span>, n_mfcc<span class="op">=</span><span class="dv">20</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Prepare log-mel or MFCC matrices for the same small CNN.</p>
+<p>MFCCs are computed from the cached, unstandardised log-mel matrices with an orthonormal DCT-II along the bands. Time frames are preserved. One global mean and standard deviation are fitted on training values only, independently for each representation, and reused on validation and test.</p>
+<section id="parametri-5" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-5">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data</code></td>
+<td>dict</td>
+<td>Obbligatorio</td>
+<td>Arrays returned by <code>prepare_features()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>representation</code></td>
+<td>str</td>
+<td><code>'log-mel'</code></td>
+<td>Either “log-mel” or “mfcc”.</td>
+</tr>
+<tr class="odd">
+<td><code>n_mfcc</code></td>
+<td>int</td>
+<td><code>20</code></td>
+<td>Retained coefficients, including coefficient zero; used for “mfcc”. At least 16 are needed for the four 2x2 pooling layers of this CNN.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-6" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-6">Risultato</h4>
+<ul>
+<li><strong>(dict, dict)</strong>: Inputs keyed by train/val/test, shaped (clips, 1, rows, frames), and normalisation metadata (mean, std, representation, n_mfcc).</li>
+</ul>
+</section>
+<section id="esempio-6" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-6">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>X_mel, norm_mel <span class="op">=</span> al.prepare_cnn_inputs(data, <span class="st">"log-mel"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>X_mfcc, norm_mfcc <span class="op">=</span> al.prepare_cnn_inputs(data, <span class="st">"mfcc"</span>, n_mfcc<span class="op">=</span><span class="dv">20</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-build_cnn" class="level3">
+<h3 class="anchored" data-anchor-id="fn-build_cnn"><code>build_cnn</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>al.build_cnn(n_classes<span class="op">=</span><span class="dv">10</span>, channels<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>, <span class="dv">128</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A simple CNN for the urban sounds: four convolution+ReLU+pool blocks, an adaptive pooling and a final linear layer.</p>
+<section id="parametri-6" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-6">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>n_classes</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Number of output classes.</td>
+</tr>
+<tr class="even">
+<td><code>channels</code></td>
+<td>tuple of int</td>
+<td><code>(16, 32, 64, 128)</code></td>
+<td>Number of channels of each block.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-7" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-7">Risultato</h4>
+<ul>
+<li><strong>torch.nn.Module</strong>: The network, ready for training (torch is imported inside).</li>
+</ul>
+</section>
+<section id="esempio-7" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-7">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>net <span class="op">=</span> al.build_cnn()</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(p.numel() <span class="cf">for</span> p <span class="kw">in</span> net.parameters()), <span class="st">"parametri"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-build_sound_cnn" class="level3">
+<h3 class="anchored" data-anchor-id="fn-build_sound_cnn"><code>build_sound_cnn</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>al.build_sound_cnn(n_classes<span class="op">=</span><span class="dv">10</span>, channels<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The small network used by the cached training pipeline of chapter 4.</p>
+<p>Same idea as <code>build_cnn()</code>, with a lighter classifier head suited to the reduced dataset of the chapter.</p>
+<section id="parametri-7" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-7">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>n_classes</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Number of output classes.</td>
+</tr>
+<tr class="even">
+<td><code>channels</code></td>
+<td>tuple of int</td>
+<td><code>(8, 16, 32, 64)</code></td>
+<td>Number of channels of each block.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-8" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-8">Risultato</h4>
+<ul>
+<li><strong>torch.nn.Module</strong>: The network, ready for training (torch is imported inside).</li>
+</ul>
+</section>
+<section id="esempio-8" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-8">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>net <span class="op">=</span> al.build_sound_cnn()</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(p.numel() <span class="cf">for</span> p <span class="kw">in</span> net.parameters()), <span class="st">"parametri"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-predict" class="level3">
+<h3 class="anchored" data-anchor-id="fn-predict"><code>predict</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>al.predict(net, X, batch<span class="op">=</span><span class="dv">32</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Class predictions for a batch of spectrograms.</p>
+<section id="parametri-8" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-8">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>net</code></td>
+<td>torch.nn.Module</td>
+<td>Obbligatorio</td>
+<td>The trained network.</td>
+</tr>
+<tr class="even">
+<td><code>X</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The spectrograms.</td>
+</tr>
+<tr class="odd">
+<td><code>batch</code></td>
+<td>int</td>
+<td><code>32</code></td>
+<td>Batch size.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-9" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-9">Risultato</h4>
+<ul>
+<li><strong>numpy.ndarray</strong>: The predicted class ids.</li>
+</ul>
+</section>
+<section id="esempio-9" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-9">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>predicted <span class="op">=</span> al.predict(net, data[<span class="st">"val_mel"</span>][:, <span class="va">None</span>])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-train_or_load_cnn" class="level3">
+<h3 class="anchored" data-anchor-id="fn-train_or_load_cnn"><code>train_or_load_cnn</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>al.train_or_load_cnn(X_train, y_train, X_val, y_val, directory, key, epochs<span class="op">=</span><span class="dv">8</span>, seed<span class="op">=</span><span class="dv">42</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Train the small network (or reload the weights from the cache).</p>
+<p>Model selection uses the accuracy of the validation split (first best epoch); the test split is never touched.</p>
+<section id="parametri-9" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-9">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>X_train</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>Training data and labels.</td>
+</tr>
+<tr class="even">
+<td><code>y_train</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>Training data and labels.</td>
+</tr>
+<tr class="odd">
+<td><code>X_val</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>Validation data and labels.</td>
+</tr>
+<tr class="even">
+<td><code>y_val</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>Validation data and labels.</td>
+</tr>
+<tr class="odd">
+<td><code>directory</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Where the weights and the training log are written.</td>
+</tr>
+<tr class="even">
+<td><code>key</code></td>
+<td>str</td>
+<td>Obbligatorio</td>
+<td>Cache key of the features (from <code>prepare_features()</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>epochs</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Maximum number of epochs.</td>
+</tr>
+<tr class="even">
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for weights, shuffling and determinism.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-10" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-10">Risultato</h4>
+<ul>
+<li><strong>(torch.nn.Module, dict)</strong>: The network (best epoch) and the training metadata.</li>
+</ul>
+</section>
+<section id="esempio-10" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-10">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>net, meta <span class="op">=</span> al.train_or_load_cnn(Xtr, ytr, Xval, yval, cache_dir, key)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-prepare_urban_data" class="level3">
+<h3 class="anchored" data-anchor-id="fn-prepare_urban_data"><code>prepare_urban_data</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>al.prepare_urban_data(metadata, sr<span class="op">=</span><span class="dv">44100</span>, n_mels<span class="op">=</span><span class="dv">64</span>, n_fft<span class="op">=</span><span class="dv">1024</span>, hop<span class="op">=</span><span class="dv">512</span>, n_train<span class="op">=</span><span class="dv">100</span>, n_test<span class="op">=</span><span class="dv">15</span>, fold_test<span class="op">=</span><span class="dv">9</span>, seed<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Extract a subset of clips for training (folds other than <code>fold_test</code>) and one for testing (the <code>fold_test</code> fold), and turn them into tensors of standardised Mel spectrograms (statistics computed on the training set only).</p>
+<section id="parametri-10" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-10">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>metadata</code></td>
+<td>list of dict</td>
+<td>Obbligatorio</td>
+<td>The list produced by <code>urban_metadata()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Sampling rate in Hz used when loading every clip.</td>
+</tr>
+<tr class="odd">
+<td><code>n_mels</code></td>
+<td>int</td>
+<td><code>64</code></td>
+<td>Number of Mel bands (see <code>mel_spectrogram</code>).</td>
+</tr>
+<tr class="even">
+<td><code>n_fft</code></td>
+<td>int</td>
+<td><code>1024</code></td>
+<td>FFT window length in samples.</td>
+</tr>
+<tr class="odd">
+<td><code>hop</code></td>
+<td>int</td>
+<td><code>512</code></td>
+<td>Hop between analysis frames, in samples.</td>
+</tr>
+<tr class="even">
+<td><code>n_train</code></td>
+<td>int</td>
+<td><code>100</code></td>
+<td>Clips per class in the training and test sets.</td>
+</tr>
+<tr class="odd">
+<td><code>n_test</code></td>
+<td>int</td>
+<td><code>15</code></td>
+<td>Clips per class in the training and test sets.</td>
+</tr>
+<tr class="even">
+<td><code>fold_test</code></td>
+<td>int</td>
+<td><code>9</code></td>
+<td>The official fold kept for the test.</td>
+</tr>
+<tr class="odd">
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Seed of the random choice of the clips.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-11" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-11">Risultato</h4>
+<ul>
+<li><strong>dict</strong>: With “X_train”, “y_train”, “X_test”, “y_test”, “mean”, “std” and “test_clips” (the test clips, in the same order).</li>
+</ul>
+</section>
+<section id="esempio-11" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-11">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> al.prepare_urban_data(records, sr<span class="op">=</span><span class="dv">22050</span>, n_train<span class="op">=</span><span class="dv">60</span>, n_test<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data[<span class="st">"X_train"</span>].shape)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-train_network" class="level3">
+<h3 class="anchored" data-anchor-id="fn-train_network"><code>train_network</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>al.train_network(net, X, y, epochs<span class="op">=</span><span class="dv">4</span>, batch<span class="op">=</span><span class="dv">32</span>, lr<span class="op">=</span><span class="fl">0.001</span>, seed<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Train the network and print one line per epoch; return the history.</p>
+<section id="parametri-11" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-11">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>net</code></td>
+<td>torch.nn.Module</td>
+<td>Obbligatorio</td>
+<td>The network to train (see <code>build_cnn</code>).</td>
+</tr>
+<tr class="even">
+<td><code>X</code></td>
+<td>torch.Tensor</td>
+<td>Obbligatorio</td>
+<td>Training data and labels.</td>
+</tr>
+<tr class="odd">
+<td><code>y</code></td>
+<td>torch.Tensor</td>
+<td>Obbligatorio</td>
+<td>Training data and labels.</td>
+</tr>
+<tr class="even">
+<td><code>epochs</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Number of passes over the whole dataset.</td>
+</tr>
+<tr class="odd">
+<td><code>batch</code></td>
+<td>int</td>
+<td><code>32</code></td>
+<td>Batch size.</td>
+</tr>
+<tr class="even">
+<td><code>lr</code></td>
+<td>float</td>
+<td><code>0.001</code></td>
+<td>Adam learning rate.</td>
+</tr>
+<tr class="odd">
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Seed for the order of the batches.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-12" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-12">Risultato</h4>
+<ul>
+<li><strong>list of (float, float) pairs</strong>: (loss, accuracy) at the end of each epoch.</li>
+</ul>
+</section>
+<section id="esempio-12" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-12">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>history <span class="op">=</span> al.train_network(al.build_cnn(n_classes<span class="op">=</span><span class="dv">4</span>), X, y, epochs<span class="op">=</span><span class="dv">8</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-plot_confusion" class="level3">
+<h3 class="anchored" data-anchor-id="fn-plot_confusion"><code>plot_confusion</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>al.plot_confusion(true, predicted, names, labels<span class="op">=</span><span class="va">None</span>, title<span class="op">=</span><span class="st">'Matrice di confusione'</span>, <span class="op">*</span>, show: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The confusion matrix as a Plotly heat map, with the counts in the cells.</p>
+<section id="parametri-12" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-12">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>true</code></td>
+<td>sequence of int</td>
+<td>Obbligatorio</td>
+<td>The true and predicted labels (numbers from 0 to <code>len(names) - 1</code>).</td>
+</tr>
+<tr class="even">
+<td><code>predicted</code></td>
+<td>sequence of int</td>
+<td>Obbligatorio</td>
+<td>The true and predicted labels (numbers from 0 to <code>len(names) - 1</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>names</code></td>
+<td>list of str</td>
+<td>Obbligatorio</td>
+<td>The class names, in label order.</td>
+</tr>
+<tr class="even">
+<td><code>labels</code></td>
+<td>sequence or None</td>
+<td><code>None</code></td>
+<td>The label values (when absent: 0, 1, 2, …).</td>
+</tr>
+<tr class="odd">
+<td><code>title</code></td>
+<td>str</td>
+<td><code>'Matrice di confusione'</code></td>
+<td>Title of the figure.</td>
+</tr>
+<tr class="even">
+<td><code>show</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Display the figure in the notebook; with <code>show=False</code> the function only returns it.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-13" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-13">Risultato</h4>
+<ul>
+<li><strong>plotly.graph_objects.Figure</strong>: The figure when <code>show=False</code>; with the default <code>show=True</code> the figure is displayed and <code>None</code> is returned.</li>
+</ul>
+</section>
+<section id="esempio-13" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-13">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>al.plot_confusion(true, predicted, class_names, title<span class="op">=</span><span class="st">"Sul fold di prova"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-evaluate_features" class="level3">
+<h3 class="anchored" data-anchor-id="fn-evaluate_features"><code>evaluate_features</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>al.evaluate_features(dataset, feature_sets, test_size<span class="op">=</span><span class="fl">0.3</span>, seed<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compare several feature sets on the same labelled dataset.</p>
+<p>Trains a random forest for each feature set and prints accuracy and macro-F1 on the test split (stratified).</p>
+<section id="parametri-13" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-13">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dataset</code></td>
+<td>list of (numpy.ndarray, str) pairs</td>
+<td>Obbligatorio</td>
+<td>The examples: signal and label.</td>
+</tr>
+<tr class="even">
+<td><code>feature_sets</code></td>
+<td>list of (str, function) pairs</td>
+<td>Obbligatorio</td>
+<td>Each function turns a signal into a feature vector.</td>
+</tr>
+<tr class="odd">
+<td><code>test_size</code></td>
+<td>float</td>
+<td><code>0.3</code></td>
+<td>Fraction of examples used for the check.</td>
+</tr>
+<tr class="even">
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Seed for the split and the classifier.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-14" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-14">Risultato</h4>
+<ul>
+<li><strong>dict</strong>: For each name, the pair (accuracy, macro-F1).</li>
+</ul>
+</section>
+<section id="esempio-14" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-14">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> al.evaluate_features(dataset, [(<span class="st">"tempo"</span>, al.time_features),</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>                                         (<span class="st">"MFCC"</span>, al.mfcc_features)])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="modulo-results" class="level2">
+<h2 class="anchored" data-anchor-id="modulo-results">Modulo <code>results</code></h2>
+<section id="fn-load_classification_results" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_classification_results"><code>load_classification_results</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>al.load_classification_results(path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read the versioned chapter-4 results, splits and model predictions.</p>
+<section id="parametri-14" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-14">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Path of the JSON exported by <code>interattivo/export_results.py</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-15" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-15">Risultato</h4>
+<ul>
+<li><strong>dict</strong>: Recorded experiment, including provenance and the original split order.</li>
+</ul>
+</section>
+</section>
+<section id="fn-classification_metrics" class="level3">
+<h3 class="anchored" data-anchor-id="fn-classification_metrics"><code>classification_metrics</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>al.classification_metrics(true, predicted, n_classes<span class="op">=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compute accuracy, macro-F1 and a count confusion matrix on fixed labels.</p>
+<section id="parametri-15" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-15">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>true</code></td>
+<td>array_like</td>
+<td>Obbligatorio</td>
+<td>One true and predicted class id per clip, in the same order.</td>
+</tr>
+<tr class="even">
+<td><code>predicted</code></td>
+<td>array_like</td>
+<td>Obbligatorio</td>
+<td>One true and predicted class id per clip, in the same order.</td>
+</tr>
+<tr class="odd">
+<td><code>n_classes</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Number of labels, including classes without predicted examples.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-16" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-16">Risultato</h4>
+<ul>
+<li><strong>dict</strong>: Accuracy, macro-F1, per-class F1, and confusion counts (true rows). Undefined per-class F1 values are set to zero.</li>
+</ul>
+</section>
+</section>
+<section id="fn-load_result_clip" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_result_clip"><code>load_result_clip</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>al.load_result_clip(record, directory, base_url<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Load the original test audio associated with a recorded prediction.</p>
+<section id="parametri-16" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-16">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>record</code></td>
+<td>dict</td>
+<td>Obbligatorio</td>
+<td>A test-manifest record, including the exported WAV filename <code>audio</code>.</td>
+</tr>
+<tr class="even">
+<td><code>directory</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Local directory containing, or caching, the exported WAV clips.</td>
+</tr>
+<tr class="odd">
+<td><code>base_url</code></td>
+<td>str or None</td>
+<td><code>None</code></td>
+<td>In Pyodide, the published directory from which to fetch a missing clip.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-17" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-17">Risultato</h4>
+<ul>
+<li><strong>(numpy.ndarray, int)</strong>: Original mono samples and their sampling rate, as read by load_audio.</li>
+</ul>
+</section>
+<section id="chiamata-asincrona" class="level4">
+<h4 class="anchored" data-anchor-id="chiamata-asincrona">Chiamata asincrona</h4>
+<p>Questa funzione restituisce una coroutine. In un notebook usa <code>await al.load_result_clip(...)</code> per ottenere il risultato.</p>
+
+
+</section>
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

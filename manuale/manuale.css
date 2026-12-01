@@ -1,0 +1,7 @@
+/* Un riferimento leggibile, anche con firme e tabelle lunghe. */
+body { line-height: 1.6; }
+h3 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #dce5eb; }
+h4 { font-size: 1.05rem; color: #345b73; margin-top: 1.4rem; }
+pre { overflow-x: auto; }
+table { font-size: .93rem; }
+td { vertical-align: top; overflow-wrap: anywhere; }

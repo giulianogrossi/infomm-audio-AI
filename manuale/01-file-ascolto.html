@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>file-ascolto – audiolab · Manuale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4469d617958d98ac575a98bb526105ec.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="manuale.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-file-ascolto.html">File, percorsi e ascolto</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Ricerca" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Ricerca"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guida alla libreria audiolab</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-file-ascolto.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">File, percorsi e ascolto</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-misure-grafici.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misure e grafici</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-segnali-onde.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segnali sintetici e onde</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-spettro-stft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spettro e spettrogrammi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-filtri-effetti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Filtri ed effetti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-feature.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Feature audio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-classificazione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classificazione</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-modelli-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelli IA preaddestrati</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-analisi-portabile.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analisi portabile nel browser</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-fusione-audio-video.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fusione audio-video</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./indice-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Indice alfabetico delle funzioni</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">In questa pagina</h2>
+   
+  <ul>
+  <li><a href="#01-file-ascolto" id="toc-01-file-ascolto" class="nav-link active" data-scroll-target="#01-file-ascolto">File, percorsi e ascolto</a>
+  <ul class="collapse">
+  <li><a href="#in-questa-sezione" id="toc-in-questa-sezione" class="nav-link" data-scroll-target="#in-questa-sezione">In questa sezione</a></li>
+  <li><a href="#modulo-paths" id="toc-modulo-paths" class="nav-link" data-scroll-target="#modulo-paths">Modulo <code>paths</code></a>
+  <ul class="collapse">
+  <li><a href="#fn-project_root" id="toc-fn-project_root" class="nav-link" data-scroll-target="#fn-project_root"><code>project_root</code></a></li>
+  </ul></li>
+  <li><a href="#modulo-constants" id="toc-modulo-constants" class="nav-link" data-scroll-target="#modulo-constants">Modulo <code>constants</code></a></li>
+  <li><a href="#modulo-io" id="toc-modulo-io" class="nav-link" data-scroll-target="#modulo-io">Modulo <code>io</code></a>
+  <ul class="collapse">
+  <li><a href="#fn-load_audio" id="toc-fn-load_audio" class="nav-link" data-scroll-target="#fn-load_audio"><code>load_audio</code></a></li>
+  <li><a href="#fn-load_channels" id="toc-fn-load_channels" class="nav-link" data-scroll-target="#fn-load_channels"><code>load_channels</code></a></li>
+  <li><a href="#fn-file_info" id="toc-fn-file_info" class="nav-link" data-scroll-target="#fn-file_info"><code>file_info</code></a></li>
+  <li><a href="#fn-size_mb" id="toc-fn-size_mb" class="nav-link" data-scroll-target="#fn-size_mb"><code>size_mb</code></a></li>
+  <li><a href="#fn-duration_seconds" id="toc-fn-duration_seconds" class="nav-link" data-scroll-target="#fn-duration_seconds"><code>duration_seconds</code></a></li>
+  <li><a href="#fn-listen" id="toc-fn-listen" class="nav-link" data-scroll-target="#fn-listen"><code>listen</code></a></li>
+  <li><a href="#fn-safe_audio" id="toc-fn-safe_audio" class="nav-link" data-scroll-target="#fn-safe_audio"><code>safe_audio</code></a></li>
+  <li><a href="#fn-compare_audio" id="toc-fn-compare_audio" class="nav-link" data-scroll-target="#fn-compare_audio"><code>compare_audio</code></a></li>
+  <li><a href="#fn-save_audio" id="toc-fn-save_audio" class="nav-link" data-scroll-target="#fn-save_audio"><code>save_audio</code></a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="01-file-ascolto" class="level1">
+<h1>File, percorsi e ascolto</h1>
+<p>Aprire una registrazione, controllarne i dati e ascoltarla.</p>
+<section id="in-questa-sezione" class="level2">
+<h2 class="anchored" data-anchor-id="in-questa-sezione">In questa sezione</h2>
+<ul>
+<li><a href="#fn-project_root"><code>project_root</code></a> — Return the root directory of the course workspace.</li>
+<li><a href="#fn-load_audio"><code>load_audio</code></a> — Load an audio file and return the signal and its sampling rate.</li>
+<li><a href="#fn-load_channels"><code>load_channels</code></a> — Load a file keeping the channels separate.</li>
+<li><a href="#fn-file_info"><code>file_info</code></a> — Read the data sheet of a file without loading its samples.</li>
+<li><a href="#fn-size_mb"><code>size_mb</code></a> — Size of an uncompressed audio file from its parameters.</li>
+<li><a href="#fn-duration_seconds"><code>duration_seconds</code></a> — Duration in seconds of a signal already in memory.</li>
+<li><a href="#fn-listen"><code>listen</code></a> — Build the audio player for a cell.</li>
+<li><a href="#fn-safe_audio"><code>safe_audio</code></a> — Like <code>listen</code>, but attenuates the signal when its peak exceeds 1.</li>
+<li><a href="#fn-compare_audio"><code>compare_audio</code></a> — Comparative listening: same gain for every version, measures printed.</li>
+<li><a href="#fn-save_audio"><code>save_audio</code></a> — Write a signal to a WAV file.</li>
+</ul>
+</section>
+<section id="modulo-paths" class="level2">
+<h2 class="anchored" data-anchor-id="modulo-paths">Modulo <code>paths</code></h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Nome</th>
+<th>Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>al.PROJECT_ROOT</code></td>
+<td><code>PROJECT_ROOT</code></td>
+</tr>
+<tr class="even">
+<td><code>al.LAB_DIR</code></td>
+<td><code>PROJECT_ROOT / 'lab-2026'</code></td>
+</tr>
+<tr class="odd">
+<td><code>al.MATERIALS_DIR</code></td>
+<td><code>PROJECT_ROOT / 'lab-2026/materiali'</code></td>
+</tr>
+<tr class="even">
+<td><code>al.AUDIO_DIR</code></td>
+<td><code>PROJECT_ROOT / 'audio-file'</code></td>
+</tr>
+<tr class="odd">
+<td><code>al.DATASETS_DIR</code></td>
+<td><code>PROJECT_ROOT / 'datasets'</code></td>
+</tr>
+</tbody>
+</table>
+<section id="fn-project_root" class="level3">
+<h3 class="anchored" data-anchor-id="fn-project_root"><code>project_root</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>al.project_root() <span class="op">-&gt;</span> pathlib.Path</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Return the root directory of the course workspace.</p>
+<section id="risultato" class="level4">
+<h4 class="anchored" data-anchor-id="risultato">Risultato</h4>
+<ul>
+<li><strong>pathlib.Path</strong>: The <code>InfoMM-local</code> directory.</li>
+</ul>
+</section>
+<section id="esempio" class="level4">
+<h4 class="anchored" data-anchor-id="esempio">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>al.project_root().name</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 'InfoMM-local'</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="modulo-constants" class="level2">
+<h2 class="anchored" data-anchor-id="modulo-constants">Modulo <code>constants</code></h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nome</th>
+<th>Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>al.SAMPLE_RATE</code></td>
+<td><code>44100</code></td>
+</tr>
+<tr class="even">
+<td><code>al.STANDARD_RATES</code></td>
+<td><code>[8000, 11025, 16000, 22050, 32000, 44100, 48000, 96000]</code></td>
+</tr>
+<tr class="odd">
+<td><code>al.SPEED_OF_SOUND_AIR</code></td>
+<td><code>343.0</code></td>
+</tr>
+<tr class="even">
+<td><code>al.P_REF</code></td>
+<td><code>2e-05</code></td>
+</tr>
+<tr class="odd">
+<td><code>al.I_REF</code></td>
+<td><code>1e-12</code></td>
+</tr>
+<tr class="even">
+<td><code>al.NOTE_NAMES</code></td>
+<td><code>['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']</code></td>
+</tr>
+<tr class="odd">
+<td><code>al.TIMBRE_CLASSES</code></td>
+<td><code>['flauto', 'clarinetto', 'archi', 'percussioni']</code></td>
+</tr>
+<tr class="even">
+<td><code>al.SYNTHETIC_CLASSES</code></td>
+<td><code>['clacson', 'sirena', 'abbaiare', 'trapano']</code></td>
+</tr>
+<tr class="odd">
+<td><code>al.URBAN_CLASSES</code></td>
+<td><code>['air_conditioner', 'car_horn', 'children_playing', 'dog_bark', 'drilling', 'engine_idling', 'gun_shot', 'jackhammer', 'siren', 'street_music']</code></td>
+</tr>
+<tr class="even">
+<td><code>al.URBAN_CLASSES_BY_ID</code></td>
+<td><code>{0: 'air_conditioner', 1: 'car_horn', 2: 'children_playing', 3: 'dog_bark', 4: 'drilling', 5: 'engine_idling', 6: 'gun_shot', 7: 'jackhammer', 8: 'siren', 9: 'street_music'}</code></td>
+</tr>
+<tr class="odd">
+<td><code>al.URBAN_CONFIG</code></td>
+<td><code>{'sr': 22050, 'duration': 4.0, 'n_fft': 1024, 'hop_length': 512, 'n_mels': 64, 'n_mfcc': 13, 'htk': False, 'norm': 'slaney', 'seed': 42, 'train_per_class': 60, 'val_per_class': 10, 'test_per_class': 15}</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="modulo-io" class="level2">
+<h2 class="anchored" data-anchor-id="modulo-io">Modulo <code>io</code></h2>
+<section id="fn-load_audio" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_audio"><code>load_audio</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>al.load_audio(path, mono<span class="op">=</span><span class="va">True</span>, sr<span class="op">=</span><span class="va">None</span>, seconds<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Load an audio file and return the signal and its sampling rate.</p>
+<p>Samples are returned as <code>float32</code>. With <code>mono=True</code> a multi-channel file is reduced to mono by averaging the channels; with <code>mono=False</code> the channels are kept in a matrix (mono files become a single column). With <code>sr</code> the signal is resampled to that rate (handy to work at 22050 Hz in lesson 2); with <code>seconds</code> only the beginning of the file is read.</p>
+<section id="parametri" class="level4">
+<h4 class="anchored" data-anchor-id="parametri">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Path of the audio file.</td>
+</tr>
+<tr class="even">
+<td><code>mono</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>If True, reduce a multi-channel file to mono by averaging the channels; with False keep the channels in a matrix (mono files stay a column).</td>
+</tr>
+<tr class="odd">
+<td><code>sr</code></td>
+<td>int or None</td>
+<td><code>None</code></td>
+<td>If given, resample the signal to this rate in Hz.</td>
+</tr>
+<tr class="even">
+<td><code>seconds</code></td>
+<td>float or None</td>
+<td><code>None</code></td>
+<td>If given, read only the first <code>seconds</code> seconds.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-1" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-1">Risultato</h4>
+<ul>
+<li><strong>(numpy.ndarray, int)</strong>: The signal and its sampling rate in Hz.</li>
+</ul>
+</section>
+<section id="esempio-1" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-1">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>signal, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"Flute_C4.wav"</span>, sr<span class="op">=</span><span class="dv">22050</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sr, <span class="st">"Hz,"</span>, <span class="bu">round</span>(al.duration_seconds(signal, sr), <span class="dv">2</span>), <span class="st">"s"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>voice, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"speech1.wav"</span>, seconds<span class="op">=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-load_channels" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_channels"><code>load_channels</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>al.load_channels(path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Load a file keeping the channels separate.</p>
+<p>The signal has one column per channel; a mono file becomes a single column.</p>
+<section id="parametri-1" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-1">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Path of the audio file.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-2" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-2">Risultato</h4>
+<ul>
+<li><strong>(numpy.ndarray, int)</strong>: The two-dimensional signal (samples x channels) and the rate in Hz.</li>
+</ul>
+</section>
+<section id="esempio-2" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-2">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>signal, sr <span class="op">=</span> al.load_channels(al.AUDIO_DIR <span class="op">/</span> <span class="st">"Guitar_C4.wav"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(signal.shape)   <span class="co"># (samples, 2)</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-file_info" class="level3">
+<h3 class="anchored" data-anchor-id="fn-file_info"><code>file_info</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>al.file_info(path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read the data sheet of a file without loading its samples.</p>
+<section id="parametri-2" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-2">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Path of the audio file.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-3" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-3">Risultato</h4>
+<ul>
+<li><strong>dict</strong>: Dictionary with the keys <code>nome</code>, <code>durata_s</code>, <code>frequenza_hz</code>, <code>canali</code>, <code>bit</code> (None for non-PCM formats) and <code>formato</code>.</li>
+</ul>
+</section>
+<section id="esempio-3" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-3">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sheet <span class="op">=</span> al.file_info(al.AUDIO_DIR <span class="op">/</span> <span class="st">"Piano_C4.wav"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> sheet.items():</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>key<span class="sc">:14s}</span><span class="ss"> </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-size_mb" class="level3">
+<h3 class="anchored" data-anchor-id="fn-size_mb"><code>size_mb</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>al.size_mb(sr, bits, channels, seconds)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Size of an uncompressed audio file from its parameters.</p>
+<section id="parametri-3" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-3">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>Sampling rate in Hz.</td>
+</tr>
+<tr class="even">
+<td><code>bits</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>Bit depth per sample.</td>
+</tr>
+<tr class="odd">
+<td><code>channels</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>Number of channels.</td>
+</tr>
+<tr class="even">
+<td><code>seconds</code></td>
+<td>float</td>
+<td>Obbligatorio</td>
+<td>Duration in seconds.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-4" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-4">Risultato</h4>
+<ul>
+<li><strong>float</strong>: The size in megabytes (1 MB = 1024 squared bytes).</li>
+</ul>
+</section>
+<section id="esempio-4" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-4">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>al<span class="sc">.</span>size_mb(<span class="dv">44100</span>, <span class="dv">16</span>, <span class="dv">2</span>, <span class="dv">180</span>)<span class="sc">:.0f}</span><span class="ss"> MB per 3 minuti di stereo"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-duration_seconds" class="level3">
+<h3 class="anchored" data-anchor-id="fn-duration_seconds"><code>duration_seconds</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>al.duration_seconds(signal, sr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Duration in seconds of a signal already in memory.</p>
+<section id="parametri-4" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-4">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>Its sampling rate in Hz.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-5" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-5">Risultato</h4>
+<ul>
+<li><strong>float</strong>: The duration in seconds.</li>
+</ul>
+</section>
+<section id="esempio-5" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-5">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>signal, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"Piano_C4.wav"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(al.duration_seconds(signal, sr), <span class="dv">3</span>), <span class="st">"s"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-listen" class="level3">
+<h3 class="anchored" data-anchor-id="fn-listen"><code>listen</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>al.listen(signal, sr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Build the audio player for a cell.</p>
+<p>Use it as the last expression of the cell, or inside <code>display(...)</code>.</p>
+<section id="parametri-5" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-5">Parametri</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal to listen to.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td>Obbligatorio</td>
+<td>The sampling rate in Hz.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-6" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-6">Risultato</h4>
+<ul>
+<li><strong>IPython.display.Audio</strong>: An audio player to show in the cell.</li>
+</ul>
+</section>
+<section id="esempio-6" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-6">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>signal, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"Guitar_C4.wav"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>al.listen(signal, sr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-safe_audio" class="level3">
+<h3 class="anchored" data-anchor-id="fn-safe_audio"><code>safe_audio</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>al.safe_audio(signal, sr<span class="op">=</span><span class="dv">44100</span>, normalize<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Like <code>listen</code>, but attenuates the signal when its peak exceeds 1.</p>
+<p>With <code>normalize=False</code> the signal is played at its digital level, without normalisation: useful for comparisons at equal loudness (it requires finite samples between -1 and 1, otherwise it raises an error).</p>
+<section id="parametri-6" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-6">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal to listen to.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>The sampling rate in Hz.</td>
+</tr>
+<tr class="odd">
+<td><code>normalize</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>With False respect the digital level (no normalisation).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-7" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-7">Risultato</h4>
+<ul>
+<li><strong>IPython.display.Audio</strong>: The audio player.</li>
+</ul>
+</section>
+<section id="esempio-7" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-7">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> al.sine(<span class="dv">440</span>, <span class="fl">0.5</span>) <span class="op">+</span> al.sine(<span class="dv">660</span>, <span class="fl">0.5</span>)   <span class="co"># peak above 1</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>al.safe_audio(total)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-compare_audio" class="level3">
+<h3 class="anchored" data-anchor-id="fn-compare_audio"><code>compare_audio</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>al.compare_audio(samples, sr<span class="op">=</span><span class="dv">44100</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Comparative listening: same gain for every version, measures printed.</p>
+<p>The gain is applied to all the versions (so level differences do not mislead), the measures are printed and the players are shown one after the other.</p>
+<section id="parametri-7" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-7">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>samples</code></td>
+<td>list of (str, numpy.ndarray) pairs</td>
+<td>Obbligatorio</td>
+<td>The versions to compare.</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Sampling rate in Hz.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-8" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-8">Risultato</h4>
+<ul>
+<li><strong>None</strong>: Prints the measures and shows the players in the cell.</li>
+</ul>
+</section>
+<section id="esempio-8" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-8">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>signal, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"Guitar_C4.wav"</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">"originale"</span>, signal), (<span class="st">"8 bit"</span>, al.quantize(signal, <span class="dv">8</span>))], sr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="fn-save_audio" class="level3">
+<h3 class="anchored" data-anchor-id="fn-save_audio"><code>save_audio</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>al.save_audio(path, signal, sr<span class="op">=</span><span class="dv">44100</span>, subtype<span class="op">=</span><span class="st">'PCM_16'</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Write a signal to a WAV file.</p>
+<section id="parametri-8" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-8">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>path</code></td>
+<td>str or pathlib.Path</td>
+<td>Obbligatorio</td>
+<td>Destination file (the folder must exist).</td>
+</tr>
+<tr class="even">
+<td><code>signal</code></td>
+<td>numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>The signal, mono or multichannel.</td>
+</tr>
+<tr class="odd">
+<td><code>sr</code></td>
+<td>int</td>
+<td><code>44100</code></td>
+<td>Sampling rate.</td>
+</tr>
+<tr class="even">
+<td><code>subtype</code></td>
+<td>str</td>
+<td><code>'PCM_16'</code></td>
+<td>Soundfile subtype: “PCM_16”, “PCM_24”, “FLOAT”, …</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-9" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-9">Risultato</h4>
+<ul>
+<li><strong>pathlib.Path</strong>: The path written.</li>
+</ul>
+</section>
+<section id="esempio-9" class="level4">
+<h4 class="anchored" data-anchor-id="esempio-9">Esempio</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>al.save_audio(al.OUTPUT_DIR <span class="op">/</span> <span class="st">"esempio.wav"</span>, voce, sr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
