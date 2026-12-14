@@ -1423,7 +1423,7 @@ Walk of life (Dire Straits-1985)
 <li><strong>Dentro i modelli</strong>: <em>Attention</em> («chi guarda chi») e architettura <em>Transformer</em></li>
 <li><strong>Autoencoder, VAE e Codec</strong>: collo di bottiglia, spazio latente regolare (<strong>RAVE</strong>) e token discreti (<strong>EnCodec</strong>)</li>
 <li><strong>Generazione audio</strong>: token autoregressivi (<strong>MusicGen</strong>) e diffusione latente (<strong>AudioLDM</strong>)</li>
-<li><strong>Valutazione e laboratorio</strong>: esperimento controllato su tre clip e quattro esercizi con <code>audiolab</code></li>
+<li><strong>Valutazione e laboratorio</strong>: esperimento controllato su tre clip e tre esercizi con <code>audiolab</code></li>
 </ul>
 </section>
 <section id="quattro-ruoli-da-non-confondere" class="slide level2">
@@ -1510,7 +1510,7 @@ Walk of life (Dire Straits-1985)
 </section>
 <section id="addestramento-contrastivo-imparare-per-confronto" class="slide level2">
 <h2>Addestramento contrastivo: imparare per confronto</h2>
-<p><img role="img" data-src="media/529abe60be8cf78a.png"></p>
+<p><img role="img" data-src="media/0be29c63ef957ee6.png"></p>
 <ul>
 <li>Su ogni batch di <span class="math inline">\(N\)</span> coppie, la rete <strong>avvicina</strong> i vettori della diagonale (<span class="math inline">\(i=j\)</span>, audio e sua descrizione) e <strong>allontana</strong> gli <span class="math inline">\(N(N-1)\)</span> incroci fuori diagonale (<span class="math inline">\(i \neq j\)</span>), evitando il collasso nello stesso punto</li>
 </ul>
@@ -1546,26 +1546,21 @@ Walk of life (Dire Straits-1985)
 <h2>Approfondimento — Il Transformer per l’audio</h2>
 <p><img role="img" data-src="media/a6b00dac4ddc9880.png"></p>
 </section>
-<section id="approfondimento-tre-architetture-transformer-per-laudio" class="slide level2">
-<h2>Approfondimento — Tre architetture Transformer per l’audio</h2>
-<ul>
-<li><strong>Encoder-only</strong> (bidirezionale, vede tutto il clip): ideale per capire e classificare (<em>CLAP</em>, <em>AST</em>)</li>
-<li><strong>Decoder-only</strong> (causale, vede solo il passato): ideale per generare un passo alla volta (<em>MusicGen</em>)</li>
-<li><strong>Encoder-Decoder</strong> (collegati da <em>Cross-Attention</em>): ideale per trasformare da una modalità all’altra (<em>Whisper</em>)</li>
-</ul>
-</section>
 <section id="vademecum-installare-e-scaricare-clap-sul-proprio-pc" class="slide level2">
 <h2>Vademecum: installare e scaricare CLAP sul proprio PC</h2>
 <ol type="1">
 <li><p><strong>Attivare l’ambiente <code>.venv</code> del corso e installare <code>transformers</code></strong> (<code>torch</code> e <code>librosa</code> sono già presenti):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate          <span class="co"># Windows: .venv\Scripts\Activate.ps1</span></span>
 <span id="cb1-2"><a href aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install transformers</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><strong>Scaricare i pesi (~615 MB) nella cartella locale del progetto</strong>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">&quot;import audiolab as al; print(al.download_clap_model())&quot;</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><strong>Cartella locale dei pesi</strong> (<code>pytorch_model.bin</code>, <code>config.json</code> + vocabolario BPE di RoBERTa):</p>
+<li><p><strong>Scaricare la cartella dei pesi CLAP (<code>clap-htsat-unfused</code>)</strong>:</p>
 <ul>
-<li><strong><code>lab-2026/materiali/05-clap/clap-htsat-unfused/</code></strong></li>
-<li>Dal <strong>secondo avvio in poi</strong> il modello viene importato direttamente da questa cartella in <strong><span class="math inline">\(&lt; 1\text{ s}\)</span> (anche offline)</strong>!</li>
+<li><p><strong>Consigliato (sito del corso):</strong> scarica <code>clap-htsat-unfused.zip</code> (540 MB) da <strong><a href="https://im.di.unimi.it/#modelli"><code>im.di.unimi.it</code></a></strong> e scompattalo in <strong><code>lab-2026/materiali/05-clap/</code></strong></p></li>
+<li><p><strong>In alternativa (da Hugging Face via Python):</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">&quot;import audiolab as al; print(al.download_clap_model())&quot;</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ul></li>
+<li><p><strong>Percorso finale atteso</strong> (<code>pytorch_model.bin</code>, <code>config.json</code> + vocabolario RoBERTa):</p>
+<ul>
+<li><strong><code>lab-2026/materiali/05-clap/clap-htsat-unfused/</code></strong> → caricamento in <strong><span class="math inline">\(&lt; 1\text{ s}\)</span> (anche offline)</strong>!</li>
 </ul></li>
 </ol>
 </section>
@@ -1604,31 +1599,41 @@ Walk of life (Dire Straits-1985)
 <h2>L’Autoencoder e il collo di bottiglia</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img role="img" data-src="media/cc65bce8d4693fd3.png" class="quarto-figure quarto-figure-center" style="width:88.0%"></p>
+<p><img role="img" data-src="media/cc65bce8d4693fd3.png" class="quarto-figure quarto-figure-center" style="width:94.0%"></p>
 </figure>
 </div>
+</section>
+<section id="come-funziona-un-autoencoder" class="slide level2">
+<h2>Come funziona un Autoencoder</h2>
 <ul>
-<li>L’<strong>encoder</strong> comprime l’ingresso <span class="math inline">\(x\)</span> in pochi numeri <span class="math inline">\(\mathbf{z}\)</span> (<strong>collo di bottiglia</strong>); il <strong>decoder</strong> ricostruisce <span class="math inline">\(\hat{x}\)</span> minimizzando <span class="math inline">\(\|x - \hat{x}\|^2\)</span></li>
-<li><strong>Limite</strong>: lo spazio latente ha «zone vuote» — un punto scelto a caso o interpolato non garantisce un suono sensato</li>
+<li>L’<strong>encoder</strong> comprime l’ingresso <span class="math inline">\(x\)</span> in pochi numeri <span class="math inline">\(\mathbf{z} = f_\theta(x)\)</span> (<strong>collo di bottiglia</strong>), scartando la ridondanza</li>
+<li>Il <strong>decoder</strong> ricostruisce il segnale <span class="math inline">\(\hat{x} = g_\phi(\mathbf{z})\)</span> minimizzando l’errore di ricostruzione <span class="math inline">\(\|x - \hat{x}\|^2\)</span></li>
+<li><strong>Limite</strong>: lo spazio latente non è regolare e presenta «zone vuote» — un punto scelto a caso o interpolato tra due suoni non garantisce un audio plausibile</li>
 </ul>
 </section>
 <section id="il-vae-uno-spazio-latente-continuo-e-regolare" class="slide level2">
 <h2>Il VAE: uno spazio latente continuo e regolare</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img role="img" data-src="media/4e3eecd9d351a813.png" class="quarto-figure quarto-figure-center" style="width:88.0%"></p>
+<p><img role="img" data-src="media/390e9c5606f9c7ea.png" class="quarto-figure quarto-figure-center" style="width:94.0%"></p>
 </figure>
 </div>
+</section>
+<section id="come-funziona-un-vae" class="slide level2">
+<h2>Come funziona un VAE</h2>
 <ul>
-<li>Nel <strong>Variational Autoencoder (VAE)</strong> l’encoder produce una <strong>nuvola di probabilità</strong> (media <span class="math inline">\(\boldsymbol{\mu}\)</span> e dispersione <span class="math inline">\(\boldsymbol{\sigma}\)</span>): <span class="math inline">\(\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma}\odot\boldsymbol{\varepsilon}\)</span></li>
-<li>Il vincolo di regolarizzazione tiene i latenti compatti e continui: possiamo <strong>interpolare (<em>morphing</em>)</strong> tra due suoni e <strong>campionare</strong> nuovi punti</li>
+<li>Nel <strong>Variational Autoencoder (VAE)</strong> l’encoder non produce un punto rigido, ma una <strong>nuvola di probabilità</strong> (centro <span class="math inline">\(\boldsymbol{\mu}\)</span> e ampiezza <span class="math inline">\(\boldsymbol{\sigma}\)</span>), da cui si estrae il latente aggiungendo un piccolo rumore casuale <span class="math inline">\(\boldsymbol{\varepsilon}\)</span>:</li>
+</ul>
+<p><span class="math display">\[\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma}\odot\boldsymbol{\varepsilon}\]</span></p>
+<ul>
+<li>L’addestramento bilancia due forze: <strong>ricostruire fedelmente il suono</strong> e <strong>mantenere le nuvole compatte al centro, senza «buchi»</strong> — così possiamo <strong>interpolare (<em>morphing</em>)</strong> tra due suoni e <strong>campionare</strong> nuovi punti plausibili</li>
 </ul>
 </section>
 <section id="rave-un-vae-per-laudio-in-tempo-reale" class="slide level2">
 <h2>RAVE: un VAE per l’audio in tempo reale</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img role="img" data-src="media/585c19d0f85e001d.png" class="quarto-figure quarto-figure-center" style="width:88.0%"></p>
+<p><img role="img" data-src="media/6bf69d75763e37a8.png" class="quarto-figure quarto-figure-center" style="width:88.0%"></p>
 </figure>
 </div>
 <ul>
@@ -1660,13 +1665,33 @@ Walk of life (Dire Straits-1985)
 <li>Su <code>voce1</code> l’inviluppo correla a <strong>0,951</strong> e lo spettro Mel a <strong>0,924</strong>; sull’abbaio (fuori dominio) il modello «vocalizza» il suono!</li>
 </ul>
 </section>
-<section id="esercizio-2-ricostruzione-neurale-con-rave-dentro-e-fuori-dominio" class="slide level2 esercizio">
-<h2>Esercizio 2 — Ricostruzione neurale con RAVE dentro e fuori dominio</h2>
+<section id="usare-rave-dal-vivo-importando-i-pesi-locali-esempio-2" class="slide level2">
+<h2>Usare RAVE dal vivo importando i pesi locali (Esempio 2)</h2>
 <ul>
-<li>Carica i materiali RAVE con <code>al.load_materials()</code> e confronta con <code>al.reconstruction_metrics()</code> e <code>al.compare_audio()</code> la ricostruzione di <code>voce2</code> (dentro il dominio vocale) con quella dell’abbaio (<code>fuori_dominio</code>).</li>
-<li>Di quanto scendono la correlazione dell’inviluppo RMS e la similarità spettrale log-Mel passando da <code>voce2</code> all’abbaio?</li>
+<li>Pesi TorchScript (<code>voice-multi-b2048-r48000-z11.ts</code>, <strong>143 MB</strong>): scarica <code>rave-voice.zip</code> da <strong><a href="https://im.di.unimi.it/#modelli"><code>im.di.unimi.it</code></a></strong> in <strong><code>lab-2026/materiali/05-vae/</code></strong> (oppure <code>al.download_model()</code>). Serve solo <code>torch</code>!</li>
 </ul>
-<p><strong>Funzioni <code>audiolab</code>:</strong> <code>al.load_materials()</code>, <code>al.reconstruction_metrics()</code>, <code>al.compare_audio()</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Caricamento del modello RAVE dalla cartella locale (offline, &lt; 0.3 s)</span></span>
+<span id="cb4-2"><a href aria-hidden="true" tabindex="-1"></a>cartella_rave <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">&quot;lab-2026/materiali/05-vae/rave-voice&quot;</span></span>
+<span id="cb4-3"><a href aria-hidden="true" tabindex="-1"></a>rave_model <span class="op">=</span> al.load_rave_model(cartella_rave)</span>
+<span id="cb4-4"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Codifica (encode -&gt; z) e decodifica (decode -&gt; audio) dal vivo su Voce 1</span></span>
+<span id="cb4-6"><a href aria-hidden="true" tabindex="-1"></a>voce1, voce1_ric, z, sr_vae <span class="op">=</span> al.rave_reconstruct(ROOT <span class="op">/</span> <span class="st">&quot;audio-file/speech1.wav&quot;</span>, model<span class="op">=</span>rave_model)</span>
+<span id="cb4-7"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Metriche di fedeltà e ascolto a confronto</span></span>
+<span id="cb4-9"><a href aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Latente z:&quot;</span>, z.shape, <span class="st">&quot;|&quot;</span>, al.reconstruction_metrics(voce1, voce1_ric, sr_vae))</span>
+<span id="cb4-10"><a href aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">&quot;Voce 1 originale&quot;</span>, voce1), (<span class="st">&quot;Voce 1 ricostruita (RAVE)&quot;</span>, voce1_ric)], sr<span class="op">=</span>sr_vae)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="esercizio-2-ricostruzione-dal-vivo-con-rave-dentro-e-fuori-dominio" class="slide level2 esercizio">
+<h2>Esercizio 2 — Ricostruzione dal vivo con RAVE dentro e fuori dominio</h2>
+<ul>
+<li>Per analogia con l’<code>Esempio 2</code>, usa <code>rave_model</code> (da <code>lab-2026/materiali/05-vae/rave-voice</code>) ed esegui dal vivo <code>al.rave_reconstruct()</code> su due nuovi file:
+<ol type="1">
+<li><strong><code>audio-file/speech2.wav</code></strong> (<strong>dentro dominio</strong>, voce parlata)</li>
+<li><strong><code>lab-2026/materiali/05-clap/audio-esercizio/02_violino.wav</code></strong> (<strong>fuori dominio</strong>, violino)</li>
+</ol></li>
+<li>Confronta con <code>al.reconstruction_metrics()</code> e <code>al.compare_audio()</code>: di quanto scende la similarità spettrale log-Mel passando dalla voce al violino?</li>
+</ul>
+<p><strong>Funzioni <code>audiolab</code>:</strong> <code>al.RAVE_MODEL_DIR</code>, <code>al.load_rave_model()</code>, <code>al.rave_reconstruct()</code>, <code>al.reconstruction_metrics()</code>, <code>al.compare_audio()</code></p>
 <p><strong>Notebook:</strong> <a href="../lab-2026/05-ai-moderna-TODO.ipynb"><code>05-ai-moderna-TODO.ipynb</code></a></p>
 </section>
 <section id="demo-3-attraversare-il-latente-morphing-tra-due-voci" class="slide level2">
@@ -1690,15 +1715,6 @@ Walk of life (Dire Straits-1985)
 <ul>
 <li>Interpolando <span class="math inline">\(\mathbf{z}_\alpha = (1-\alpha)\mathbf{z}_1 + \alpha\mathbf{z}_2\)</span>, il timbro si trasforma gradualmente senza salti bruschi</li>
 </ul>
-</section>
-<section id="esercizio-3-esplorazione-dello-spazio-latente-e-morphing-tra-due-voci" class="slide level2 esercizio">
-<h2>Esercizio 3 — Esplorazione dello spazio latente e morphing tra due voci</h2>
-<ul>
-<li>Lungo i 9 passi della catena <code>materiali[&quot;morph&quot;]</code> (<span class="math inline">\(\alpha \in [0, 1]\)</span>), calcola il descrittore timbrico medio con <code>al.mean_mfcc()</code>.</li>
-<li>Traccia con <code>al.plot_curves()</code> la distanza euclidea dal timbro di <code>voce1</code> e da quello di <code>voce2</code> e individua il valore di <span class="math inline">\(\alpha\)</span> in cui le due curve si incrociano.</li>
-</ul>
-<p><strong>Funzioni <code>audiolab</code>:</strong> <code>al.load_materials()</code>, <code>al.mean_mfcc()</code>, <code>al.plot_curves()</code>, <code>al.compare_audio()</code></p>
-<p><strong>Notebook:</strong> <a href="../lab-2026/05-ai-moderna-TODO.ipynb"><code>05-ai-moderna-TODO.ipynb</code></a></p>
 </section>
 <section id="codec-neurali-e-token-discreti-encodec" class="slide level2">
 <h2>Codec neurali e token discreti: EnCodec</h2>
@@ -1839,8 +1855,8 @@ Walk of life (Dire Straits-1985)
 <li><strong><code>A</code> vs <code>C</code></strong> (stesso seed 42, stanza asciutta → riverberante): <code>C</code> ha coda più densa ma produce <strong>due</strong> abbai invece di <em>«single»</em></li>
 </ul>
 </section>
-<section id="esercizio-4-analisi-oggettiva-e-uditiva-dei-tre-clip-generati" class="slide level2 esercizio">
-<h2>Esercizio 4 — Analisi oggettiva e uditiva dei tre clip generati</h2>
+<section id="esercizio-3-analisi-oggettiva-e-uditiva-dei-tre-clip-generati" class="slide level2 esercizio">
+<h2>Esercizio 3 — Analisi oggettiva e uditiva dei tre clip generati</h2>
 <ul>
 <li>Carica i tre clip di AudioLDM (<code>A</code>, <code>B</code>, <code>C</code>) e i loro metadati con <code>al.load_samples()</code>.</li>
 <li>Misura per ciascuno il picco in dBFS (<code>al.to_dbfs</code>), l’RMS (<code>al.rms</code>) e le feature spettrali (<code>al.spectral_features</code>), e confronta gli spettrogrammi Mel di <code>A</code> e <code>C</code> con <code>al.plot_spectrogram(..., mel=True)</code>.</li>
@@ -1909,11 +1925,10 @@ Walk of life (Dire Straits-1985)
 </section>
 <section id="laboratorio" class="slide level2">
 <h2>Laboratorio</h2>
-<p>Quattro esempi guidati e quattro esercizi paradigmatici con <code>audiolab</code> (eseguibili interamente offline in aula):</p>
+<p>Tre esempi guidati e tre esercizi paradigmatici con <code>audiolab</code> (eseguibili interamente offline in aula):</p>
 <ol type="1">
 <li><strong>Spazio condiviso audio-testo (CLAP)</strong>: matrice di similarità coseno e sensibilità alle frasi candidate</li>
 <li><strong>Ricostruzione neurale (RAVE)</strong>: metriche oggettive (<code>al.reconstruction_metrics</code>) e ascolto dentro e fuori dominio</li>
-<li><strong>Morphing nello spazio latente</strong>: interpolazione <span class="math inline">\(\mathbf{z}_\alpha = (1-\alpha)\mathbf{z}_1 + \alpha\mathbf{z}_2\)</span> e traiettoria MFCC (<code>al.mean_mfcc</code>)</li>
 <li><strong>Diffusione latente (AudioLDM)</strong>: confronto controllato tra <code>Clip A</code>, <code>Clip B</code> (cambio <em>seed</em>) e <code>Clip C</code> (cambio <em>prompt</em>)</li>
 </ol>
 <ul>

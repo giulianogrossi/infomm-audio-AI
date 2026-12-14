@@ -2446,8 +2446,11 @@ window.Quarto = {
 <section id="spazi-di-embedding-similarità-coseno-e-clap-zero-shot" class="level2">
 <h2 class="anchored" data-anchor-id="spazi-di-embedding-similarità-coseno-e-clap-zero-shot">2. Spazi di Embedding, Similarità Coseno e CLAP (Zero-Shot)</h2>
 <ul>
-<li><strong>Normalizzazione <span class="math inline">\(\ell_2\)</span> e similarità coseno</strong> tra due vettori <span class="math inline">\(u, v \in \mathbb{R}^D\)</span>: <span class="math display">\[\hat{u} = \frac{u}{\|u\|_2}, \qquad \hat{v} = \frac{v}{\|v\|_2}, \qquad \mathrm{sim}_{\cos}(u, v) = \frac{u \cdot v}{\|u\|_2\,\|v\|_2} = \hat{u} \cdot \hat{v} \in [-1, +1].\]</span></li>
-<li><strong>Tre modalità di riuso di un encoder preaddestrato:</strong>
+<li><p><strong>Normalizzazione <span class="math inline">\(\ell_2\)</span> e similarità coseno</strong> tra due vettori <span class="math inline">\(u, v \in \mathbb{R}^D\)</span>:</p>
+<p><span class="math display">\[
+\hat{u} = \frac{u}{\|u\|_2}, \qquad \hat{v} = \frac{v}{\|v\|_2}, \qquad \mathrm{sim}_{\cos}(u, v) = \frac{u \cdot v}{\|u\|_2\,\|v\|_2} = \hat{u} \cdot \hat{v} \in [-1, +1].
+\]</span></p></li>
+<li><p><strong>Tre modalità di riuso di un encoder preaddestrato:</strong></p>
 <ol type="1">
 <li><strong>Zero-shot (senza addestramento):</strong> in <strong>CLAP</strong> (<em>Contrastive Language–Audio Pretraining</em>), l’encoder audio <span class="math inline">\(f_{\text{audio}}(x)\)</span> e l’encoder di testo <span class="math inline">\(f_{\text{testo}}(\text{prompt})\)</span> proiettano suoni e frasi nello <strong>stesso spazio <span class="math inline">\(\mathbb{R}^D\)</span></strong>; per classificare un audio basta scegliere l’etichetta testuale con prodotto scalare <span class="math inline">\(\hat{e}_{\text{audio}} \cdot \hat{e}_{\text{testo}}\)</span> massimo!</li>
 <li><strong>Linear probing:</strong> si congela l’encoder preaddestrato e si addestra solo un classificatore lineare leggero sopra i vettori estratti (bastano pochissimi esempi).</li>
@@ -2544,21 +2547,23 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Esercizio 1 — Spazio condiviso CLAP, recupero audio-testo e classificazione zero-shot</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>clap_data <span class="op">=</span> al.load_clap_example()             <span class="co"># carica audio_emb, text_emb, prompts, labels, paths</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> al.cosine_similarity_matrix(clap_data[<span class="st">&quot;audio_emb&quot;</span>], clap_data[<span class="st">&quot;text_emb&quot;</span>])</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>al.plot_similarity_matrix(S, row_labels<span class="op">=</span>clap_data[<span class="st">&quot;audio_names&quot;</span>], col_labels<span class="op">=</span>clap_data[<span class="st">&quot;prompts&quot;</span>])</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Esercizio 2 — Esplorazione dello spazio latente VAE (RAVE) e morphing timbrico</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>vae_data <span class="op">=</span> al.load_vae_example()               <span class="co"># latenti z_A, z_B e decoder / ricostruzioni</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>z_mix, audio_mix <span class="op">=</span> al.interpolate_latent(vae_data, alpha<span class="op">=</span><span class="fl">0.5</span>)   <span class="co"># alpha in [0.0, 1.0]</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">&quot;Sorgente A&quot;</span>, vae_data[<span class="st">&quot;audio_a&quot;</span>]),</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">&quot;Morphing α=0.5&quot;</span>, audio_mix),</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">&quot;Sorgente B&quot;</span>, vae_data[<span class="st">&quot;audio_b&quot;</span>])], vae_data[<span class="st">&quot;sr&quot;</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Esercizio 1 — Spazio condiviso CLAP e classificazione zero-shot dai pesi locali</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>al.download_clap_model()</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>audio_emb, testo_emb <span class="op">=</span> al.compute_clap_embeddings(files_clap, frasi_clap)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> audio_emb <span class="op">@</span> testo_emb.T</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>al.plot_similarity(sim, files_clap, frasi_clap)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Esercizio 2 — Ricostruzione neurale dal vivo con VAE (RAVE) dentro e fuori dominio</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>rave_model <span class="op">=</span> al.load_rave_model(al.RAVE_MODEL_DIR)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>voce2, voce2_ric, z, sr <span class="op">=</span> al.rave_reconstruct(ROOT <span class="op">/</span> <span class="st">&quot;audio-file/speech2.wav&quot;</span>, model<span class="op">=</span>rave_model)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>metriche <span class="op">=</span> al.reconstruction_metrics(voce2, voce2_ric, sr)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">&quot;Voce 2&quot;</span>, voce2), (<span class="st">&quot;Ricostruita&quot;</span>, voce2_ric)], sr)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Esercizio 3 e 4 — Ispezione e valutazione di clip generati (MusicGen / AudioLDM)</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>gen_pack <span class="op">=</span> al.load_generation_pack()           <span class="co"># clip generati al variare di prompt, steps, guidance, seed</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>al.inspect_generated_clips(gen_pack)           <span class="co"># forme d&#39;onda, spettrogrammi Mel, similarità CLAP e ascolto</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Esercizio 3 — Ispezione e valutazione dei tre clip generati (AudioLDM)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>clips <span class="op">=</span> al.load_samples()</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, y, sr, meta <span class="kw">in</span> clips:</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nome, al.to_dbfs(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(y))), al.spectral_features(y, sr))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>al.plot_spectrogram(clips[<span class="dv">0</span>][<span class="dv">1</span>], clips[<span class="dv">0</span>][<span class="dv">2</span>], mel<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 
 </main>

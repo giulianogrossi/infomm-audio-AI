@@ -112,12 +112,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-<script>
-window.PlotlyConfig = {MathJaxConfig: 'local'};
-if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
-</script>
-<script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
-
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -423,7 +417,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><a href="#sec-ai-laboratorio">5.11 Laboratorio: descrivere, progettare, verificare</a></td>
-<td>Notebook di laboratorio (<code>TODO</code>, <code>SOLUZ</code>, <code>demo</code>), tabella dei quattro esercizi paradigmatici e scaletta in 60 minuti</td>
+<td>Notebook di laboratorio (<code>TODO</code>, <code>SOLUZ</code>, <code>demo</code>), tabella dei tre esercizi paradigmatici e scaletta in 60 minuti</td>
 </tr>
 <tr class="even">
 <td><a href="#sec-ai-domande">5.12 Domande di autocomprensione</a></td>
@@ -455,7 +449,7 @@ window.Quarto = {
 <section id="sec-ai-preparazione" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="sec-ai-preparazione"><span class="header-section-number">5.2</span> Preparazione: strumenti e convenzioni</h2>
 <p>Per garantire che ogni esempio sia immediatamente eseguibile e riproducibile anche senza GPU o connessione di rete, le celle del capitolo e dei notebook leggono <strong>materiali reali precalcolati</strong> salvati in <code>lab-2026/materiali/</code> (<code>05-clap</code>, <code>05-vae</code>, <code>05-generazione</code>) tramite i moduli <a href="lab-2026/audiolab/embeddings.py"><code>audiolab/embeddings.py</code></a>, <a href="lab-2026/audiolab/vae.py"><code>audiolab/vae.py</code></a> e <a href="lab-2026/audiolab/generation.py"><code>audiolab/generation.py</code></a> (documentati in <a href="./app-b-manuale-funzioni.html">Appendice B — Manuale delle funzioni <code>audiolab</code></a>).</p>
-<p>Il <a href="lab-2026/05-ai-moderna-demo.ipynb">notebook delle demo (<code>05-ai-moderna-demo.ipynb</code>)</a> contiene le stesse celle del capitolo; il <a href="lab-2026/05-ai-moderna-TODO.ipynb">notebook degli esercizi (<code>05-ai-moderna-TODO.ipynb</code>)</a> e il <a href="lab-2026/05-ai-moderna-SOLUZ.ipynb">notebook con le soluzioni (<code>05-ai-moderna-SOLUZ.ipynb</code>)</a> guidano il laboratorio sui quattro esercizi paradigmatici. In calce al capitolo trovi inoltre le <strong><a href="#sec-slide-lezione-5">Slide della lezione</a></strong> sfogliabili direttamente nella pagina e il <strong><a href="#sec-cheatsheet-lezione-5">Cheatsheet della lezione</a></strong> con tutte le formule e le funzioni <code>audiolab</code>.</p>
+<p>Il <a href="lab-2026/05-ai-moderna-demo.ipynb">notebook delle demo (<code>05-ai-moderna-demo.ipynb</code>)</a> contiene le stesse celle del capitolo; il <a href="lab-2026/05-ai-moderna-TODO.ipynb">notebook degli esercizi (<code>05-ai-moderna-TODO.ipynb</code>)</a> e il <a href="lab-2026/05-ai-moderna-SOLUZ.ipynb">notebook con le soluzioni (<code>05-ai-moderna-SOLUZ.ipynb</code>)</a> guidano il laboratorio sui tre esercizi paradigmatici. In calce al capitolo trovi inoltre le <strong><a href="#sec-slide-lezione-5">Slide della lezione</a></strong> sfogliabili direttamente nella pagina e il <strong><a href="#sec-cheatsheet-lezione-5">Cheatsheet della lezione</a></strong> con tutte le formule e le funzioni <code>audiolab</code>.</p>
 <div id="ai5-preparazione" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Mostra il codice</summary>
@@ -529,11 +523,15 @@ window.Quarto = {
 <section id="sec-ai-embedding" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="sec-ai-embedding"><span class="header-section-number">5.4</span> Embedding: dai dati ai vettori</h2>
 <p>Un <strong>embedding</strong> è una rappresentazione numerica appresa da una rete neurale: un oggetto complesso — un suono, un’immagine o una frase — viene trasformato da un <strong>encoder</strong> <span class="math inline">\(E\)</span> in un punto di uno spazio vettoriale a <span class="math inline">\(d\)</span> dimensioni:</p>
-<p><span class="math display">\[\mathbf{z} = E(x) = (z_1, z_2, \dots, z_d)^\top \in \mathbb{R}^d.\]</span></p>
+<p><span class="math display">\[
+\mathbf{z} = E(x) = (z_1, z_2, \dots, z_d)^\top \in \mathbb{R}^d.
+\]</span></p>
 <p>L’obiettivo dell’addestramento è fare in modo che la <strong>geometria dello spazio rifletta la somiglianza di contenuto</strong>: due suoni semanticamente simili (ad esempio due registrazioni diverse di un cane che abbaia) vengono portati in vettori vicini, mentre suoni diversi (un abbaio e un aspirapolvere) finiscono lontani.</p>
 <p><img src="images/embeddings.png" class="img-fluid"></p>
 <p>Per misurare quanto due embedding <span class="math inline">\(\mathbf{a}, \mathbf{b} \in \mathbb{R}^d\)</span> puntino nella stessa direzione si usa quasi sempre la <strong>similarità coseno</strong>, che equivale al prodotto scalare dopo aver normalizzato i due vettori a lunghezza unitaria:</p>
-<p><span class="math display">\[\operatorname{sim}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a}^\top \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|} \in [-1, +1].\]</span></p>
+<p><span class="math display">\[
+\operatorname{sim}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a}^\top \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|} \in [-1, +1].
+\]</span></p>
 <p>Vale <span class="math inline">\(+1\)</span> quando i due vettori hanno la stessa direzione, <span class="math inline">\(0\)</span> quando sono ortogonali e <span class="math inline">\(-1\)</span> quando sono opposti. Attenzione: <strong>la similarità coseno non è una probabilità</strong> e non misura la qualità sonora del file.</p>
 <section id="come-si-riutilizza-un-modello-preaddestrato" class="level3">
 <h3 class="anchored" data-anchor-id="come-si-riutilizza-un-modello-preaddestrato">Come si riutilizza un modello preaddestrato</h3>
@@ -569,6 +567,14 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<p>Per cogliere concretamente la differenza tra le tre strategie, immaginiamo di dover costruire un sistema che distingua nuove categorie di suoni (ad esempio <em>campana</em>, <em>violino</em>, <em>sirena</em> e <em>clacson</em>, oppure il rumore normale e quello anomalo di un macchinario) senza raccogliere decine di migliaia di registrazioni né addestrare una CNN da zero come nel Capitolo 4:</p>
+<ol type="1">
+<li><p><strong>Classificatore leggero / <em>Linear probing</em> (encoder congelato).</strong> Dire che l’encoder è <strong>congelato</strong> (<em>frozen</em>) significa che i suoi milioni di parametri restano fissi: il modello viene usato come un <em>estrattore universale di feature</em> che trasforma ogni clip audio in un vettore compatto <span class="math inline">\(\mathbf{z} \in \mathbb{R}^d\)</span> (ad esempio <span class="math inline">\(512\)</span> numeri). Sopra questi vettori addestriamo poi un modello piccolissimo — uno strato lineare (regressione logistica), una <em>Random Forest</em> o un piccolo MLP a uno strato nascosto. Poiché i parametri da stimare sono pochissimi, l’addestramento dura pochi secondi anche su CPU e funziona bene già con <strong>poche decine di esempi per classe</strong>, riducendo il rischio di <em>overfitting</em>.</p></li>
+<li><p><strong><em>Fine-tuning</em> (adattamento dei pesi).</strong> Invece di lasciare l’encoder fisso, sblocchiamo i suoi ultimi strati (o l’intera rete) e ne aggiorniamo gradualmente i pesi insieme al classificatore finale, usando un passo di apprendimento (<em>learning rate</em>) molto piccolo per non distruggere le conoscenze acustiche già acquisite durante il pre-addestramento. È la scelta più potente quando il nuovo dominio è molto specialistico e lontano dai suoni generici su cui il modello era stato pre-addestrato (per esempio suoni cardiaci, diagnostica industriale o strumenti acustici rari), ma richiede <strong>più dati etichettati</strong>, una GPU e una validazione attenta per evitare di memorizzare il training set.</p></li>
+<li><p><strong>Classificazione <em>zero-shot</em> audio-testo (nessun esempio audio di addestramento).</strong> L’espressione <strong><em>zero-shot</em></strong> (letteralmente <em>«a zero esempi»</em>) indica la capacità di classificare un suono dentro categorie per le quali <strong>non abbiamo fornito al modello neppure un singolo file audio di addestramento</strong> e senza aggiornare alcun peso. A prima vista può sembrare paradossale, ma diventa immediato quando disponiamo di un modello <strong>multimodale già allineato audio-testo</strong> come CLAP (che esaminiamo nella sezione seguente). Invece di addestrare una testa supervisionata con un numero fisso di uscite (il <em>mondo chiuso</em> della CNN a 10 classi del Capitolo 4), definiamo le classi <strong>scrivendole in linguaggio naturale</strong> (es. <code>"The sound of a bell ringing."</code>, <code>"The sound of a violin playing."</code>): l’encoder testuale trasforma ogni frase candidata in un vettore <span class="math inline">\(\mathbf{e}_{t,j}\)</span> <strong>nello stesso spazio vettoriale dell’audio</strong>, e la predizione è semplicemente la frase che massimizza la similarità coseno con il vettore <span class="math inline">\(\mathbf{e}_a\)</span> del suono in ingresso.</p>
+<p>Il vantaggio è enorme: per aggiungere o cambiare una classe basta modificare una frase, senza raccogliere nuovi dati né riaddestrare nulla. Il limite è altrettanto chiaro: il risultato dipende sia da ciò che il modello ha imparato a collegare durante il pre-addestramento, sia da <strong>come vengono formulate le descrizioni</strong> (<em>prompt sensitivity</em>). Per categorie molto tecniche o sottili che non si lasciano descrivere bene a parole (come due difetti meccanici simili), raccogliere alcuni esempi etichettati e passare al <em>linear probing</em> o al <em>fine-tuning</em> resta la scelta più affidabile.</p></li>
+</ol>
+<p>In sintesi, la <strong>regola pratica</strong> segue la disponibilità di dati etichettati: con <strong>zero esempi audio</strong> si parte dallo <em>zero-shot</em> (se il concetto è descrivibile a parole); con <strong>pochi esempi</strong> conviene tenere l’encoder congelato e addestrare un classificatore leggero; con <strong>molti esempi</strong> o domini acustici molto specifici si valuta il <em>fine-tuning</em>.</p>
 </section>
 </section>
 <section id="sec-ai-clap" class="level2" data-number="5.5">
@@ -585,13 +591,17 @@ window.Quarto = {
 <p><img src="images/fig-contrastive-clap.png" class="img-fluid"></p>
 <p>Ad ogni passo di addestramento su centinaia di migliaia di coppie <code>(audio, didascalia)</code>:</p>
 <ol type="1">
-<li><strong>Costruzione del batch e della matrice <span class="math inline">\(N \times N\)</span></strong>: si estraggono <span class="math inline">\(N\)</span> coppie vere <span class="math inline">\((a_1, t_1), \dots, (a_N, t_N)\)</span> (ad esempio: parlato, chitarra, abbaio con le rispettive descrizioni). I due encoder producono <span class="math inline">\(N\)</span> vettori audio unitari <span class="math inline">\(\mathbf{e}_{a,i}\)</span> e <span class="math inline">\(N\)</span> vettori testuali unitari <span class="math inline">\(\mathbf{e}_{t,j}\)</span>, e si calcola la <strong>matrice <span class="math inline">\(N \times N\)</span> di tutte le similarità incrociate</strong> <span class="math inline">\(S_{ij} = \mathbf{e}_{a,i} \cdot \mathbf{e}_{t,j}\)</span>.</li>
-<li><strong>Diagonale positiva contro fuori-diagonale negativa</strong>:
+<li><p><strong>Costruzione del batch e della matrice <span class="math inline">\(N \times N\)</span></strong>: si estraggono <span class="math inline">\(N\)</span> coppie vere <span class="math inline">\((a_1, t_1), \dots, (a_N, t_N)\)</span> (ad esempio: parlato, chitarra, abbaio con le rispettive descrizioni). I due encoder producono <span class="math inline">\(N\)</span> vettori audio unitari <span class="math inline">\(\mathbf{e}_{a,i}\)</span> e <span class="math inline">\(N\)</span> vettori testuali unitari <span class="math inline">\(\mathbf{e}_{t,j}\)</span>, e si calcola la <strong>matrice <span class="math inline">\(N \times N\)</span> di tutte le similarità incrociate</strong> <span class="math inline">\(S_{ij} = \mathbf{e}_{a,i} \cdot \mathbf{e}_{t,j}\)</span>.</p></li>
+<li><p><strong>Diagonale positiva contro fuori-diagonale negativa</strong>:</p>
 <ul>
 <li>i <strong><span class="math inline">\(N\)</span> termini sulla diagonale (<span class="math inline">\(i = j\)</span>)</strong> sono le <strong>coppie positive</strong> (ciascun audio con la <em>propria</em> descrizione): la rete deve <strong>massimizzarli</strong> (<span class="math inline">\(S_{ii} \to +1\)</span>), esercitando una forza di <strong>attrazione (<em>pull</em>)</strong> che riduce l’angolo tra <span class="math inline">\(\mathbf{e}_{a,i}\)</span> ed <span class="math inline">\(\mathbf{e}_{t,i}\)</span>;</li>
 <li>gli <strong><span class="math inline">\(N(N - 1)\)</span> termini fuori diagonale (<span class="math inline">\(i \neq j\)</span>)</strong> sono le <strong>coppie negative</strong> (ciascun audio abbinato alle descrizioni <em>sbagliate</em> presenti nel batch): la rete deve <strong>minimizzarli</strong> (<span class="math inline">\(S_{ij} \to 0\)</span>), esercitando una forza di <strong>repulsione (<em>push</em>)</strong> tra concetti differenti.</li>
 </ul></li>
-<li><strong>Perché il contrasto impedisce il collasso</strong>: se chiedessimo alla rete soltanto di avvicinare <span class="math inline">\(\mathbf{e}_{a,i}\)</span> a <span class="math inline">\(\mathbf{e}_{t,i}\)</span>, essa troverebbe subito una soluzione banale e inutile: proiettare <strong>tutti i suoni e tutte le frasi nello stesso identico punto</strong> (similarità <span class="math inline">\(+1\)</span> ovunque, detta <em>collasso della rappresentazione</em>). La funzione di costo contrastiva (<em>InfoNCE</em> simmetrica su righe e colonne, con parametro di temperatura <span class="math inline">\(\tau\)</span>), <span class="math display">\[\mathcal{L}_{a\to t} = -\frac{1}{N}\sum_{i=1}^{N}\log\frac{\exp(\mathbf{e}_{a,i}\cdot\mathbf{e}_{t,i}/\tau)}{\sum_{j=1}^{N}\exp(\mathbf{e}_{a,i}\cdot\mathbf{e}_{t,j}/\tau)},\]</span> premia invece l’avvicinamento della coppia vera <span class="math inline">\(i=j\)</span> <strong>solo in rapporto (per contrasto)</strong> alle <span class="math inline">\(N-1\)</span> alternative errate <span class="math inline">\(i \neq j\)</span>, costringendo ogni famiglia di suoni a conquistare una direzione ben distinta sulla sfera a <span class="math inline">\(512\)</span> dimensioni.</li>
+<li><p><strong>Perché il contrasto impedisce il collasso</strong>: se chiedessimo alla rete soltanto di avvicinare <span class="math inline">\(\mathbf{e}_{a,i}\)</span> a <span class="math inline">\(\mathbf{e}_{t,i}\)</span>, essa troverebbe subito una soluzione banale e inutile: proiettare <strong>tutti i suoni e tutte le frasi nello stesso identico punto</strong> (similarità <span class="math inline">\(+1\)</span> ovunque, detta <em>collasso della rappresentazione</em>). La funzione di costo contrastiva (<em>InfoNCE</em> simmetrica su righe e colonne, con parametro di temperatura <span class="math inline">\(\tau\)</span>),</p>
+<p><span class="math display">\[
+\mathcal{L}_{a\to t} = -\frac{1}{N}\sum_{i=1}^{N}\log\frac{\exp(\mathbf{e}_{a,i}\cdot\mathbf{e}_{t,i}/\tau)}{\sum_{j=1}^{N}\exp(\mathbf{e}_{a,i}\cdot\mathbf{e}_{t,j}/\tau)},
+\]</span></p>
+<p>premia invece l’avvicinamento della coppia vera <span class="math inline">\(i=j\)</span> <strong>solo in rapporto (per contrasto)</strong> alle <span class="math inline">\(N-1\)</span> alternative errate <span class="math inline">\(i \neq j\)</span>, costringendo ogni famiglia di suoni a conquistare una direzione ben distinta sulla sfera a <span class="math inline">\(512\)</span> dimensioni.</p></li>
 </ol>
 </section>
 <section id="classificazione-zero-shot-e-interpretazione-dei-punteggi" class="level3">
@@ -674,32 +684,8 @@ Guitar_C4.wav vs The sound of a siren. | similarità: 0.049
 100032-3-0-0.mp3 vs The sound of a siren. | similarità: 0.171</code></pre>
 </div>
 <div id="ai5-clap" class="cell-output cell-output-display">
-<div style="height:360px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="7285fe74-b521-47b8-8080-4e143fc7e579" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("7285fe74-b521-47b8-8080-4e143fc7e579")) {                    Plotly.newPlot(                        "7285fe74-b521-47b8-8080-4e143fc7e579",                        [{"colorbar":{"title":{"text":"Coseno"}},"colorscale":[[0.0,"rgb(247,251,255)"],[0.125,"rgb(222,235,247)"],[0.25,"rgb(198,219,239)"],[0.375,"rgb(158,202,225)"],[0.5,"rgb(107,174,214)"],[0.625,"rgb(66,146,198)"],[0.75,"rgb(33,113,181)"],[0.875,"rgb(8,81,156)"],[1.0,"rgb(8,48,107)"]],"hovertemplate":"Audio: %{y}\u003cbr\u003eTesto: %{x}\u003cbr\u003eSimilarità: %{z:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","text":[["\u003cb\u003e0.396\u003c\u002fb\u003e","-0.052","-0.036","0.100"],["0.082","\u003cb\u003e0.506\u003c\u002fb\u003e","0.126","0.049"],["0.277","0.226","\u003cb\u003e0.685\u003c\u002fb\u003e","0.171"]],"texttemplate":"%{text}","x":["The sound of a person speaking.","The sound of a guitar playing a note.","The sound of a dog barking.","The sound of a siren."],"y":["speech1.wav","Guitar_C4.wav","100032-3-0-0.mp3"],"z":{"dtype":"f8","bdata":"AAAAACxS2T8AAAAAnIOqvwAAAMCDeKK\u002fAAAAgMC1uT8AAACAHwm1PwAAAOCpNOA\u002fAAAAQOQnwD8AAABAdySpPwAAAABOwdE\u002fAAAAwIf7zD8AAACAGOjlPwAAAAC518U\u002f","shape":"3, 4"},"type":"heatmap"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":140,"r":30,"t":55,"b":70},"yaxis":{"title":{"text":"File audio"},"autorange":"reversed"},"title":{"text":"Matrice di similarità coseno"},"xaxis":{"title":{"text":"Descrizione testuale candidata"}},"height":360},                        {"responsive": true}                    ).then(function(){
-                            
-var gd = document.getElementById('7285fe74-b521-47b8-8080-4e143fc7e579');
-var x = new MutationObserver(function (mutations, observer) {{
-        var display = window.getComputedStyle(gd).display;
-        if (!display || display === 'none') {{
-            console.log([gd, 'removed!']);
-            Plotly.purge(gd);
-            observer.disconnect();
-        }}
-}});
-
-// Listen for the removal of the full notebook cells
-var notebookContainer = gd.closest('#notebook-container');
-if (notebookContainer) {{
-    x.observe(notebookContainer, {childList: true});
-}}
-
-// Listen for the clearing of the current output cell
-var outputEl = gd.closest('.output');
-if (outputEl) {{
-    x.observe(outputEl, {childList: true});
-}}
-
-                        })                };            </script>        </div>
+<div style="height:360px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="fa322dca-1d89-4bf2-a926-9ed81995771f" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("fa322dca-1d89-4bf2-a926-9ed81995771f")) {                    Plotly.newPlot(                        "fa322dca-1d89-4bf2-a926-9ed81995771f",                        [{"colorbar":{"title":{"text":"Coseno"}},"colorscale":[[0.0,"rgb(247,251,255)"],[0.125,"rgb(222,235,247)"],[0.25,"rgb(198,219,239)"],[0.375,"rgb(158,202,225)"],[0.5,"rgb(107,174,214)"],[0.625,"rgb(66,146,198)"],[0.75,"rgb(33,113,181)"],[0.875,"rgb(8,81,156)"],[1.0,"rgb(8,48,107)"]],"hovertemplate":"Audio: %{y}\u003cbr\u003eTesto: %{x}\u003cbr\u003eSimilarità: %{z:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","text":[["\u003cb\u003e0.396\u003c\u002fb\u003e","-0.052","-0.036","0.100"],["0.082","\u003cb\u003e0.506\u003c\u002fb\u003e","0.126","0.049"],["0.277","0.226","\u003cb\u003e0.685\u003c\u002fb\u003e","0.171"]],"texttemplate":"%{text}","x":["The sound of a person speaking.","The sound of a guitar playing a note.","The sound of a dog barking.","The sound of a siren."],"y":["speech1.wav","Guitar_C4.wav","100032-3-0-0.mp3"],"z":{"dtype":"f8","bdata":"AAAAACxS2T8AAAAAnIOqvwAAAMCDeKK\u002fAAAAgMC1uT8AAACAHwm1PwAAAOCpNOA\u002fAAAAQOQnwD8AAABAdySpPwAAAABOwdE\u002fAAAAwIf7zD8AAACAGOjlPwAAAAC518U\u002f","shape":"3, 4"},"type":"heatmap"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":140,"r":30,"t":55,"b":70},"yaxis":{"title":{"text":"File audio"},"autorange":"reversed"},"title":{"text":"Matrice di similarità coseno"},"xaxis":{"title":{"text":"Descrizione testuale candidata"}},"height":360},                        {"responsive": true}                    )                };            </script>        </div>
 </div>
 </div>
 <p>Nel <strong>Laboratorio (Esercizio 1)</strong> ripeteremo la stessa procedura su un nuovo gruppo di quattro file audio predisposti nella cartella <code>lab-2026/materiali/05-clap/audio-esercizio</code> (<code>01_campana.mp3</code>, <code>02_violino.wav</code>, <code>03_sirena.wav</code>, <code>04_clacson.wav</code>).</p>
@@ -736,9 +722,13 @@ if (outputEl) {{
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install transformers</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>(Questo comando installa automaticamente anche <code>huggingface-hub</code>, <code>tokenizers</code>, <code>safetensors</code> e <code>tqdm</code>).</em></p>
 </section>
-<section id="passo-3-scaricare-i-pesi-del-modello-clap-615-mb-nella-cartella-lab-2026materiali05-clapclap-htsat-unfused" class="level3">
-<h3 class="anchored" data-anchor-id="passo-3-scaricare-i-pesi-del-modello-clap-615-mb-nella-cartella-lab-2026materiali05-clapclap-htsat-unfused">Passo 3 — Scaricare i pesi del modello CLAP (~615 MB) nella cartella <code>lab-2026/materiali/05-clap/clap-htsat-unfused</code></h3>
-<p>Con una sola istruzione Python puoi scaricare da Hugging Face tutti i file del checkpoint direttamente nella cartella locale del progetto:</p>
+<section id="passo-3-scaricare-i-pesi-del-modello-clap-nella-cartella-lab-2026materiali05-clapclap-htsat-unfused" class="level3">
+<h3 class="anchored" data-anchor-id="passo-3-scaricare-i-pesi-del-modello-clap-nella-cartella-lab-2026materiali05-clapclap-htsat-unfused">Passo 3 — Scaricare i pesi del modello CLAP nella cartella <code>lab-2026/materiali/05-clap/clap-htsat-unfused</code></h3>
+<p>Hai due modalità equivalenti:</p>
+<ul>
+<li><strong>Consigliato (dal sito del corso <a href="https://im.di.unimi.it/#modelli"><code>im.di.unimi.it</code></a>):</strong> scarica l’archivio già pronto <strong><code>clap-htsat-unfused.zip</code></strong> (540 MB) e scompattalo dentro <strong><code>lab-2026/materiali/05-clap/</code></strong> (verrà creata automaticamente la sottocartella <code>clap-htsat-unfused/</code>).</li>
+<li><strong>In alternativa (da Hugging Face via Python):</strong> con una sola istruzione puoi scaricare tutti i file del checkpoint direttamente nella cartella locale del progetto:</li>
+</ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"import audiolab as al; print(al.download_clap_model())"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Dove vengono salvati i pesi?</strong> Direttamente dentro la cartella del progetto:</p>
 <pre class="text"><code>lab-2026/materiali/05-clap/clap-htsat-unfused/
@@ -824,7 +814,9 @@ if (outputEl) {{
 <li><strong>Value (<span class="math inline">\(V\)</span>, il contenuto)</strong>: <em>«quale informazione trasmetto se vengo selezionato?»</em></li>
 </ul>
 <p>Il modello confronta la <em>Query</em> di ciascun elemento con le <em>Key</em> di tutti gli altri (tramite prodotto scalare normalizzato con <code>softmax</code>) ottenendo dei <strong>pesi di attenzione</strong> che sommano a <span class="math inline">\(1\)</span>, e costruisce l’uscita come media pesata dei <em>Value</em>:</p>
-<p><span class="math display">\[\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.\]</span></p>
+<p><span class="math display">\[
+\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.
+\]</span></p>
 <p><img src="images/attention-overview.png" class="img-fluid"></p>
 <p>Come mostra l’esempio seguente su una frase, l’attenzione non è uniforme: quando il modello elabora <code>"barked"</code> (ha abbaiato), concentra il peso su <code>"dog"</code> (chi ha compiuto l’azione). Nell’audio avviene lo stesso: l’attacco di una nota può collegarsi alle sue armoniche o alla coda riverberante anche a distanza di molti frame.</p>
 <p><img src="images/attention-heatmap.png" class="img-fluid"></p>
@@ -929,7 +921,9 @@ if (outputEl) {{
 <section id="il-vae-rendere-lo-spazio-latente-continuo-e-navigabile" class="level3">
 <h3 class="anchored" data-anchor-id="il-vae-rendere-lo-spazio-latente-continuo-e-navigabile">Il VAE: rendere lo spazio latente continuo e navigabile</h3>
 <p>Il <strong>VAE</strong> (<em>Variational Autoencoder</em>, autoencoder variazionale) risolve questo problema aggiungendo una regolarizzazione probabilistica. Invece di spedire ogni suono in un singolo punto isolato, l’encoder produce una piccola «nuvola» descritta da una <strong>media</strong> <span class="math inline">\(\boldsymbol{\mu}\)</span> e da una <strong>dispersione</strong> <span class="math inline">\(\boldsymbol{\sigma}\)</span>, da cui il latente viene estratto con un piccolo disturbo gaussiano <span class="math inline">\(\boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})\)</span>:</p>
-<p><span class="math display">\[\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\varepsilon}.\]</span></p>
+<p><span class="math display">\[
+\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\varepsilon}.
+\]</span></p>
 <p><img src="images/VAE1.png" class="img-fluid"></p>
 <p>Durante l’addestramento il VAE bilancia due obiettivi: <strong>ricostruire bene il suono</strong> e <strong>mantenere tutte le nuvole vicine a una distribuzione normale standard</strong> priva di buchi. Questo rende lo spazio latente <strong>liscio e continuo</strong>, regalandoci due operazioni fondamentali:</p>
 <ol type="1">
@@ -1059,7 +1053,7 @@ if (outputEl) {{
 <pre><code>Latenti: 11 numeri ogni blocco da 2048 campioni | modello: voice-multi-b2048-r48000-z11.ts</code></pre>
 </div>
 </div>
-<p><strong>Osserva.</strong> La ricostruzione conserva fedelmente l’inviluppo energetico (correlazione <span class="math inline">\(0{,}951\)</span>) e la struttura armonica (similarità Mel <span class="math inline">\(0{,}924\)</span>), pur rigenerando la fase. La striscia inferiore mostra i 9 passi di <em>morphing</em> <span class="math inline">\(\mathbf{z}_\alpha = (1-\alpha)\mathbf{z}_1 + \alpha\mathbf{z}_2\)</span> fra due voci diverse: nel <strong>Laboratorio (Esercizi 2 e 3)</strong> ascolteremo l’intera catena, ne misureremo la traiettoria MFCC e verificheremo che cosa accade passando un abbaio dentro questo modello vocale.</p>
+<p><strong>Osserva.</strong> La ricostruzione conserva fedelmente l’inviluppo energetico (correlazione <span class="math inline">\(0{,}951\)</span>) e la struttura armonica (similarità Mel <span class="math inline">\(0{,}924\)</span>), pur rigenerando la fase. La striscia inferiore mostra i 9 passi di <em>morphing</em> <span class="math inline">\(\mathbf{z}_\alpha = (1-\alpha)\mathbf{z}_1 + \alpha\mathbf{z}_2\)</span> fra due voci diverse; nel <strong>Laboratorio (Esercizio 2)</strong> verificheremo quantitativamente e all’ascolto che cosa accade passando una voce (<code>voce2</code>) e un abbaio fuori dominio dentro questo modello vocale.</p>
 </div>
 </div>
 </div>
@@ -1132,7 +1126,11 @@ if (outputEl) {{
 <div class="callout-body-container callout-body">
 <p>Vediamo con una semplice simulazione visiva e due sole formule come lavorano i controlli di un modello di diffusione latente come AudioLDM:</p>
 <ol type="1">
-<li><strong>Come si mescola il rumore nel processo Forward?</strong> Dato un segnale pulito <span class="math inline">\(x_0\)</span> a varianza unitaria e un rumore gaussiano standard <span class="math inline">\(\varepsilon \sim \mathcal{N}(0, 1)\)</span>, uno stadio rumoroso con quota di rumore <span class="math inline">\(q \in [0, 1]\)</span> si ottiene semplicemente come combinazione pesata: <span class="math display">\[x_q = \sqrt{1 - q}\,x_0 + \sqrt{q}\,\varepsilon.\]</span> Osserviamo l’effetto su una sinusoide pura al crescere della quota di rumore <span class="math inline">\(q\)</span> da <span class="math inline">\(0\%\)</span> a <span class="math inline">\(100\%\)</span>:</li>
+<li><p><strong>Come si mescola il rumore nel processo Forward?</strong> Dato un segnale pulito <span class="math inline">\(x_0\)</span> a varianza unitaria e un rumore gaussiano standard <span class="math inline">\(\varepsilon \sim \mathcal{N}(0, 1)\)</span>, uno stadio rumoroso con quota di rumore <span class="math inline">\(q \in [0, 1]\)</span> si ottiene semplicemente come combinazione pesata:</p>
+<p><span class="math display">\[
+x_q = \sqrt{1 - q}\,x_0 + \sqrt{q}\,\varepsilon.
+\]</span></p>
+<p>Osserviamo l’effetto su una sinusoide pura al crescere della quota di rumore <span class="math inline">\(q\)</span> da <span class="math inline">\(0\%\)</span> a <span class="math inline">\(100\%\)</span>:</p></li>
 </ol>
 <div id="cell-ai5-rumore" class="cell" data-execution_count="5">
 <details class="code-fold">
@@ -1159,7 +1157,11 @@ if (outputEl) {{
 </div>
 </div>
 <ol start="2" type="1">
-<li><strong>Come fa la rete a seguire il prompt testuale? La <em>Classifier-Free Guidance</em> (CFG)</strong> Ad ogni passo di pulizia, la rete di denoising (spesso una U-Net con strati di <em>Cross-Attention</em> o un Transformer) effettua due stime: una <strong>senza guardare il prompt</strong> (direzione generica verso un suono qualsiasi) e una <strong>guardando il prompt</strong> (direzione specifica verso <em>“un cane che abbaia”</em>). Il parametro <strong><code>guidance_scale</code></strong> (<span class="math inline">\(w \ge 1\)</span>, ad esempio <span class="math inline">\(2{,}5\)</span> in AudioLDM) amplifica la differenza tra le due direzioni: <span class="math display">\[\hat{\varepsilon}_{\mathrm{guidato}} = \hat{\varepsilon}_{\mathrm{senza\ prompt}} + w \cdot \bigl(\hat{\varepsilon}_{\mathrm{con\ prompt}} - \hat{\varepsilon}_{\mathrm{senza\ prompt}}\bigr).\]</span> Un valore di <em>guidance</em> troppo basso (<span class="math inline">\(w \approx 1\)</span>) ignora quasi il prompt; un valore troppo alto forza il vincolo ma può saturare lo spettrogramma introducendo artefatti metallici e riducendo la naturalezza.</li>
+<li><p><strong>Come fa la rete a seguire il prompt testuale? La <em>Classifier-Free Guidance</em> (CFG)</strong> Ad ogni passo di pulizia, la rete di denoising (spesso una U-Net con strati di <em>Cross-Attention</em> o un Transformer) effettua due stime: una <strong>senza guardare il prompt</strong> (direzione generica verso un suono qualsiasi) e una <strong>guardando il prompt</strong> (direzione specifica verso <em>“un cane che abbaia”</em>). Il parametro <strong><code>guidance_scale</code></strong> (<span class="math inline">\(w \ge 1\)</span>, ad esempio <span class="math inline">\(2{,}5\)</span> in AudioLDM) amplifica la differenza tra le due direzioni:</p>
+<p><span class="math display">\[
+\hat{\varepsilon}_{\mathrm{guidato}} = \hat{\varepsilon}_{\mathrm{senza\ prompt}} + w \cdot \bigl(\hat{\varepsilon}_{\mathrm{con\ prompt}} - \hat{\varepsilon}_{\mathrm{senza\ prompt}}\bigr).
+\]</span></p>
+<p>Un valore di <em>guidance</em> troppo basso (<span class="math inline">\(w \approx 1\)</span>) ignora quasi il prompt; un valore troppo alto forza il vincolo ma può saturare lo spettrogramma introducendo artefatti metallici e riducendo la naturalezza.</p></li>
 </ol>
 </div>
 </div>
@@ -1447,7 +1449,7 @@ if (outputEl) {{
 <li><a href="lab-2026/05-ai-moderna-SOLUZ.ipynb">Notebook con le soluzioni (<code>05-ai-moderna-SOLUZ.ipynb</code>)</a></li>
 <li><a href="lab-2026/05-ai-moderna-demo.ipynb">Notebook delle demo (<code>05-ai-moderna-demo.ipynb</code>)</a></li>
 </ul>
-<p>I quattro esempi ed esercizi paradigmatici ripercorrono nell’ordine i temi del capitolo:</p>
+<p>I tre esempi ed esercizi paradigmatici ripercorrono nell’ordine i temi del capitolo:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1463,22 +1465,17 @@ if (outputEl) {{
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Esercizio 1 — Classificazione zero-shot e rimozione della descrizione corretta (CLAP)</strong></td>
-<td>Calcolo della matrice di similarità coseno audio-testo (<span class="math inline">\(3\times 4\)</span>) e verifica dell’effetto della rimozione della classe corretta sui punteggi e sulla softmax</td>
-<td><code>al.CLAP_MODEL_ID</code>, <code>al.PHRASES</code>, <code>al.prepare_clap_embeddings</code></td>
+<td><strong>Esercizio 1 — Classificazione zero-shot su un nuovo gruppo di suoni (CLAP)</strong></td>
+<td>Calcolo degli embedding dai pesi locali di CLAP sui 4 file di <code>audio-esercizio</code> (matrice <span class="math inline">\(4\times 4\)</span>), confronto diagonale vs fuori diagonale e heatmap</td>
+<td><code>al.CLAP_MODEL_DIR</code>, <code>al.download_clap_model</code>, <code>al.compute_clap_embeddings</code>, <code>al.plot_similarity</code></td>
 </tr>
 <tr class="even">
-<td><strong>Esercizio 2 — Confronto oggettivo e uditivo dentro e fuori dominio (RAVE)</strong></td>
-<td>Misura di ritardo, correlazione d’inviluppo e similarità log-Mel della ricostruzione VAE su una voce (<code>voce2</code>) e su un suono fuori dominio (<code>abbaio</code>)</td>
-<td><code>al.load_materials</code>, <code>al.reconstruction_metrics</code>, <code>al.compare_audio</code></td>
+<td><strong>Esercizio 2 — Ricostruzione dal vivo dentro e fuori dominio (RAVE)</strong></td>
+<td>Caricamento locale del modello RAVE (<code>.ts</code>), codifica/decodifica dal vivo su voce (<code>speech2.wav</code>) e violino (<code>02_violino.wav</code>), misura di ritardo, inviluppo e log-Mel</td>
+<td><code>al.RAVE_MODEL_DIR</code>, <code>al.load_rave_model</code>, <code>al.rave_reconstruct</code>, <code>al.reconstruction_metrics</code>, <code>al.compare_audio</code></td>
 </tr>
 <tr class="odd">
-<td><strong>Esercizio 3 — Traiettoria timbrica lungo il morphing vocale</strong></td>
-<td>Ascolto dell’interpolazione latente <span class="math inline">\(\mathbf{z}_\alpha = (1-\alpha)\mathbf{z}_1 + \alpha\mathbf{z}_2\)</span> e tracciamento della distanza euclidea MFCC dai due capi per <span class="math inline">\(\alpha \in [0, 1]\)</span></td>
-<td><code>al.load_materials</code>, <code>al.mean_mfcc</code>, <code>al.plot_curves</code>, <code>al.compare_audio</code></td>
-</tr>
-<tr class="even">
-<td><strong>Esercizio 4 — Analisi oggettiva e uditiva dei tre clip generati (AudioLDM)</strong></td>
+<td><strong>Esercizio 3 — Analisi oggettiva e uditiva dei tre clip generati (AudioLDM)</strong></td>
 <td>Confronto di livello in dBFS, descrittori spettrali e spettrogrammi Mel tra <code>Clip A</code>, <code>Clip B</code> (cambio <em>seed</em>) e <code>Clip C</code> (cambio <em>prompt</em>)</td>
 <td><code>al.load_samples</code>, <code>al.compare_audio</code>, <code>al.to_dbfs</code>, <code>al.rms</code>, <code>al.spectral_features</code>, <code>al.plot_spectrogram</code></td>
 </tr>
@@ -1501,23 +1498,18 @@ if (outputEl) {{
 </thead>
 <tbody>
 <tr class="odd">
-<td>15 min</td>
-<td>Esplorare gli embedding CLAP e verificare la sensibilità alle frasi candidate (Es. 1)</td>
-<td>Matrice di similarità e confronto tra 4 e 3 frasi candidate</td>
+<td>20 min</td>
+<td>Calcolare gli embedding CLAP dai pesi locali sui 4 suoni di <code>audio-esercizio</code> (Es. 1)</td>
+<td>Matrice <span class="math inline">\(4\times 4\)</span> di similarità coseno e heatmap annotata</td>
 </tr>
 <tr class="even">
-<td>15 min</td>
-<td>Misurare e ascoltare la ricostruzione RAVE dentro dominio (<code>voce1</code>, <code>voce2</code>) e fuori dominio (<code>abbaio</code>) (Es. 2)</td>
+<td>20 min</td>
+<td>Ricostruire dal vivo con RAVE un clip vocale (<code>speech2.wav</code>) e uno fuori dominio (<code>02_violino.wav</code>) (Es. 2)</td>
 <td>Tabella delle metriche (<code>ritardo</code>, <code>inviluppo</code>, <code>mel</code>) e commento uditivo</td>
 </tr>
 <tr class="odd">
-<td>15 min</td>
-<td>Analizzare la catena di <em>morphing</em> latente tra due voci e individuare il punto di svolta timbrico (Es. 3)</td>
-<td>Grafico delle distanze MFCC in funzione di <span class="math inline">\(\alpha \in [0, 1]\)</span></td>
-</tr>
-<tr class="even">
-<td>15 min</td>
-<td>Confrontare i tre clip generati da AudioLDM (<code>A</code>, <code>B</code>, <code>C</code>) su livelli, spettrogrammi e vincoli del prompt (Es. 4)</td>
+<td>20 min</td>
+<td>Confrontare i tre clip generati da AudioLDM (<code>A</code>, <code>B</code>, <code>C</code>) su livelli, spettrogrammi e vincoli del prompt (Es. 3)</td>
 <td>Misure in dBFS, spettrogrammi Mel e discussione di <em>seed</em> vs <em>prompt</em></td>
 </tr>
 </tbody>
@@ -1822,18 +1814,22 @@ Mostra la risposta
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> audiolab <span class="im">as</span> al</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Spazio condiviso CLAP, matrice di similarità coseno e classificazione zero-shot</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>clap_data <span class="op">=</span> al.load_clap_example()</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> al.cosine_similarity_matrix(clap_data[<span class="st">"audio_emb"</span>], clap_data[<span class="st">"text_emb"</span>])</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>al.plot_similarity_matrix(S, row_labels<span class="op">=</span>clap_data[<span class="st">"audio_names"</span>], col_labels<span class="op">=</span>clap_data[<span class="st">"prompts"</span>])</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Spazio latente VAE (RAVE) e morphing timbrico per interpolazione lineare</span></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>vae_data <span class="op">=</span> al.load_vae_example()</span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>z_mix, audio_mix <span class="op">=</span> al.interpolate_latent(vae_data, alpha<span class="op">=</span><span class="fl">0.5</span>)   <span class="co"># alpha in [0.0, 1.0]</span></span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">"Sorgente A"</span>, vae_data[<span class="st">"audio_a"</span>]), (<span class="st">"Morphing α=0.5"</span>, audio_mix), (<span class="st">"Sorgente B"</span>, vae_data[<span class="st">"audio_b"</span>])], vae_data[<span class="st">"sr"</span>])</span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Ispezione e valutazione multi-criterio di clip generati (MusicGen / AudioLDM)</span></span>
-<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>gen_pack <span class="op">=</span> al.load_generation_pack()</span>
-<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>al.inspect_generated_clips(gen_pack)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>al.download_clap_model()</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>audio_emb, testo_emb <span class="op">=</span> al.compute_clap_embeddings(files_clap, frasi_clap)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> audio_emb <span class="op">@</span> testo_emb.T</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>al.plot_similarity(sim, files_clap, frasi_clap)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Ricostruzione neurale dal vivo con VAE (RAVE) dentro e fuori dominio</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>rave_model <span class="op">=</span> al.load_rave_model(al.RAVE_MODEL_DIR)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>voce2, voce2_ric, z, sr <span class="op">=</span> al.rave_reconstruct(ROOT <span class="op">/</span> <span class="st">"audio-file/speech2.wav"</span>, model<span class="op">=</span>rave_model)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>metriche <span class="op">=</span> al.reconstruction_metrics(voce2, voce2_ric, sr)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">"Voce 2"</span>, voce2), (<span class="st">"Ricostruita"</span>, voce2_ric)], sr)</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Ispezione e valutazione multi-criterio di clip generati (AudioLDM)</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>clips <span class="op">=</span> al.load_samples()</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, y, sr, meta <span class="kw">in</span> clips:</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nome, al.to_dbfs(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(y))), al.spectral_features(y, sr))</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>al.plot_spectrogram(clips[<span class="dv">0</span>][<span class="dv">1</span>], clips[<span class="dv">0</span>][<span class="dv">2</span>], mel<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
 </div>

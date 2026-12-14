@@ -412,6 +412,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#fn-compute_clap_embeddings" id="toc-fn-compute_clap_embeddings" class="nav-link" data-scroll-target="#fn-compute_clap_embeddings"><code>compute_clap_embeddings</code></a></li>
   <li><a href="#fn-prepare_clap_embeddings" id="toc-fn-prepare_clap_embeddings" class="nav-link" data-scroll-target="#fn-prepare_clap_embeddings"><code>prepare_clap_embeddings</code></a></li>
   <li><a href="#fn-download_model" id="toc-fn-download_model" class="nav-link" data-scroll-target="#fn-download_model"><code>download_model</code></a></li>
+  <li><a href="#fn-load_rave_model" id="toc-fn-load_rave_model" class="nav-link" data-scroll-target="#fn-load_rave_model"><code>load_rave_model</code></a></li>
+  <li><a href="#fn-rave_reconstruct" id="toc-fn-rave_reconstruct" class="nav-link" data-scroll-target="#fn-rave_reconstruct"><code>rave_reconstruct</code></a></li>
   <li><a href="#fn-mean_mfcc" id="toc-fn-mean_mfcc" class="nav-link" data-scroll-target="#fn-mean_mfcc"><code>mean_mfcc</code></a></li>
   <li><a href="#fn-reconstruction_metrics" id="toc-fn-reconstruction_metrics" class="nav-link" data-scroll-target="#fn-reconstruction_metrics"><code>reconstruction_metrics</code></a></li>
   <li><a href="#fn-generate_materials" id="toc-fn-generate_materials" class="nav-link" data-scroll-target="#fn-generate_materials"><code>generate_materials</code></a></li>
@@ -7976,7 +7978,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="#fn-download_clap_model"><code>download_clap_model</code></a> — Scarica da Hugging Face i pesi di CLAP nella cartella locale sotto <code>lab-2026/materiali</code>.</li>
 <li><a href="#fn-compute_clap_embeddings"><code>compute_clap_embeddings</code></a> — Calcola gli embedding audio e testuali importando i pesi di CLAP da una cartella locale.</li>
 <li><a href="#fn-prepare_clap_embeddings"><code>prepare_clap_embeddings</code></a> — Compute and save the CLAP embeddings of the demo sounds and phrases.</li>
-<li><a href="#fn-download_model"><code>download_model</code></a> — Download the model <code>.ts</code> file from Hugging Face, when not already there.</li>
+<li><a href="#fn-download_model"><code>download_model</code></a> — Download the RAVE <code>.ts</code> checkpoint locally, when not already there.</li>
+<li><a href="#fn-load_rave_model"><code>load_rave_model</code></a> — Load the local RAVE TorchScript model (<code>voice-multi</code>) on CPU.</li>
+<li><a href="#fn-rave_reconstruct"><code>rave_reconstruct</code></a> — Encode and reconstruct an audio clip live with the local RAVE VAE.</li>
 <li><a href="#fn-mean_mfcc"><code>mean_mfcc</code></a> — Mean MFCC vector of a signal, used as a compact timbre descriptor.</li>
 <li><a href="#fn-reconstruction_metrics"><code>reconstruction_metrics</code></a> — Compare two signals, taking into account the causal delay of the model.</li>
 <li><a href="#fn-generate_materials"><code>generate_materials</code></a> — Regenerate the materials (reconstructions, morphing, out of domain, metadata).</li>
@@ -8133,8 +8137,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="fn-download_model" class="level3">
 <h3 class="anchored" data-anchor-id="fn-download_model"><code>download_model</code></h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb250"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb250-1"><a href="#cb250-1" aria-hidden="true" tabindex="-1"></a>al.download_model(destination<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Download the model <code>.ts</code> file from Hugging Face, when not already there.</p>
-<p>Returns the local path. Uses the commit pinned in <code>REVISION</code>.</p>
+<p>Download the RAVE <code>.ts</code> checkpoint locally, when not already there.</p>
+<p>Returns the local path to <code>voice-multi-b2048-r48000-z11.ts</code>. Accepts either a target directory (default: <code>lab-2026/materiali/05-vae/rave-voice</code>) or a full <code>.ts</code> file path.</p>
 <section id="parametri-122" class="level4">
 <h4 class="anchored" data-anchor-id="parametri-122">Parametri</h4>
 <table class="caption-top table">
@@ -8157,7 +8161,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>destination</code></td>
 <td>str or pathlib.Path or None</td>
 <td><code>None</code></td>
-<td>Where to save the file (default: <code>MODEL_DIR / MODEL_FILE</code>).</td>
+<td>Destination folder or <code>.ts</code> file path (default: <code>RAVE_MODEL_FILE</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -8165,7 +8169,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="risultato-126" class="level4">
 <h4 class="anchored" data-anchor-id="risultato-126">Risultato</h4>
 <ul>
-<li><strong>pathlib.Path</strong>: The local path of the model file.</li>
+<li><strong>pathlib.Path</strong>: The local path of the <code>.ts</code> model file.</li>
 </ul>
 </section>
 <section id="esempio-121" class="level4">
@@ -8173,12 +8177,107 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb251"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb251-1"><a href="#cb251-1" aria-hidden="true" tabindex="-1"></a>al.download_model()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="fn-mean_mfcc" class="level3">
-<h3 class="anchored" data-anchor-id="fn-mean_mfcc"><code>mean_mfcc</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb252"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb252-1"><a href="#cb252-1" aria-hidden="true" tabindex="-1"></a>al.mean_mfcc(y, sr<span class="op">=</span><span class="dv">48000</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Mean MFCC vector of a signal, used as a compact timbre descriptor.</p>
+<section id="fn-load_rave_model" class="level3">
+<h3 class="anchored" data-anchor-id="fn-load_rave_model"><code>load_rave_model</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb252"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb252-1"><a href="#cb252-1" aria-hidden="true" tabindex="-1"></a>al.load_rave_model(model_path<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Load the local RAVE TorchScript model (<code>voice-multi</code>) on CPU.</p>
 <section id="parametri-123" class="level4">
 <h4 class="anchored" data-anchor-id="parametri-123">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>model_path</code></td>
+<td>str or pathlib.Path or None</td>
+<td><code>None</code></td>
+<td>Folder containing <code>voice-multi-b2048-r48000-z11.ts</code> or full path to the <code>.ts</code> file (default: <code>al.RAVE_MODEL_DIR</code>).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-127" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-127">Risultato</h4>
+<ul>
+<li><strong>torch.jit.ScriptModule</strong>: Loaded RAVE model in evaluation mode, exposing <code>encode()</code> and <code>decode()</code>.</li>
+</ul>
+</section>
+</section>
+<section id="fn-rave_reconstruct" class="level3">
+<h3 class="anchored" data-anchor-id="fn-rave_reconstruct"><code>rave_reconstruct</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb253"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb253-1"><a href="#cb253-1" aria-hidden="true" tabindex="-1"></a>al.rave_reconstruct(audio, model_path<span class="op">=</span><span class="va">None</span>, model<span class="op">=</span><span class="va">None</span>, max_seconds<span class="op">=</span><span class="fl">5.0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Encode and reconstruct an audio clip live with the local RAVE VAE.</p>
+<p>Loads the audio file at 48 kHz mono (or uses an existing 1D NumPy array), encodes it into the 11-dimensional continuous latent sequence <code>z</code> (one latent vector every 2048 samples, ~42.7 ms) and decodes <code>z</code> back to a waveform.</p>
+<section id="parametri-124" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-124">Parametri</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>audio</code></td>
+<td>str or pathlib.Path or numpy.ndarray</td>
+<td>Obbligatorio</td>
+<td>Path to an audio file (WAV, MP3, …) or 1D float array at 48 kHz.</td>
+</tr>
+<tr class="even">
+<td><code>model_path</code></td>
+<td>str or pathlib.Path or None</td>
+<td><code>None</code></td>
+<td>Local RAVE folder or <code>.ts</code> file (used when <code>model</code> is <code>None</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>model</code></td>
+<td>torch.jit.ScriptModule or None</td>
+<td><code>None</code></td>
+<td>Already-loaded RAVE model from <code>load_rave_model()</code> (avoids reloading).</td>
+</tr>
+<tr class="even">
+<td><code>max_seconds</code></td>
+<td>float or None</td>
+<td><code>5.0</code></td>
+<td>Maximum clip duration in seconds when loading from a file.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risultato-128" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-128">Risultato</h4>
+<ul>
+<li><strong>tuple</strong>: <code>(y_orig, y_ric, z, sr)</code> with original waveform, reconstructed waveform, latent array of shape <code>(11, n_blocks)</code> and <code>sr = 48000</code>.</li>
+</ul>
+</section>
+</section>
+<section id="fn-mean_mfcc" class="level3">
+<h3 class="anchored" data-anchor-id="fn-mean_mfcc"><code>mean_mfcc</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb254"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb254-1"><a href="#cb254-1" aria-hidden="true" tabindex="-1"></a>al.mean_mfcc(y, sr<span class="op">=</span><span class="dv">48000</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Mean MFCC vector of a signal, used as a compact timbre descriptor.</p>
+<section id="parametri-125" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-125">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8210,27 +8309,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-127" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-127">Risultato</h4>
+<section id="risultato-129" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-129">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Vector of 13 MFCCs, averaged over time with a hop of 512 samples.</li>
 </ul>
 </section>
 <section id="esempio-122" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-122">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb253"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb253-1"><a href="#cb253-1" aria-hidden="true" tabindex="-1"></a>y, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"speech1.wav"</span>, sr<span class="op">=</span><span class="dv">48000</span>)</span>
-<span id="cb253-2"><a href="#cb253-2" aria-hidden="true" tabindex="-1"></a>descriptor <span class="op">=</span> al.mean_mfcc(y, sr)</span>
-<span id="cb253-3"><a href="#cb253-3" aria-hidden="true" tabindex="-1"></a>descriptor.shape</span>
-<span id="cb253-4"><a href="#cb253-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (13,)</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb255"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb255-1"><a href="#cb255-1" aria-hidden="true" tabindex="-1"></a>y, sr <span class="op">=</span> al.load_audio(al.AUDIO_DIR <span class="op">/</span> <span class="st">"speech1.wav"</span>, sr<span class="op">=</span><span class="dv">48000</span>)</span>
+<span id="cb255-2"><a href="#cb255-2" aria-hidden="true" tabindex="-1"></a>descriptor <span class="op">=</span> al.mean_mfcc(y, sr)</span>
+<span id="cb255-3"><a href="#cb255-3" aria-hidden="true" tabindex="-1"></a>descriptor.shape</span>
+<span id="cb255-4"><a href="#cb255-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (13,)</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-reconstruction_metrics" class="level3">
 <h3 class="anchored" data-anchor-id="fn-reconstruction_metrics"><code>reconstruction_metrics</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb254"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb254-1"><a href="#cb254-1" aria-hidden="true" tabindex="-1"></a>al.reconstruction_metrics(reference, reconstruction, sr<span class="op">=</span><span class="dv">48000</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb256"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb256-1"><a href="#cb256-1" aria-hidden="true" tabindex="-1"></a>al.reconstruction_metrics(reference, reconstruction, sr<span class="op">=</span><span class="dv">48000</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compare two signals, taking into account the causal delay of the model.</p>
 <p>The signals are truncated to the shorter length, centred and aligned using the lag at the largest absolute cross-correlation.</p>
-<section id="parametri-124" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-124">Parametri</h4>
+<section id="parametri-126" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-126">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8268,8 +8367,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-128" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-128">Risultato</h4>
+<section id="risultato-130" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-130">Risultato</h4>
 <ul>
 <li><strong>dict</strong>: “ritardo”: estimated lag in samples (positive when the reconstruction is delayed); “inviluppo”: correlation of RMS envelopes in blocks of 512 samples after alignment; “mel”: cosine similarity between centred log-Mel spectrograms with 80 bands after alignment.</li>
 </ul>
@@ -8280,17 +8379,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-123" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-123">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb255"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb255-1"><a href="#cb255-1" aria-hidden="true" tabindex="-1"></a>metrics <span class="op">=</span> al.reconstruction_metrics(originale, ricostruita, sr<span class="op">=</span><span class="dv">48000</span>)</span>
-<span id="cb255-2"><a href="#cb255-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(metrics[<span class="st">"ritardo"</span>], metrics[<span class="st">"inviluppo"</span>], metrics[<span class="st">"mel"</span>])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb257"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb257-1"><a href="#cb257-1" aria-hidden="true" tabindex="-1"></a>metrics <span class="op">=</span> al.reconstruction_metrics(originale, ricostruita, sr<span class="op">=</span><span class="dv">48000</span>)</span>
+<span id="cb257-2"><a href="#cb257-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(metrics[<span class="st">"ritardo"</span>], metrics[<span class="st">"inviluppo"</span>], metrics[<span class="st">"mel"</span>])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-generate_materials" class="level3">
 <h3 class="anchored" data-anchor-id="fn-generate_materials"><code>generate_materials</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb256"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb256-1"><a href="#cb256-1" aria-hidden="true" tabindex="-1"></a>al.generate_materials(folder<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb258"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb258-1"><a href="#cb258-1" aria-hidden="true" tabindex="-1"></a>al.generate_materials(folder<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Regenerate the materials (reconstructions, morphing, out of domain, metadata).</p>
 <p>Requires <code>torch</code>. Writes to <code>lab-2026/materiali/05-vae</code> unless told otherwise; downloads the model only when missing. Returns the folder written.</p>
-<section id="parametri-125" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-125">Parametri</h4>
+<section id="parametri-127" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-127">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8316,23 +8415,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-129" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-129">Risultato</h4>
+<section id="risultato-131" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-131">Risultato</h4>
 <ul>
 <li><strong>pathlib.Path</strong>: The folder written.</li>
 </ul>
 </section>
 <section id="esempio-124" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-124">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb257"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb257-1"><a href="#cb257-1" aria-hidden="true" tabindex="-1"></a>al.vae.generate_materials()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb259"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb259-1"><a href="#cb259-1" aria-hidden="true" tabindex="-1"></a>al.vae.generate_materials()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-load_materials" class="level3">
 <h3 class="anchored" data-anchor-id="fn-load_materials"><code>load_materials</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb258"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb258-1"><a href="#cb258-1" aria-hidden="true" tabindex="-1"></a>al.load_materials(folder<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb260"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb260-1"><a href="#cb260-1" aria-hidden="true" tabindex="-1"></a>al.load_materials(folder<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Read the precomputed materials of the lab.</p>
-<section id="parametri-126" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-126">Parametri</h4>
+<section id="parametri-128" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-128">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8358,17 +8457,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-130" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-130">Risultato</h4>
+<section id="risultato-132" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-132">Risultato</h4>
 <ul>
 <li><strong>dict</strong>: With “voce1”, “voce2”, “ricostruite” (list), “morph” (list of (alpha, signal) pairs), “latenti” (dict of arrays), “fuori_dominio” (dict with “originale” and “ricostruito”), “sr”, “alpha” and “meta”.</li>
 </ul>
 </section>
 <section id="esempio-125" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-125">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb259"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb259-1"><a href="#cb259-1" aria-hidden="true" tabindex="-1"></a>materials <span class="op">=</span> al.vae.load_materials()</span>
-<span id="cb259-2"><a href="#cb259-2" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(materials[<span class="st">"morph"</span>])</span>
-<span id="cb259-3"><a href="#cb259-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 9</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb261"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb261-1"><a href="#cb261-1" aria-hidden="true" tabindex="-1"></a>materials <span class="op">=</span> al.vae.load_materials()</span>
+<span id="cb261-2"><a href="#cb261-2" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(materials[<span class="st">"morph"</span>])</span>
+<span id="cb261-3"><a href="#cb261-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 9</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="modulo-generation" class="level4 unnumbered unlisted">
 <h4 class="unnumbered unlisted anchored" data-anchor-id="modulo-generation">Modulo <code>generation</code></h4>
@@ -8376,11 +8475,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-generate" class="level3">
 <h3 class="anchored" data-anchor-id="fn-generate"><code>generate</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb260"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb260-1"><a href="#cb260-1" aria-hidden="true" tabindex="-1"></a>al.generate(folder, device<span class="op">=</span><span class="st">'cpu'</span>, steps<span class="op">=</span><span class="dv">25</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb262"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb262-1"><a href="#cb262-1" aria-hidden="true" tabindex="-1"></a>al.generate(folder, device<span class="op">=</span><span class="st">'cpu'</span>, steps<span class="op">=</span><span class="dv">25</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Generate the three clips with AudioLDM-S and write them to <code>folder</code>.</p>
 <p>A new folder is required, so previous results are never overwritten. Each clip comes with a JSON file recording model revision, parameters and package versions.</p>
-<section id="parametri-127" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-127">Parametri</h4>
+<section id="parametri-129" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-129">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8418,23 +8517,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-131" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-131">Risultato</h4>
+<section id="risultato-133" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-133">Risultato</h4>
 <ul>
 <li><strong>pathlib.Path</strong>: The folder written.</li>
 </ul>
 </section>
 <section id="esempio-126" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-126">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb261"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb261-1"><a href="#cb261-1" aria-hidden="true" tabindex="-1"></a>al.generate(<span class="st">"tmp/generazione-01"</span>, device<span class="op">=</span><span class="st">"cpu"</span>, steps<span class="op">=</span><span class="dv">25</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb263"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb263-1"><a href="#cb263-1" aria-hidden="true" tabindex="-1"></a>al.generate(<span class="st">"tmp/generazione-01"</span>, device<span class="op">=</span><span class="st">"cpu"</span>, steps<span class="op">=</span><span class="dv">25</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-load_samples" class="level3">
 <h3 class="anchored" data-anchor-id="fn-load_samples"><code>load_samples</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb262"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb262-1"><a href="#cb262-1" aria-hidden="true" tabindex="-1"></a>al.load_samples(folder<span class="op">=</span>al.generation.OFFLINE_DIR)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb264"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb264-1"><a href="#cb264-1" aria-hidden="true" tabindex="-1"></a>al.load_samples(folder<span class="op">=</span>al.generation.OFFLINE_DIR)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Read the precomputed clips with their provenance.</p>
-<section id="parametri-128" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-128">Parametri</h4>
+<section id="parametri-130" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-130">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8460,16 +8559,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-132" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-132">Risultato</h4>
+<section id="risultato-134" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-134">Risultato</h4>
 <ul>
 <li><strong>list of (str, numpy.ndarray, int, dict)</strong>: For each clip: name, signal, sampling rate and metadata.</li>
 </ul>
 </section>
 <section id="esempio-127" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-127">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb263"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb263-1"><a href="#cb263-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y, sr, meta <span class="kw">in</span> al.load_samples():</span>
-<span id="cb263-2"><a href="#cb263-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, <span class="bu">round</span>(<span class="bu">len</span>(y) <span class="op">/</span> sr, <span class="dv">2</span>), <span class="st">"s"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb265"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb265-1"><a href="#cb265-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y, sr, meta <span class="kw">in</span> al.load_samples():</span>
+<span id="cb265-2"><a href="#cb265-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, <span class="bu">round</span>(<span class="bu">len</span>(y) <span class="op">/</span> sr, <span class="dv">2</span>), <span class="st">"s"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 </section>
@@ -8511,10 +8610,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-stft" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-stft"><code>analysis.stft</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb264"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb264-1"><a href="#cb264-1" aria-hidden="true" tabindex="-1"></a>al.analysis.stft(y, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="va">None</span>, win_length<span class="op">=</span><span class="va">None</span>, window<span class="op">=</span><span class="st">'hann'</span>, center<span class="op">=</span><span class="va">True</span>, pad_mode<span class="op">=</span><span class="st">'constant'</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb266"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb266-1"><a href="#cb266-1" aria-hidden="true" tabindex="-1"></a>al.analysis.stft(y, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="va">None</span>, win_length<span class="op">=</span><span class="va">None</span>, window<span class="op">=</span><span class="st">'hann'</span>, center<span class="op">=</span><span class="va">True</span>, pad_mode<span class="op">=</span><span class="st">'constant'</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Complex STFT with frequency rows and time columns.</p>
-<section id="parametri-129" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-129">Parametri</h4>
+<section id="parametri-131" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-131">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8576,28 +8675,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-133" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-133">Risultato</h4>
+<section id="risultato-135" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-135">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Complex matrix of shape (n_fft // 2 + 1, number of frames). The periodic Hann window, centred padding and frame conventions follow the desktop pipeline.</li>
 </ul>
 </section>
 <section id="esempio-128" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-128">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb265"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb265-1"><a href="#cb265-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb265-2"><a href="#cb265-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> al.sine(<span class="dv">440</span>, <span class="fl">0.1</span>, sr<span class="op">=</span><span class="dv">22050</span>)</span>
-<span id="cb265-3"><a href="#cb265-3" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> al.analysis.stft(y, n_fft<span class="op">=</span><span class="dv">512</span>, hop_length<span class="op">=</span><span class="dv">128</span>)</span>
-<span id="cb265-4"><a href="#cb265-4" aria-hidden="true" tabindex="-1"></a>restored <span class="op">=</span> al.analysis.istft(D, n_fft<span class="op">=</span><span class="dv">512</span>, hop_length<span class="op">=</span><span class="dv">128</span>, length<span class="op">=</span><span class="bu">len</span>(y))</span>
-<span id="cb265-5"><a href="#cb265-5" aria-hidden="true" tabindex="-1"></a>np.allclose(y, restored)</span>
-<span id="cb265-6"><a href="#cb265-6" aria-hidden="true" tabindex="-1"></a><span class="co"># True</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb267"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb267-1"><a href="#cb267-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb267-2"><a href="#cb267-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> al.sine(<span class="dv">440</span>, <span class="fl">0.1</span>, sr<span class="op">=</span><span class="dv">22050</span>)</span>
+<span id="cb267-3"><a href="#cb267-3" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> al.analysis.stft(y, n_fft<span class="op">=</span><span class="dv">512</span>, hop_length<span class="op">=</span><span class="dv">128</span>)</span>
+<span id="cb267-4"><a href="#cb267-4" aria-hidden="true" tabindex="-1"></a>restored <span class="op">=</span> al.analysis.istft(D, n_fft<span class="op">=</span><span class="dv">512</span>, hop_length<span class="op">=</span><span class="dv">128</span>, length<span class="op">=</span><span class="bu">len</span>(y))</span>
+<span id="cb267-5"><a href="#cb267-5" aria-hidden="true" tabindex="-1"></a>np.allclose(y, restored)</span>
+<span id="cb267-6"><a href="#cb267-6" aria-hidden="true" tabindex="-1"></a><span class="co"># True</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-analysis-istft" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-istft"><code>analysis.istft</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb266"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb266-1"><a href="#cb266-1" aria-hidden="true" tabindex="-1"></a>al.analysis.istft(D, hop_length<span class="op">=</span><span class="va">None</span>, win_length<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="va">None</span>, window<span class="op">=</span><span class="st">'hann'</span>, center<span class="op">=</span><span class="va">True</span>, length<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb268"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb268-1"><a href="#cb268-1" aria-hidden="true" tabindex="-1"></a>al.analysis.istft(D, hop_length<span class="op">=</span><span class="va">None</span>, win_length<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="va">None</span>, window<span class="op">=</span><span class="st">'hann'</span>, center<span class="op">=</span><span class="va">True</span>, length<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Invert a complex STFT by windowed overlap-add and squared-window correction.</p>
-<section id="parametri-130" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-130">Parametri</h4>
+<section id="parametri-132" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-132">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8659,8 +8758,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-134" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-134">Risultato</h4>
+<section id="risultato-136" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-136">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: One-dimensional reconstructed samples. Samples with negligible overlap weights are left unnormalised.</li>
 </ul>
@@ -8668,10 +8767,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-fft_frequencies" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-fft_frequencies"><code>analysis.fft_frequencies</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb267"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb267-1"><a href="#cb267-1" aria-hidden="true" tabindex="-1"></a>al.analysis.fft_frequencies(sr<span class="op">=</span><span class="dv">22050</span>, n_fft<span class="op">=</span><span class="dv">2048</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb269"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb269-1"><a href="#cb269-1" aria-hidden="true" tabindex="-1"></a>al.analysis.fft_frequencies(sr<span class="op">=</span><span class="dv">22050</span>, n_fft<span class="op">=</span><span class="dv">2048</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return the nonnegative FFT-bin frequencies.</p>
-<section id="parametri-131" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-131">Parametri</h4>
+<section id="parametri-133" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-133">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8703,8 +8802,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-135" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-135">Risultato</h4>
+<section id="risultato-137" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-137">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Vector of n_fft // 2 + 1 frequencies in Hz.</li>
 </ul>
@@ -8712,10 +8811,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-frames_to_time" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-frames_to_time"><code>analysis.frames_to_time</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb268"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb268-1"><a href="#cb268-1" aria-hidden="true" tabindex="-1"></a>al.analysis.frames_to_time(frames, sr<span class="op">=</span><span class="dv">22050</span>, hop_length<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb270"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb270-1"><a href="#cb270-1" aria-hidden="true" tabindex="-1"></a>al.analysis.frames_to_time(frames, sr<span class="op">=</span><span class="dv">22050</span>, hop_length<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert frame indices into time instants without adding a window offset.</p>
-<section id="parametri-132" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-132">Parametri</h4>
+<section id="parametri-134" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-134">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8753,8 +8852,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-136" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-136">Risultato</h4>
+<section id="risultato-138" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-138">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Frame indices multiplied by hop_length / sr, in seconds.</li>
 </ul>
@@ -8762,10 +8861,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-midi_to_hz" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-midi_to_hz"><code>analysis.midi_to_hz</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb269"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb269-1"><a href="#cb269-1" aria-hidden="true" tabindex="-1"></a>al.analysis.midi_to_hz(notes)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb271"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb271-1"><a href="#cb271-1" aria-hidden="true" tabindex="-1"></a>al.analysis.midi_to_hz(notes)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert MIDI note numbers to frequency using A4 = 440 Hz.</p>
-<section id="parametri-133" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-133">Parametri</h4>
+<section id="parametri-135" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-135">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8791,8 +8890,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-137" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-137">Risultato</h4>
+<section id="risultato-139" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-139">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray or numpy scalar</strong>: Frequencies in Hz, with the same shape as notes.</li>
 </ul>
@@ -8800,10 +8899,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-note_to_hz" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-note_to_hz"><code>analysis.note_to_hz</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb270"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb270-1"><a href="#cb270-1" aria-hidden="true" tabindex="-1"></a>al.analysis.note_to_hz(note)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb272"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb272-1"><a href="#cb272-1" aria-hidden="true" tabindex="-1"></a>al.analysis.note_to_hz(note)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert a note name and octave into a frequency.</p>
-<section id="parametri-134" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-134">Parametri</h4>
+<section id="parametri-136" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-136">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8829,8 +8928,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-138" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-138">Risultato</h4>
+<section id="risultato-140" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-140">Risultato</h4>
 <ul>
 <li><strong>numpy scalar</strong>: Frequency in Hz; C4 is MIDI 60 and A4 is 440 Hz. Invalid names raise ValueError.</li>
 </ul>
@@ -8838,10 +8937,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-power_to_db" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-power_to_db"><code>analysis.power_to_db</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb271"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb271-1"><a href="#cb271-1" aria-hidden="true" tabindex="-1"></a>al.analysis.power_to_db(S, ref<span class="op">=</span><span class="fl">1.0</span>, amin<span class="op">=</span><span class="fl">1e-10</span>, top_db<span class="op">=</span><span class="dv">80</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb273"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb273-1"><a href="#cb273-1" aria-hidden="true" tabindex="-1"></a>al.analysis.power_to_db(S, ref<span class="op">=</span><span class="fl">1.0</span>, amin<span class="op">=</span><span class="fl">1e-10</span>, top_db<span class="op">=</span><span class="dv">80</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert absolute power values to decibels relative to a reference.</p>
-<section id="parametri-135" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-135">Parametri</h4>
+<section id="parametri-137" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-137">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8885,8 +8984,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-139" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-139">Risultato</h4>
+<section id="risultato-141" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-141">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: 10 log10 of the floored input relative to the floored reference, optionally clipped using top_db.</li>
 </ul>
@@ -8894,10 +8993,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-amplitude_to_db" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-amplitude_to_db"><code>analysis.amplitude_to_db</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb272"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb272-1"><a href="#cb272-1" aria-hidden="true" tabindex="-1"></a>al.analysis.amplitude_to_db(S, ref<span class="op">=</span><span class="fl">1.0</span>, amin<span class="op">=</span><span class="fl">1e-05</span>, top_db<span class="op">=</span><span class="dv">80</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb274"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb274-1"><a href="#cb274-1" aria-hidden="true" tabindex="-1"></a>al.analysis.amplitude_to_db(S, ref<span class="op">=</span><span class="fl">1.0</span>, amin<span class="op">=</span><span class="fl">1e-05</span>, top_db<span class="op">=</span><span class="dv">80</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert absolute amplitudes to decibels relative to a reference.</p>
-<section id="parametri-136" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-136">Parametri</h4>
+<section id="parametri-138" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-138">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8941,8 +9040,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-140" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-140">Risultato</h4>
+<section id="risultato-142" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-142">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Power-to-dB conversion of squared amplitudes and squared reference; equivalent to 20 log10 above the floor.</li>
 </ul>
@@ -8950,10 +9049,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-hz_to_mel" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-hz_to_mel"><code>analysis.hz_to_mel</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb273"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb273-1"><a href="#cb273-1" aria-hidden="true" tabindex="-1"></a>al.analysis.hz_to_mel(f, htk<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb275"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb275-1"><a href="#cb275-1" aria-hidden="true" tabindex="-1"></a>al.analysis.hz_to_mel(f, htk<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert frequencies in Hz to Slaney or HTK Mel coordinates.</p>
-<section id="parametri-137" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-137">Parametri</h4>
+<section id="parametri-139" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-139">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -8985,8 +9084,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-141" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-141">Risultato</h4>
+<section id="risultato-143" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-143">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray or numpy scalar</strong>: Mel values with the same shape as f.</li>
 </ul>
@@ -8994,10 +9093,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-mel_to_hz" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-mel_to_hz"><code>analysis.mel_to_hz</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb274"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb274-1"><a href="#cb274-1" aria-hidden="true" tabindex="-1"></a>al.analysis.mel_to_hz(m, htk<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb276"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb276-1"><a href="#cb276-1" aria-hidden="true" tabindex="-1"></a>al.analysis.mel_to_hz(m, htk<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert Slaney or HTK Mel coordinates to Hz.</p>
-<section id="parametri-138" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-138">Parametri</h4>
+<section id="parametri-140" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-140">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9029,8 +9128,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-142" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-142">Risultato</h4>
+<section id="risultato-144" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-144">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray or numpy scalar</strong>: Frequency values with the same shape as m.</li>
 </ul>
@@ -9038,10 +9137,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-mel_frequencies" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-mel_frequencies"><code>analysis.mel_frequencies</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb275"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb275-1"><a href="#cb275-1" aria-hidden="true" tabindex="-1"></a>al.analysis.mel_frequencies(n_mels<span class="op">=</span><span class="dv">128</span>, fmin<span class="op">=</span><span class="fl">0.0</span>, fmax<span class="op">=</span><span class="fl">11025.0</span>, htk<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb277"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb277-1"><a href="#cb277-1" aria-hidden="true" tabindex="-1"></a>al.analysis.mel_frequencies(n_mels<span class="op">=</span><span class="dv">128</span>, fmin<span class="op">=</span><span class="fl">0.0</span>, fmax<span class="op">=</span><span class="fl">11025.0</span>, htk<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return equally spaced Mel coordinates converted to Hz.</p>
-<section id="parametri-139" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-139">Parametri</h4>
+<section id="parametri-141" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-141">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9085,8 +9184,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-143" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-143">Risultato</h4>
+<section id="risultato-145" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-145">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: n_mels frequency values between fmin and fmax, including both endpoints when n_mels is greater than one.</li>
 </ul>
@@ -9094,10 +9193,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-mel" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-mel"><code>analysis.mel</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb276"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb276-1"><a href="#cb276-1" aria-hidden="true" tabindex="-1"></a>al.analysis.mel(sr, n_fft, n_mels<span class="op">=</span><span class="dv">128</span>, fmin<span class="op">=</span><span class="fl">0.0</span>, fmax<span class="op">=</span><span class="va">None</span>, htk<span class="op">=</span><span class="va">False</span>, norm<span class="op">=</span><span class="st">'slaney'</span>, dtype<span class="op">=</span>np.float32)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb278"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb278-1"><a href="#cb278-1" aria-hidden="true" tabindex="-1"></a>al.analysis.mel(sr, n_fft, n_mels<span class="op">=</span><span class="dv">128</span>, fmin<span class="op">=</span><span class="fl">0.0</span>, fmax<span class="op">=</span><span class="va">None</span>, htk<span class="op">=</span><span class="va">False</span>, norm<span class="op">=</span><span class="st">'slaney'</span>, dtype<span class="op">=</span>np.float32)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Build a triangular Mel filter bank over the nonnegative FFT bins.</p>
-<section id="parametri-140" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-140">Parametri</h4>
+<section id="parametri-142" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-142">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9165,8 +9264,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-144" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-144">Risultato</h4>
+<section id="risultato-146" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-146">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Matrix of shape (n_mels, n_fft // 2 + 1), optionally area-normalised and converted to dtype.</li>
 </ul>
@@ -9174,10 +9273,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-melspectrogram" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-melspectrogram"><code>analysis.melspectrogram</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb277"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb277-1"><a href="#cb277-1" aria-hidden="true" tabindex="-1"></a>al.analysis.melspectrogram(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, power<span class="op">=</span><span class="fl">2.0</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb279"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb279-1"><a href="#cb279-1" aria-hidden="true" tabindex="-1"></a>al.analysis.melspectrogram(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, power<span class="op">=</span><span class="fl">2.0</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Project a precomputed or newly computed power spectrum onto Mel bands.</p>
-<section id="parametri-141" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-141">Parametri</h4>
+<section id="parametri-143" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-143">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9239,8 +9338,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-145" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-145">Risultato</h4>
+<section id="risultato-147" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-147">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Mel matrix with one row per band and one column per frame. No decibel conversion is applied.</li>
 </ul>
@@ -9248,10 +9347,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-mfcc" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-mfcc"><code>analysis.mfcc</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb278"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb278-1"><a href="#cb278-1" aria-hidden="true" tabindex="-1"></a>al.analysis.mfcc(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_mfcc<span class="op">=</span><span class="dv">20</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb280"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb280-1"><a href="#cb280-1" aria-hidden="true" tabindex="-1"></a>al.analysis.mfcc(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_mfcc<span class="op">=</span><span class="dv">20</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute orthonormal DCT-II coefficients of a log-Mel matrix.</p>
-<section id="parametri-142" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-142">Parametri</h4>
+<section id="parametri-144" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-144">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9301,8 +9400,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-146" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-146">Risultato</h4>
+<section id="risultato-148" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-148">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: The first n_mfcc rows of the DCT along the Mel axis. When S is absent, compute a power Mel spectrogram and convert it to dB first.</li>
 </ul>
@@ -9310,10 +9409,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-spectral_centroid" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-spectral_centroid"><code>analysis.spectral_centroid</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb279"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb279-1"><a href="#cb279-1" aria-hidden="true" tabindex="-1"></a>al.analysis.spectral_centroid(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb281"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb281-1"><a href="#cb281-1" aria-hidden="true" tabindex="-1"></a>al.analysis.spectral_centroid(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute the magnitude-weighted frequency centroid of each frame.</p>
-<section id="parametri-143" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-143">Parametri</h4>
+<section id="parametri-145" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-145">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9363,8 +9462,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-147" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-147">Risultato</h4>
+<section id="risultato-149" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-149">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Centroids in Hz with shape (1, number of frames). Zero-magnitude frames return zero.</li>
 </ul>
@@ -9372,10 +9471,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-spectral_bandwidth" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-spectral_bandwidth"><code>analysis.spectral_bandwidth</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb280"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb280-1"><a href="#cb280-1" aria-hidden="true" tabindex="-1"></a>al.analysis.spectral_bandwidth(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb282"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb282-1"><a href="#cb282-1" aria-hidden="true" tabindex="-1"></a>al.analysis.spectral_bandwidth(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute the magnitude-weighted standard deviation around each centroid.</p>
-<section id="parametri-144" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-144">Parametri</h4>
+<section id="parametri-146" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-146">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9425,8 +9524,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-148" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-148">Risultato</h4>
+<section id="risultato-150" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-150">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Bandwidths in Hz with shape (1, number of frames).</li>
 </ul>
@@ -9434,10 +9533,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-spectral_rolloff" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-spectral_rolloff"><code>analysis.spectral_rolloff</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb281"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb281-1"><a href="#cb281-1" aria-hidden="true" tabindex="-1"></a>al.analysis.spectral_rolloff(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, roll_percent<span class="op">=</span><span class="fl">0.85</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb283"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb283-1"><a href="#cb283-1" aria-hidden="true" tabindex="-1"></a>al.analysis.spectral_rolloff(y<span class="op">=</span><span class="va">None</span>, sr<span class="op">=</span><span class="dv">22050</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, roll_percent<span class="op">=</span><span class="fl">0.85</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Find the first FFT bin reaching a fraction of cumulative magnitude.</p>
-<section id="parametri-145" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-145">Parametri</h4>
+<section id="parametri-147" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-147">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9493,8 +9592,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-149" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-149">Risultato</h4>
+<section id="risultato-151" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-151">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Rolloff frequencies in Hz with shape (1, number of frames).</li>
 </ul>
@@ -9502,10 +9601,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-spectral_flatness" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-spectral_flatness"><code>analysis.spectral_flatness</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb282"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb282-1"><a href="#cb282-1" aria-hidden="true" tabindex="-1"></a>al.analysis.spectral_flatness(y<span class="op">=</span><span class="va">None</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, power<span class="op">=</span><span class="fl">2.0</span>, amin<span class="op">=</span><span class="fl">1e-10</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb284"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb284-1"><a href="#cb284-1" aria-hidden="true" tabindex="-1"></a>al.analysis.spectral_flatness(y<span class="op">=</span><span class="va">None</span>, S<span class="op">=</span><span class="va">None</span>, n_fft<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, power<span class="op">=</span><span class="fl">2.0</span>, amin<span class="op">=</span><span class="fl">1e-10</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute the geometric-to-arithmetic mean ratio of spectral power.</p>
-<section id="parametri-146" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-146">Parametri</h4>
+<section id="parametri-148" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-148">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9561,8 +9660,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-150" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-150">Risultato</h4>
+<section id="risultato-152" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-152">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Flatness values with shape (1, number of frames), using amin to floor the power values.</li>
 </ul>
@@ -9570,10 +9669,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-rms" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-rms"><code>analysis.rms</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb283"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb283-1"><a href="#cb283-1" aria-hidden="true" tabindex="-1"></a>al.analysis.rms(y, frame_length<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, center<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb285"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb285-1"><a href="#cb285-1" aria-hidden="true" tabindex="-1"></a>al.analysis.rms(y, frame_length<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, center<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute the RMS amplitude in overlapping time-domain frames.</p>
-<section id="parametri-147" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-147">Parametri</h4>
+<section id="parametri-149" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-149">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9617,8 +9716,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-151" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-151">Risultato</h4>
+<section id="risultato-153" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-153">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: RMS values with shape (1, number of frames). Centred analysis uses zero padding.</li>
 </ul>
@@ -9626,10 +9725,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-zero_crossing_rate" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-zero_crossing_rate"><code>analysis.zero_crossing_rate</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb284"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb284-1"><a href="#cb284-1" aria-hidden="true" tabindex="-1"></a>al.analysis.zero_crossing_rate(y, frame_length<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, center<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb286"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb286-1"><a href="#cb286-1" aria-hidden="true" tabindex="-1"></a>al.analysis.zero_crossing_rate(y, frame_length<span class="op">=</span><span class="dv">2048</span>, hop_length<span class="op">=</span><span class="dv">512</span>, center<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Measure sign changes as a fraction of each frame length.</p>
-<section id="parametri-148" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-148">Parametri</h4>
+<section id="parametri-150" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-150">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9673,8 +9772,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-152" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-152">Risultato</h4>
+<section id="risultato-154" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-154">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Rates with shape (1, number of frames), divided by frame_length. Centred analysis repeats the edge values when padding.</li>
 </ul>
@@ -9682,10 +9781,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-delta" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-delta"><code>analysis.delta</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb285"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb285-1"><a href="#cb285-1" aria-hidden="true" tabindex="-1"></a>al.analysis.delta(data, width<span class="op">=</span><span class="dv">9</span>, order<span class="op">=</span><span class="dv">1</span>, axis<span class="op">=-</span><span class="dv">1</span>, mode<span class="op">=</span><span class="st">'interp'</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb287"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb287-1"><a href="#cb287-1" aria-hidden="true" tabindex="-1"></a>al.analysis.delta(data, width<span class="op">=</span><span class="dv">9</span>, order<span class="op">=</span><span class="dv">1</span>, axis<span class="op">=-</span><span class="dv">1</span>, mode<span class="op">=</span><span class="st">'interp'</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute coefficient derivatives with a Savitzky-Golay filter.</p>
-<section id="parametri-149" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-149">Parametri</h4>
+<section id="parametri-151" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-151">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9735,8 +9834,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-153" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-153">Risultato</h4>
+<section id="risultato-155" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-155">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Derivatives with the same shape as data, along the selected axis.</li>
 </ul>
@@ -9744,10 +9843,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-resample" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-resample"><code>analysis.resample</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb286"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb286-1"><a href="#cb286-1" aria-hidden="true" tabindex="-1"></a>al.analysis.resample(y, orig_sr, target_sr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb288"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb288-1"><a href="#cb288-1" aria-hidden="true" tabindex="-1"></a>al.analysis.resample(y, orig_sr, target_sr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Resample audio by a reduced rational ratio with polyphase filtering.</p>
-<section id="parametri-150" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-150">Parametri</h4>
+<section id="parametri-152" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-152">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9785,8 +9884,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-154" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-154">Risultato</h4>
+<section id="risultato-156" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-156">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Resampled values from scipy.signal.resample_poly along axis 0.</li>
 </ul>
@@ -9794,10 +9893,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-load" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-load"><code>analysis.load</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb287"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb287-1"><a href="#cb287-1" aria-hidden="true" tabindex="-1"></a>al.analysis.load(path, sr<span class="op">=</span><span class="dv">22050</span>, mono<span class="op">=</span><span class="va">True</span>, duration<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb289"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb289-1"><a href="#cb289-1" aria-hidden="true" tabindex="-1"></a>al.analysis.load(path, sr<span class="op">=</span><span class="dv">22050</span>, mono<span class="op">=</span><span class="va">True</span>, duration<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Read float32 audio, optionally average channels, truncate and resample.</p>
-<section id="parametri-151" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-151">Parametri</h4>
+<section id="parametri-153" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-153">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9841,8 +9940,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-155" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-155">Risultato</h4>
+<section id="risultato-157" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-157">Risultato</h4>
 <ul>
 <li><strong>(numpy.ndarray, int)</strong>: Samples and sampling rate. Mono samples form a vector; mono=False returns channels by samples, unlike al.load_audio(mono=False).</li>
 </ul>
@@ -9850,10 +9949,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-analysis-specshow" class="level3">
 <h3 class="anchored" data-anchor-id="fn-analysis-specshow"><code>analysis.specshow</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb288"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb288-1"><a href="#cb288-1" aria-hidden="true" tabindex="-1"></a>al.analysis.specshow(S, sr<span class="op">=</span><span class="dv">22050</span>, hop_length<span class="op">=</span><span class="dv">512</span>, x_axis<span class="op">=</span><span class="va">None</span>, y_axis<span class="op">=</span><span class="va">None</span>, ax<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb290"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb290-1"><a href="#cb290-1" aria-hidden="true" tabindex="-1"></a>al.analysis.specshow(S, sr<span class="op">=</span><span class="dv">22050</span>, hop_length<span class="op">=</span><span class="dv">512</span>, x_axis<span class="op">=</span><span class="va">None</span>, y_axis<span class="op">=</span><span class="va">None</span>, ax<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Draw a spectral matrix on Matplotlib axes using pcolormesh.</p>
-<section id="parametri-152" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-152">Parametri</h4>
+<section id="parametri-154" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-154">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9915,8 +10014,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-156" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-156">Risultato</h4>
+<section id="risultato-158" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-158">Risultato</h4>
 <ul>
 <li><strong>matplotlib.collections.QuadMesh</strong>: The colour mesh, usable with a Matplotlib colour bar. This helper does not display the figure automatically.</li>
 </ul>
@@ -9949,10 +10048,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-has_audio_stream" class="level3">
 <h3 class="anchored" data-anchor-id="fn-has_audio_stream"><code>has_audio_stream</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb289"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb289-1"><a href="#cb289-1" aria-hidden="true" tabindex="-1"></a>al.has_audio_stream(video_path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb291"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb291-1"><a href="#cb291-1" aria-hidden="true" tabindex="-1"></a>al.has_audio_stream(video_path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Controlla se ffprobe rileva una traccia video e una traccia audio.</p>
-<section id="parametri-153" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-153">Parametri</h4>
+<section id="parametri-155" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-155">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -9978,8 +10077,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-157" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-157">Risultato</h4>
+<section id="risultato-159" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-159">Risultato</h4>
 <ul>
 <li><strong>bool</strong>: True quando sono presenti entrambi i tipi di traccia; False se ffprobe termina con errore o uno dei due tipi manca.</li>
 </ul>
@@ -9990,15 +10089,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-129" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-129">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb290"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb290-1"><a href="#cb290-1" aria-hidden="true" tabindex="-1"></a>contiene_audio <span class="op">=</span> al.has_audio_stream(<span class="st">"clip.avi"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb292"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb292-1"><a href="#cb292-1" aria-hidden="true" tabindex="-1"></a>contiene_audio <span class="op">=</span> al.has_audio_stream(<span class="st">"clip.avi"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-video_duration_seconds" class="level3">
 <h3 class="anchored" data-anchor-id="fn-video_duration_seconds"><code>video_duration_seconds</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb291"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb291-1"><a href="#cb291-1" aria-hidden="true" tabindex="-1"></a>al.multimodal.video_duration_seconds(video_path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb293"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb293-1"><a href="#cb293-1" aria-hidden="true" tabindex="-1"></a>al.multimodal.video_duration_seconds(video_path)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Legge la durata di un video tramite ffprobe.</p>
-<section id="parametri-154" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-154">Parametri</h4>
+<section id="parametri-156" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-156">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10024,8 +10123,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-158" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-158">Risultato</h4>
+<section id="risultato-160" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-160">Risultato</h4>
 <ul>
 <li><strong>float</strong>: Durata in secondi, limitata inferiormente a 0.5. Restituisce 4.0 se ffprobe termina con errore o la durata non è convertibile in numero.</li>
 </ul>
@@ -10036,15 +10135,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-130" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-130">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb292"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb292-1"><a href="#cb292-1" aria-hidden="true" tabindex="-1"></a>durata <span class="op">=</span> al.multimodal.video_duration_seconds(<span class="st">"clip.avi"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb294"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb294-1"><a href="#cb294-1" aria-hidden="true" tabindex="-1"></a>durata <span class="op">=</span> al.multimodal.video_duration_seconds(<span class="st">"clip.avi"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-load_ucf_manifest" class="level3">
 <h3 class="anchored" data-anchor-id="fn-load_ucf_manifest"><code>load_ucf_manifest</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb293"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb293-1"><a href="#cb293-1" aria-hidden="true" tabindex="-1"></a>al.load_ucf_manifest(dataset_dir<span class="op">=</span><span class="va">None</span>, only_with_audio<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb295"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb295-1"><a href="#cb295-1" aria-hidden="true" tabindex="-1"></a>al.load_ucf_manifest(dataset_dir<span class="op">=</span><span class="va">None</span>, only_with_audio<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Scansiona <code>datasets/UCF101_subset</code> (train/val/test) e costruisce il manifest.</p>
-<section id="parametri-155" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-155">Parametri</h4>
+<section id="parametri-157" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-157">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10076,8 +10175,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-159" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-159">Risultato</h4>
+<section id="risultato-161" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-161">Risultato</h4>
 <ul>
 <li><strong>list of dict</strong>: Elenco dei clip con chiavi <code>video_id</code>, <code>split</code>, <code>label_id</code>, <code>label</code>, <code>label_it</code>, <code>file</code>, <code>path</code>, <code>size_bytes</code>, <code>has_audio</code>.</li>
 </ul>
@@ -10085,10 +10184,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fn-extract_audio_from_video" class="level3">
 <h3 class="anchored" data-anchor-id="fn-extract_audio_from_video"><code>extract_audio_from_video</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb294"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb294-1"><a href="#cb294-1" aria-hidden="true" tabindex="-1"></a>al.extract_audio_from_video(video_path, sr<span class="op">=</span><span class="dv">48000</span>, max_duration<span class="op">=</span><span class="fl">10.0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb296"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb296-1"><a href="#cb296-1" aria-hidden="true" tabindex="-1"></a>al.extract_audio_from_video(video_path, sr<span class="op">=</span><span class="dv">48000</span>, max_duration<span class="op">=</span><span class="fl">10.0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Decodifica l’audio di un video in mono float32 tramite ffmpeg.</p>
-<section id="parametri-156" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-156">Parametri</h4>
+<section id="parametri-158" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-158">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10126,8 +10225,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-160" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-160">Risultato</h4>
+<section id="risultato-162" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-162">Risultato</h4>
 <ul>
 <li><strong>numpy.ndarray</strong>: Vettore mono alla frequenza sr. Se la decodifica fallisce o non produce campioni, restituisce un secondo di silenzio (sr zeri).</li>
 </ul>
@@ -10138,15 +10237,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-131" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-131">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb295"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb295-1"><a href="#cb295-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> al.extract_audio_from_video(<span class="st">"clip.avi"</span>, sr<span class="op">=</span><span class="dv">48000</span>, max_duration<span class="op">=</span><span class="fl">5.0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb297"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb297-1"><a href="#cb297-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> al.extract_audio_from_video(<span class="st">"clip.avi"</span>, sr<span class="op">=</span><span class="dv">48000</span>, max_duration<span class="op">=</span><span class="fl">5.0</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-extract_frames_from_video" class="level3">
 <h3 class="anchored" data-anchor-id="fn-extract_frames_from_video"><code>extract_frames_from_video</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb296"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb296-1"><a href="#cb296-1" aria-hidden="true" tabindex="-1"></a>al.extract_frames_from_video(video_path, n_frames<span class="op">=</span><span class="dv">16</span>, size<span class="op">=</span>(<span class="dv">224</span>, <span class="dv">224</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb298"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb298-1"><a href="#cb298-1" aria-hidden="true" tabindex="-1"></a>al.extract_frames_from_video(video_path, n_frames<span class="op">=</span><span class="dv">16</span>, size<span class="op">=</span>(<span class="dv">224</span>, <span class="dv">224</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Estrae fotogrammi RGB distribuiti lungo il video tramite ffmpeg.</p>
-<section id="parametri-157" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-157">Parametri</h4>
+<section id="parametri-159" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-159">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10184,8 +10283,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-161" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-161">Risultato</h4>
+<section id="risultato-163" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-163">Risultato</h4>
 <ul>
 <li><strong>list of numpy.ndarray</strong>: Lista di n_frames immagini uint8 di forma (altezza, larghezza, 3). Se i fotogrammi non bastano ripete l’ultimo; se la decodifica fallisce parte da un’immagine nera.</li>
 </ul>
@@ -10196,15 +10295,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-132" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-132">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb297"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb297-1"><a href="#cb297-1" aria-hidden="true" tabindex="-1"></a>frames <span class="op">=</span> al.extract_frames_from_video(<span class="st">"clip.avi"</span>, n_frames<span class="op">=</span><span class="dv">16</span>, size<span class="op">=</span>(<span class="dv">224</span>, <span class="dv">224</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb299"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb299-1"><a href="#cb299-1" aria-hidden="true" tabindex="-1"></a>frames <span class="op">=</span> al.extract_frames_from_video(<span class="st">"clip.avi"</span>, n_frames<span class="op">=</span><span class="dv">16</span>, size<span class="op">=</span>(<span class="dv">224</span>, <span class="dv">224</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-load_pretrained_av_encoders" class="level3">
 <h3 class="anchored" data-anchor-id="fn-load_pretrained_av_encoders"><code>load_pretrained_av_encoders</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb298"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb298-1"><a href="#cb298-1" aria-hidden="true" tabindex="-1"></a>al.load_pretrained_av_encoders(clap_dir<span class="op">=</span><span class="va">None</span>, videomae_dir<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb300"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb300-1"><a href="#cb300-1" aria-hidden="true" tabindex="-1"></a>al.load_pretrained_av_encoders(clap_dir<span class="op">=</span><span class="va">None</span>, videomae_dir<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Carica i processori e gli encoder audio CLAP e video VideoMAE.</p>
-<section id="parametri-158" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-158">Parametri</h4>
+<section id="parametri-160" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-160">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10236,8 +10335,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-162" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-162">Risultato</h4>
+<section id="risultato-164" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-164">Risultato</h4>
 <ul>
 <li><strong>tuple</strong>: (clap_processor, clap_model, videomae_processor, videomae_model). I modelli PyTorch sono caricati su CPU e impostati in modalità eval().</li>
 </ul>
@@ -10248,15 +10347,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-133" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-133">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb299"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb299-1"><a href="#cb299-1" aria-hidden="true" tabindex="-1"></a>encoders <span class="op">=</span> al.load_pretrained_av_encoders()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb301"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb301-1"><a href="#cb301-1" aria-hidden="true" tabindex="-1"></a>encoders <span class="op">=</span> al.load_pretrained_av_encoders()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-extract_av_embeddings_for_clip" class="level3">
 <h3 class="anchored" data-anchor-id="fn-extract_av_embeddings_for_clip"><code>extract_av_embeddings_for_clip</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb300"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb300-1"><a href="#cb300-1" aria-hidden="true" tabindex="-1"></a>al.extract_av_embeddings_for_clip(video_path, clap_processor, clap_model, videomae_processor, videomae_model, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb302"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb302-1"><a href="#cb302-1" aria-hidden="true" tabindex="-1"></a>al.extract_av_embeddings_for_clip(video_path, clap_processor, clap_model, videomae_processor, videomae_model, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Estrae gli embedding audio e video normalizzati di un singolo clip.</p>
-<section id="parametri-159" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-159">Parametri</h4>
+<section id="parametri-161" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-161">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10312,8 +10411,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-163" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-163">Risultato</h4>
+<section id="risultato-165" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-165">Risultato</h4>
 <ul>
 <li><strong>(numpy.ndarray, numpy.ndarray)</strong>: (e_audio, e_video), due vettori float32: 512 e 384 componenti con i modelli predefiniti. L’audio silenzioso restituisce un vettore nullo; gli altri embedding sono normalizzati L2.</li>
 </ul>
@@ -10324,15 +10423,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-134" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-134">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb301"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb301-1"><a href="#cb301-1" aria-hidden="true" tabindex="-1"></a>e_audio, e_video <span class="op">=</span> al.extract_av_embeddings_for_clip(<span class="st">"clip.avi"</span>, <span class="op">*</span>encoders)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb303"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb303-1"><a href="#cb303-1" aria-hidden="true" tabindex="-1"></a>e_audio, e_video <span class="op">=</span> al.extract_av_embeddings_for_clip(<span class="st">"clip.avi"</span>, <span class="op">*</span>encoders)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-prepare_ucf_embeddings" class="level3">
 <h3 class="anchored" data-anchor-id="fn-prepare_ucf_embeddings"><code>prepare_ucf_embeddings</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb302"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb302-1"><a href="#cb302-1" aria-hidden="true" tabindex="-1"></a>al.prepare_ucf_embeddings(dataset_dir<span class="op">=</span><span class="va">None</span>, output_dir<span class="op">=</span><span class="va">None</span>, only_with_audio<span class="op">=</span><span class="va">True</span>, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb304"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb304-1"><a href="#cb304-1" aria-hidden="true" tabindex="-1"></a>al.prepare_ucf_embeddings(dataset_dir<span class="op">=</span><span class="va">None</span>, output_dir<span class="op">=</span><span class="va">None</span>, only_with_audio<span class="op">=</span><span class="va">True</span>, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Estrae e salva gli embedding CLAP e VideoMAE dei clip UCF101.</p>
-<section id="parametri-160" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-160">Parametri</h4>
+<section id="parametri-162" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-162">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10376,8 +10475,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-164" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-164">Risultato</h4>
+<section id="risultato-166" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-166">Risultato</h4>
 <ul>
 <li><strong>pathlib.Path</strong>: Percorso di embeddings_ucf_av.npz. L’archivio contiene audio, video, labels, splits, video_ids e files; provenienza_ucf.json registra modelli, dimensioni e nomi delle classi.</li>
 </ul>
@@ -10388,15 +10487,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-135" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-135">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb303"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb303-1"><a href="#cb303-1" aria-hidden="true" tabindex="-1"></a>archivio <span class="op">=</span> al.prepare_ucf_embeddings(only_with_audio<span class="op">=</span><span class="va">True</span>, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb305"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb305-1"><a href="#cb305-1" aria-hidden="true" tabindex="-1"></a>archivio <span class="op">=</span> al.prepare_ucf_embeddings(only_with_audio<span class="op">=</span><span class="va">True</span>, n_frames<span class="op">=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-load_ucf_embeddings" class="level3">
 <h3 class="anchored" data-anchor-id="fn-load_ucf_embeddings"><code>load_ucf_embeddings</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb304"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb304-1"><a href="#cb304-1" aria-hidden="true" tabindex="-1"></a>al.load_ucf_embeddings(materials_dir<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb306"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb306-1"><a href="#cb306-1" aria-hidden="true" tabindex="-1"></a>al.load_ucf_embeddings(materials_dir<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Legge gli embedding audio-video UCF101 e i metadati di provenienza.</p>
-<section id="parametri-161" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-161">Parametri</h4>
+<section id="parametri-163" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-163">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10422,8 +10521,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-165" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-165">Risultato</h4>
+<section id="risultato-167" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-167">Risultato</h4>
 <ul>
 <li><strong>dict</strong>: Chiavi audio, video, labels, splits, video_ids, files, class_names_en, class_names_it e meta. Le righe di audio e video corrispondono agli stessi clip e allo stesso ordine delle etichette.</li>
 </ul>
@@ -10434,17 +10533,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-136" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-136">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb305"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb305-1"><a href="#cb305-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb305-2"><a href="#cb305-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> al.load_ucf_embeddings()</span>
-<span id="cb305-3"><a href="#cb305-3" aria-hidden="true" tabindex="-1"></a>fused <span class="op">=</span> np.concatenate([data[<span class="st">"audio"</span>], data[<span class="st">"video"</span>]], axis<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb307"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb307-1"><a href="#cb307-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb307-2"><a href="#cb307-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> al.load_ucf_embeddings()</span>
+<span id="cb307-3"><a href="#cb307-3" aria-hidden="true" tabindex="-1"></a>fused <span class="op">=</span> np.concatenate([data[<span class="st">"audio"</span>], data[<span class="st">"video"</span>]], axis<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-build_fusion_mlp" class="level3">
 <h3 class="anchored" data-anchor-id="fn-build_fusion_mlp"><code>build_fusion_mlp</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb306"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb306-1"><a href="#cb306-1" aria-hidden="true" tabindex="-1"></a>al.build_fusion_mlp(input_dim, num_classes, hidden_dim<span class="op">=</span><span class="dv">128</span>, dropout<span class="op">=</span><span class="fl">0.3</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb308"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb308-1"><a href="#cb308-1" aria-hidden="true" tabindex="-1"></a>al.build_fusion_mlp(input_dim, num_classes, hidden_dim<span class="op">=</span><span class="dv">128</span>, dropout<span class="op">=</span><span class="fl">0.3</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Costruisce il classificatore MLP per feature audio, video o concatenate.</p>
-<section id="parametri-162" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-162">Parametri</h4>
+<section id="parametri-164" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-164">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10488,8 +10587,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-166" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-166">Risultato</h4>
+<section id="risultato-168" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-168">Risultato</h4>
 <ul>
 <li><strong>torch.nn.Sequential</strong>: Rete non addestrata: Linear(input_dim, hidden_dim), ReLU, Dropout(dropout), Linear(hidden_dim, num_classes). L’uscita contiene logits, senza softmax.</li>
 </ul>
@@ -10500,15 +10599,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-137" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-137">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb307"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb307-1"><a href="#cb307-1" aria-hidden="true" tabindex="-1"></a>net <span class="op">=</span> al.build_fusion_mlp(input_dim<span class="op">=</span><span class="dv">896</span>, num_classes<span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb309"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb309-1"><a href="#cb309-1" aria-hidden="true" tabindex="-1"></a>net <span class="op">=</span> al.build_fusion_mlp(input_dim<span class="op">=</span><span class="dv">896</span>, num_classes<span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-train_mlp_classifier" class="level3">
 <h3 class="anchored" data-anchor-id="fn-train_mlp_classifier"><code>train_mlp_classifier</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb308"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb308-1"><a href="#cb308-1" aria-hidden="true" tabindex="-1"></a>al.train_mlp_classifier(X_train, y_train, X_val, y_val, num_classes, hidden_dim<span class="op">=</span><span class="dv">128</span>, dropout<span class="op">=</span><span class="fl">0.3</span>, lr<span class="op">=</span><span class="fl">0.001</span>, weight_decay<span class="op">=</span><span class="fl">0.01</span>, epochs<span class="op">=</span><span class="dv">100</span>, seed<span class="op">=</span><span class="dv">42</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb310"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb310-1"><a href="#cb310-1" aria-hidden="true" tabindex="-1"></a>al.train_mlp_classifier(X_train, y_train, X_val, y_val, num_classes, hidden_dim<span class="op">=</span><span class="dv">128</span>, dropout<span class="op">=</span><span class="fl">0.3</span>, lr<span class="op">=</span><span class="fl">0.001</span>, weight_decay<span class="op">=</span><span class="fl">0.01</span>, epochs<span class="op">=</span><span class="dv">100</span>, seed<span class="op">=</span><span class="dv">42</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Addestra un MLP e seleziona il checkpoint sulla validazione.</p>
-<section id="parametri-163" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-163">Parametri</h4>
+<section id="parametri-165" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-165">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10594,8 +10693,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-167" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-167">Risultato</h4>
+<section id="risultato-169" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-169">Risultato</h4>
 <ul>
 <li><strong>(torch.nn.Module, dict)</strong>: Modello con i pesi del miglior checkpoint, in modalità eval(), e storico con train_loss, val_loss, train_acc, val_acc (una voce per epoca).</li>
 </ul>
@@ -10606,15 +10705,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-138" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-138">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb309"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb309-1"><a href="#cb309-1" aria-hidden="true" tabindex="-1"></a>net, history <span class="op">=</span> al.train_mlp_classifier(X_train, y_train, X_val, y_val, num_classes<span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb311"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb311-1"><a href="#cb311-1" aria-hidden="true" tabindex="-1"></a>net, history <span class="op">=</span> al.train_mlp_classifier(X_train, y_train, X_val, y_val, num_classes<span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="fn-predict_mlp" class="level3">
 <h3 class="anchored" data-anchor-id="fn-predict_mlp"><code>predict_mlp</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb310"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb310-1"><a href="#cb310-1" aria-hidden="true" tabindex="-1"></a>al.predict_mlp(model, X)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb312"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb312-1"><a href="#cb312-1" aria-hidden="true" tabindex="-1"></a>al.predict_mlp(model, X)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Calcola classi predette e probabilità softmax con un MLP addestrato.</p>
-<section id="parametri-164" class="level4">
-<h4 class="anchored" data-anchor-id="parametri-164">Parametri</h4>
+<section id="parametri-166" class="level4">
+<h4 class="anchored" data-anchor-id="parametri-166">Parametri</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -10646,8 +10745,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="risultato-168" class="level4">
-<h4 class="anchored" data-anchor-id="risultato-168">Risultato</h4>
+<section id="risultato-170" class="level4">
+<h4 class="anchored" data-anchor-id="risultato-170">Risultato</h4>
 <ul>
 <li><strong>(numpy.ndarray, numpy.ndarray)</strong>: (y_pred, probs): etichette argmax di forma (esempi,) e probabilità softmax di forma (esempi, num_classes).</li>
 </ul>
@@ -10658,13 +10757,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="esempio-139" class="level4">
 <h4 class="anchored" data-anchor-id="esempio-139">Esempio</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb311"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb311-1"><a href="#cb311-1" aria-hidden="true" tabindex="-1"></a>predicted, probabilities <span class="op">=</span> al.predict_mlp(net, X_test)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb313"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb313-1"><a href="#cb313-1" aria-hidden="true" tabindex="-1"></a>predicted, probabilities <span class="op">=</span> al.predict_mlp(net, X_test)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 </section>
 <section id="indice-funzioni" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="indice-funzioni">Indice alfabetico delle funzioni</h2>
-<p>169 funzioni, raggruppate per attività nelle sezioni di questa appendice.</p>
+<p>171 funzioni, raggruppate per attività nelle sezioni di questa appendice.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -11002,180 +11101,188 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
 <tr class="odd">
+<td><a href="#fn-load_rave_model"><code>load_rave_model</code></a></td>
+<td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
+</tr>
+<tr class="even">
 <td><a href="#fn-load_result_clip"><code>load_result_clip</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-load_samples"><code>load_samples</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-load_ucf_embeddings"><code>load_ucf_embeddings</code></a></td>
 <td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-load_ucf_manifest"><code>load_ucf_manifest</code></a></td>
 <td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-log_mel"><code>log_mel</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-longitudinal_wave"><code>longitudinal_wave</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-mean_mfcc"><code>mean_mfcc</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-mel_filterbank"><code>mel_filterbank</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-mel_frequencies"><code>mel_frequencies</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-mel_spectrogram"><code>mel_spectrogram</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-mfcc_features"><code>mfcc_features</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-mfcc_matrix"><code>mfcc_matrix</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-midi_to_frequency"><code>midi_to_frequency</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-modulated_delay"><code>modulated_delay</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-nyquist_rate"><code>nyquist_rate</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-peak_rms"><code>peak_rms</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-phase_interference"><code>phase_interference</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-phaser"><code>phaser</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-pink_noise"><code>pink_noise</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-plot_channels"><code>plot_channels</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-plot_chroma"><code>plot_chroma</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-plot_confusion"><code>plot_confusion</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-plot_curves"><code>plot_curves</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-plot_mel_filterbank"><code>plot_mel_filterbank</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-plot_mfcc"><code>plot_mfcc</code></a></td>
 <td><a href="#06-feature">Feature audio</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-plot_signal_rows"><code>plot_signal_rows</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-plot_similarity"><code>plot_similarity</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-plot_spectra"><code>plot_spectra</code></a></td>
 <td><a href="#04-spettro-stft">Spettro e spettrogrammi</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-plot_spectrogram"><code>plot_spectrogram</code></a></td>
 <td><a href="#04-spettro-stft">Spettro e spettrogrammi</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-plot_spectrograms"><code>plot_spectrograms</code></a></td>
 <td><a href="#04-spettro-stft">Spettro e spettrogrammi</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-plot_spectrum"><code>plot_spectrum</code></a></td>
 <td><a href="#04-spettro-stft">Spettro e spettrogrammi</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-plot_waveform"><code>plot_waveform</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-plot_waveforms"><code>plot_waveforms</code></a></td>
 <td><a href="#02-misure-grafici">Misure e grafici</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-plucked_string"><code>plucked_string</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-predict"><code>predict</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-predict_mlp"><code>predict_mlp</code></a></td>
 <td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-prepare_clap_embeddings"><code>prepare_clap_embeddings</code></a></td>
 <td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-prepare_cnn_inputs"><code>prepare_cnn_inputs</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-prepare_features"><code>prepare_features</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-prepare_ucf_embeddings"><code>prepare_ucf_embeddings</code></a></td>
 <td><a href="#10-fusione-audio-video">Fusione audio-video</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-prepare_urban_data"><code>prepare_urban_data</code></a></td>
 <td><a href="#07-classificazione">Classificazione</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-process"><code>process</code></a></td>
 <td><a href="#05-filtri-effetti">Filtri ed effetti</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#fn-project_root"><code>project_root</code></a></td>
 <td><a href="#01-file-ascolto">File, percorsi e ascolto</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#fn-quantize"><code>quantize</code></a></td>
 <td><a href="#03-segnali-onde">Segnali sintetici e onde</a></td>
+</tr>
+<tr class="even">
+<td><a href="#fn-rave_reconstruct"><code>rave_reconstruct</code></a></td>
+<td><a href="#08-modelli-ia">Modelli IA preaddestrati</a></td>
 </tr>
 <tr class="odd">
 <td><a href="#fn-recognize_chord"><code>recognize_chord</code></a></td>

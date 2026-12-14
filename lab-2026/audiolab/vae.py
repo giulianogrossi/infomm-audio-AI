@@ -18,16 +18,19 @@ high-quality neural audio synthesis", arXiv:2111.05011.
 
 import json
 import platform
+import warnings
 from pathlib import Path
 
 from .paths import LAB_DIR, MATERIALS_DIR, PROJECT_ROOT
 
-MODEL_DIR = LAB_DIR / "modelli-rave"
 OFFLINE_DIR = MATERIALS_DIR / "05-vae"
+RAVE_MODEL_DIR = OFFLINE_DIR / "rave-voice"
+MODEL_DIR = RAVE_MODEL_DIR
 
 REPO = "Intelligent-Instruments-Lab/rave-models"
 REVISION = "c25a03d625840c40cd3a48779ed72f2a1947d7b4"
 MODEL_FILE = "voice-multi-b2048-r48000-z11.ts"
+RAVE_MODEL_FILE = RAVE_MODEL_DIR / MODEL_FILE
 MODEL_URL = f"https://huggingface.co/{REPO}/resolve/{REVISION}/{MODEL_FILE}"
 LICENSE = "CC-BY-NC-4.0"
 
@@ -41,20 +44,36 @@ VOICE2_FILE = PROJECT_ROOT / "audio-file/speech2.wav"
 OUT_OF_DOMAIN_FILE = PROJECT_ROOT / "datasets/UrbanSound8K/audio/fold5/100032-3-0-0.mp3"
 
 
-def download_model(destination=None):
-    """Download the model ``.ts`` file from Hugging Face, when not already there.
+def _resolve_model_path(path=None):
+    """Resolve a RAVE model folder or ``.ts`` file path to the ``.ts`` file."""
+    if path is None:
+        candidate = RAVE_MODEL_FILE
+        legacy = LAB_DIR / "modelli-rave" / MODEL_FILE
+        if not candidate.is_file() and legacy.is_file():
+            return legacy
+        return candidate
+    p = Path(path)
+    if p.is_dir() or p.suffix != ".ts":
+        return p / MODEL_FILE
+    return p
 
-    Returns the local path. Uses the commit pinned in ``REVISION``.
+
+def download_model(destination=None):
+    """Download the RAVE ``.ts`` checkpoint locally, when not already there.
+
+    Returns the local path to ``voice-multi-b2048-r48000-z11.ts``. Accepts
+    either a target directory (default: ``lab-2026/materiali/05-vae/rave-voice``)
+    or a full ``.ts`` file path.
 
     Parameters
     ----------
     destination : str or pathlib.Path or None, default None
-        Where to save the file (default: ``MODEL_DIR / MODEL_FILE``).
+        Destination folder or ``.ts`` file path (default: ``RAVE_MODEL_FILE``).
 
     Returns
     -------
     pathlib.Path
-        The local path of the model file.
+        The local path of the ``.ts`` model file.
 
     Examples
     --------
@@ -62,7 +81,7 @@ def download_model(destination=None):
     """
     import urllib.request
 
-    destination = Path(destination or (MODEL_DIR / MODEL_FILE))
+    destination = _resolve_model_path(destination)
     if destination.is_file():
         return destination
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -80,9 +99,77 @@ def download_model(destination=None):
 def _load_model(path):
     import torch
 
-    model = torch.jit.load(str(path), map_location="cpu")
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message=".*torch\\.jit\\.load.*", category=FutureWarning)
+        model = torch.jit.load(str(path), map_location="cpu")
     model.eval()
     return model
+
+
+def load_rave_model(model_path=None):
+    """Load the local RAVE TorchScript model (``voice-multi``) on CPU.
+
+    Parameters
+    ----------
+    model_path : str or pathlib.Path or None, default None
+        Folder containing ``voice-multi-b2048-r48000-z11.ts`` or full path to
+        the ``.ts`` file (default: ``al.RAVE_MODEL_DIR``).
+
+    Returns
+    -------
+    torch.jit.ScriptModule
+        Loaded RAVE model in evaluation mode, exposing ``encode()`` and ``decode()``.
+    """
+    path = _resolve_model_path(model_path)
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Modello RAVE non trovato in '{path}'. "
+            "Scarica rave-voice.zip da https://im.di.unimi.it/#modelli ed estrailo in "
+            "lab-2026/materiali/05-vae/, oppure esegui al.download_model()."
+        )
+    return _load_model(path)
+
+
+def rave_reconstruct(audio, model_path=None, model=None, max_seconds=5.0):
+    """Encode and reconstruct an audio clip live with the local RAVE VAE.
+
+    Loads the audio file at 48 kHz mono (or uses an existing 1D NumPy array),
+    encodes it into the 11-dimensional continuous latent sequence ``z`` (one
+    latent vector every 2048 samples, ~42.7 ms) and decodes ``z`` back to a
+    waveform.
+
+    Parameters
+    ----------
+    audio : str or pathlib.Path or numpy.ndarray
+        Path to an audio file (WAV, MP3, ...) or 1D float array at 48 kHz.
+    model_path : str or pathlib.Path or None, default None
+        Local RAVE folder or ``.ts`` file (used when ``model`` is ``None``).
+    model : torch.jit.ScriptModule or None, default None
+        Already-loaded RAVE model from ``load_rave_model()`` (avoids reloading).
+    max_seconds : float or None, default 5.0
+        Maximum clip duration in seconds when loading from a file.
+
+    Returns
+    -------
+    tuple
+        ``(y_orig, y_ric, z, sr)`` with original waveform, reconstructed
+        waveform, latent array of shape ``(11, n_blocks)`` and ``sr = 48000``.
+    """
+    import librosa
+    import numpy as np
+
+    if isinstance(audio, (str, Path)):
+        y_orig, _ = librosa.load(str(audio), sr=SAMPLE_RATE, mono=True, duration=max_seconds)
+        y_orig = y_orig.astype("float32")
+    else:
+        y_orig = np.asarray(audio, dtype="float32").reshape(-1)
+        if max_seconds is not None:
+            y_orig = y_orig[: int(round(max_seconds * SAMPLE_RATE))]
+
+    if model is None:
+        model = load_rave_model(model_path)
+    z, y_ric = _encode_decode(model, y_orig)
+    return y_orig, y_ric, z, SAMPLE_RATE
 
 
 def _encode_decode(model, y):
