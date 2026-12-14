@@ -1876,17 +1876,18 @@ Walk of life (Dire Straits-1985)
 <span id="cb5-6"><a href aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">&quot;A single short dog bark in a quiet dry room.&quot;</span></span>
 <span id="cb5-7"><a href aria-hidden="true" tabindex="-1"></a>y_dry, sr_ldm <span class="op">=</span> al.generate_clip(prompt, seed<span class="op">=</span><span class="dv">42</span>, steps<span class="op">=</span><span class="dv">20</span>, guidance<span class="op">=</span><span class="fl">2.5</span>, duration<span class="op">=</span><span class="fl">5.0</span>, pipe<span class="op">=</span>pipe_ldm)</span>
 <span id="cb5-8"><a href aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-9"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Misure oggettive, spettrogramma Mel e ascolto</span></span>
-<span id="cb5-10"><a href aria-hidden="true" tabindex="-1"></a>al.plot_spectrogram(y_dry, sr_ldm, mel<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb5-11"><a href aria-hidden="true" tabindex="-1"></a>display(al.safe_audio(y_dry, sr_ldm))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-9"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Livello efficace RMS, spettrogramma Mel e ascolto</span></span>
+<span id="cb5-10"><a href aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;RMS: </span><span class="sc">{</span>al<span class="sc">.</span>to_dbfs(al.rms(y_dry))<span class="sc">:.1f}</span><span class="ss"> dBFS&quot;</span>)</span>
+<span id="cb5-11"><a href aria-hidden="true" tabindex="-1"></a>al.plot_spectrogram(y_dry, sr_ldm, mel<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-12"><a href aria-hidden="true" tabindex="-1"></a>display(al.safe_audio(y_dry, sr_ldm))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="esercizio-3-esperimento-controllato-dal-vivo-con-audioldm" class="slide level2 esercizio">
 <h2>Esercizio 3 — Esperimento controllato dal vivo con AudioLDM</h2>
 <ul>
 <li>Per analogia con l’<code>Esempio 3</code>, usa <code>pipe_ldm</code> (da <code>lab-2026/materiali/05-generazione/audioldm-s-full-v2</code>) e genera dal vivo <strong>due clip da 4 s</strong> (<code>steps=20</code>, <code>guidance=2.5</code>) con lo stesso prompt <code>&quot;An acoustic guitar playing a warm chord.&quot;</code>, cambiando <strong>solo il seed</strong> (<code>seed=42</code> vs <code>seed=7</code>).</li>
-<li>Misura picco in dBFS (<code>al.to_dbfs</code>), RMS (<code>al.rms</code>) e <code>al.spectral_features()</code>, ascolta con <code>al.compare_audio()</code> e confronta gli spettrogrammi Mel con <code>al.plot_spectrogram(..., mel=True)</code>.</li>
+<li>Misura il livello <strong>RMS</strong> in dBFS (<code>al.to_dbfs(al.rms(y))</code>), ascolta con <code>al.compare_audio()</code> e confronta gli <strong>spettrogrammi Mel</strong> con <code>al.plot_spectrogram(..., mel=True)</code>.</li>
 </ul>
-<p><strong>Funzioni <code>audiolab</code>:</strong> <code>al.AUDIOLDM_MODEL_DIR</code>, <code>al.load_audioldm()</code>, <code>al.generate_clip()</code>, <code>al.compare_audio()</code>, <code>al.to_dbfs()</code>, <code>al.rms()</code>, <code>al.spectral_features()</code>, <code>al.plot_spectrogram()</code></p>
+<p><strong>Funzioni <code>audiolab</code>:</strong> <code>al.AUDIOLDM_MODEL_DIR</code>, <code>al.load_audioldm()</code>, <code>al.generate_clip()</code>, <code>al.rms()</code>, <code>al.to_dbfs()</code>, <code>al.compare_audio()</code>, <code>al.plot_spectrogram()</code></p>
 <p><strong>Notebook:</strong> <a href="../lab-2026/05-ai-moderna-TODO.ipynb"><code>05-ai-moderna-TODO.ipynb</code></a></p>
 </section></section>
 <section>
