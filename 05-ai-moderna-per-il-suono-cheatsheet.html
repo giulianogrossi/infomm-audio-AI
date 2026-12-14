@@ -2559,11 +2559,12 @@ window.Quarto = {
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>metriche <span class="op">=</span> al.reconstruction_metrics(voce2, voce2_ric, sr)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">&quot;Voce 2&quot;</span>, voce2), (<span class="st">&quot;Ricostruita&quot;</span>, voce2_ric)], sr)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Esercizio 3 — Ispezione e valutazione dei tre clip generati (AudioLDM)</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>clips <span class="op">=</span> al.load_samples()</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, y, sr, meta <span class="kw">in</span> clips:</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nome, al.to_dbfs(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(y))), al.spectral_features(y, sr))</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>al.plot_spectrogram(clips[<span class="dv">0</span>][<span class="dv">1</span>], clips[<span class="dv">0</span>][<span class="dv">2</span>], mel<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Esercizio 3 — Generazione testo-audio dal vivo (AudioLDM-S) e confronto controllato</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>pipe_ldm <span class="op">=</span> al.load_audioldm(al.AUDIOLDM_MODEL_DIR, device<span class="op">=</span><span class="st">&quot;cpu&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>y1, sr <span class="op">=</span> al.generate_clip(<span class="st">&quot;An acoustic guitar playing a warm chord.&quot;</span>, seed<span class="op">=</span><span class="dv">42</span>, steps<span class="op">=</span><span class="dv">20</span>, duration<span class="op">=</span><span class="fl">4.0</span>, pipe<span class="op">=</span>pipe_ldm)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>y2, _ <span class="op">=</span> al.generate_clip(<span class="st">&quot;An acoustic guitar playing a warm chord.&quot;</span>, seed<span class="op">=</span><span class="dv">7</span>, steps<span class="op">=</span><span class="dv">20</span>, duration<span class="op">=</span><span class="fl">4.0</span>, pipe<span class="op">=</span>pipe_ldm)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>al.compare_audio([(<span class="st">&quot;Seed 42&quot;</span>, y1), (<span class="st">&quot;Seed 7&quot;</span>, y2)], sr<span class="op">=</span>sr)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>al.plot_spectrogram(y1, sr, mel<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 
 </main>

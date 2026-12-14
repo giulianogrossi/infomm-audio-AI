@@ -1843,13 +1843,30 @@ Walk of life (Dire Straits-1985)
 <li><strong><code>A</code> vs <code>C</code></strong> (stesso seed 42, stanza asciutta → riverberante): <code>C</code> ha coda più densa ma produce <strong>due</strong> abbai invece di <em>«single»</em></li>
 </ul>
 </section>
-<section id="esercizio-3-analisi-oggettiva-e-uditiva-dei-tre-clip-generati" class="slide level2 esercizio">
-<h2>Esercizio 3 — Analisi oggettiva e uditiva dei tre clip generati</h2>
+<section id="usare-audioldm-dal-vivo-importando-i-pesi-locali-esempio-3" class="slide level2">
+<h2>Usare AudioLDM dal vivo importando i pesi locali (Esempio 3)</h2>
 <ul>
-<li>Carica i tre clip di AudioLDM (<code>A</code>, <code>B</code>, <code>C</code>) e i loro metadati con <code>al.load_samples()</code>.</li>
-<li>Misura per ciascuno il picco in dBFS (<code>al.to_dbfs</code>), l’RMS (<code>al.rms</code>) e le feature spettrali (<code>al.spectral_features</code>), e confronta gli spettrogrammi Mel di <code>A</code> e <code>C</code> con <code>al.plot_spectrogram(..., mel=True)</code>.</li>
+<li>Pesi <code>cvssp/audioldm-s-full-v2</code> (<strong>1,6 GB</strong>): scarica <code>audioldm-s-full-v2.zip</code> da <strong><a href="https://im.di.unimi.it/#modelli"><code>im.di.unimi.it</code></a></strong> in <strong><code>lab-2026/materiali/05-generazione/</code></strong> (oppure <code>al.download_audioldm_model()</code>). Richiede <code>pip install diffusers</code>.</li>
 </ul>
-<p><strong>Funzioni <code>audiolab</code>:</strong> <code>al.load_samples()</code>, <code>al.compare_audio()</code>, <code>al.to_dbfs()</code>, <code>al.rms()</code>, <code>al.spectral_features()</code>, <code>al.plot_spectrogram()</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Caricamento della pipeline AudioLDM-S dalla cartella locale (offline, &lt; 1 s)</span></span>
+<span id="cb5-2"><a href aria-hidden="true" tabindex="-1"></a>cartella_ldm <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">&quot;lab-2026/materiali/05-generazione/audioldm-s-full-v2&quot;</span></span>
+<span id="cb5-3"><a href aria-hidden="true" tabindex="-1"></a>pipe_ldm <span class="op">=</span> al.load_audioldm(cartella_ldm, device<span class="op">=</span><span class="st">&quot;cpu&quot;</span>)</span>
+<span id="cb5-4"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Generazione dal vivo (20 passi, guidance 2.5, seed 42, ~10 s su CPU)</span></span>
+<span id="cb5-6"><a href aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">&quot;A single short dog bark in a quiet dry room.&quot;</span></span>
+<span id="cb5-7"><a href aria-hidden="true" tabindex="-1"></a>y_dry, sr_ldm <span class="op">=</span> al.generate_clip(prompt, seed<span class="op">=</span><span class="dv">42</span>, steps<span class="op">=</span><span class="dv">20</span>, guidance<span class="op">=</span><span class="fl">2.5</span>, duration<span class="op">=</span><span class="fl">5.0</span>, pipe<span class="op">=</span>pipe_ldm)</span>
+<span id="cb5-8"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Misure oggettive, spettrogramma Mel e ascolto</span></span>
+<span id="cb5-10"><a href aria-hidden="true" tabindex="-1"></a>al.plot_spectrogram(y_dry, sr_ldm, mel<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-11"><a href aria-hidden="true" tabindex="-1"></a>display(al.safe_audio(y_dry, sr_ldm))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="esercizio-3-esperimento-controllato-dal-vivo-con-audioldm" class="slide level2 esercizio">
+<h2>Esercizio 3 — Esperimento controllato dal vivo con AudioLDM</h2>
+<ul>
+<li>Per analogia con l’<code>Esempio 3</code>, usa <code>pipe_ldm</code> (da <code>lab-2026/materiali/05-generazione/audioldm-s-full-v2</code>) e genera dal vivo <strong>due clip da 4 s</strong> (<code>steps=20</code>, <code>guidance=2.5</code>) con lo stesso prompt <code>&quot;An acoustic guitar playing a warm chord.&quot;</code>, cambiando <strong>solo il seed</strong> (<code>seed=42</code> vs <code>seed=7</code>).</li>
+<li>Misura picco in dBFS (<code>al.to_dbfs</code>), RMS (<code>al.rms</code>) e <code>al.spectral_features()</code>, ascolta con <code>al.compare_audio()</code> e confronta gli spettrogrammi Mel con <code>al.plot_spectrogram(..., mel=True)</code>.</li>
+</ul>
+<p><strong>Funzioni <code>audiolab</code>:</strong> <code>al.AUDIOLDM_MODEL_DIR</code>, <code>al.load_audioldm()</code>, <code>al.generate_clip()</code>, <code>al.compare_audio()</code>, <code>al.to_dbfs()</code>, <code>al.rms()</code>, <code>al.spectral_features()</code>, <code>al.plot_spectrogram()</code></p>
 <p><strong>Notebook:</strong> <a href="../lab-2026/05-ai-moderna-TODO.ipynb"><code>05-ai-moderna-TODO.ipynb</code></a></p>
 </section></section>
 <section>

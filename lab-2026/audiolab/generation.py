@@ -8,6 +8,7 @@ precomputed materials in ``lab-2026/materiali/05-generazione``.
 import json
 import platform
 import time
+import warnings
 from importlib.metadata import version
 from pathlib import Path
 
@@ -28,6 +29,128 @@ PROMPTS = [
 
 #: Directory of the precomputed clips.
 OFFLINE_DIR = MATERIALS_DIR / "05-generazione"
+
+#: Local folder containing the AudioLDM-S checkpoint (downloaded offline).
+AUDIOLDM_MODEL_DIR = OFFLINE_DIR / "audioldm-s-full-v2"
+
+
+def download_audioldm_model(model_dir=None):
+    """Download the AudioLDM-S checkpoint locally, if not already present.
+
+    Saves all JSON, tokenizer and ``.safetensors`` files of
+    ``cvssp/audioldm-s-full-v2`` into ``model_dir`` (default:
+    ``lab-2026/materiali/05-generazione/audioldm-s-full-v2``). If
+    ``model_index.json`` is already there, no network call is made.
+
+    Parameters
+    ----------
+    model_dir : str or pathlib.Path or None, default None
+        Target directory for the checkpoint (default: ``al.AUDIOLDM_MODEL_DIR``).
+
+    Returns
+    -------
+    pathlib.Path
+        Local directory containing the AudioLDM-S weights.
+    """
+    target = Path(model_dir or AUDIOLDM_MODEL_DIR)
+    if (target / "model_index.json").is_file():
+        return target
+    from huggingface_hub import snapshot_download
+
+    target.mkdir(parents=True, exist_ok=True)
+    snapshot_download(
+        MODEL_ID,
+        revision=REVISION,
+        local_dir=str(target),
+        allow_patterns=["*.json", "*.txt", "*.model", "*.safetensors"],
+    )
+    return target
+
+
+def load_audioldm(model_dir=None, device="cpu"):
+    """Load the local AudioLDM-S text-to-audio diffusion pipeline.
+
+    Parameters
+    ----------
+    model_dir : str or pathlib.Path or None, default None
+        Folder containing ``model_index.json`` and the model weights
+        (default: ``al.AUDIOLDM_MODEL_DIR``).
+    device : str, default "cpu"
+        Target device (``"cpu"``, ``"mps"`` or ``"cuda"``).
+
+    Returns
+    -------
+    diffusers.AudioLDMPipeline
+        Loaded pipeline ready for ``generate_clip()``.
+    """
+    import torch
+    from diffusers import AudioLDMPipeline
+
+    target = Path(model_dir or AUDIOLDM_MODEL_DIR)
+    if not (target / "model_index.json").is_file():
+        raise FileNotFoundError(
+            f"Modello AudioLDM non trovato in '{target}'. "
+            "Scarica audioldm-s-full-v2.zip da https://im.di.unimi.it/#modelli ed estrailo in "
+            "lab-2026/materiali/05-generazione/, oppure esegui al.download_audioldm_model()."
+        )
+    dtype = torch.float16 if device == "cuda" else torch.float32
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", category=FutureWarning)
+        warnings.filterwarnings("ignore", category=UserWarning)
+        pipe = AudioLDMPipeline.from_pretrained(
+            str(target),
+            torch_dtype=dtype,
+            use_safetensors=True,
+            local_files_only=True,
+        ).to(device)
+    pipe.set_progress_bar_config(disable=True)
+    return pipe
+
+
+def generate_clip(prompt, seed=42, steps=20, guidance=2.5, duration=4.0,
+                  model_dir=None, pipe=None, device="cpu"):
+    """Generate a single audio clip live from a text prompt with AudioLDM-S.
+
+    Parameters
+    ----------
+    prompt : str
+        English text description of the desired sound.
+    seed : int, default 42
+        Random seed controlling the initial Gaussian latent noise.
+    steps : int, default 20
+        Number of reverse diffusion (denoising) steps.
+    guidance : float, default 2.5
+        Classifier-Free Guidance scale (``guidance_scale``).
+    duration : float, default 4.0
+        Requested clip duration in seconds.
+    model_dir : str or pathlib.Path or None, default None
+        Local checkpoint directory used when ``pipe`` is ``None``.
+    pipe : diffusers.AudioLDMPipeline or None, default None
+        Already-loaded pipeline from ``load_audioldm()`` (avoids reloading).
+    device : str, default "cpu"
+        Device used if loading the pipeline internally.
+
+    Returns
+    -------
+    tuple of (numpy.ndarray, int)
+        ``(y, sr)`` with mono ``float32`` waveform and sampling rate (16000 Hz).
+    """
+    import torch
+
+    if pipe is None:
+        pipe = load_audioldm(model_dir=model_dir, device=device)
+    gen = torch.Generator(device="cpu").manual_seed(int(seed))
+    with torch.inference_mode():
+        out = pipe(
+            prompt=prompt,
+            audio_length_in_s=float(duration),
+            num_inference_steps=int(steps),
+            guidance_scale=float(guidance),
+            generator=gen,
+        )
+    y = np.asarray(out.audios[0], dtype=np.float32)
+    sr = int(pipe.vocoder.config.sampling_rate)
+    return y, sr
 
 
 def generate(folder, device="cpu", steps=25):
