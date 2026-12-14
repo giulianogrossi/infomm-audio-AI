@@ -1780,6 +1780,18 @@ Walk of life (Dire Straits-1985)
 <li><strong>In generazione (<em>Reverse</em>, inversione)</strong>: partire da puro rumore gaussiano è banale — imparato a fare un singolo passettino di pulizia, ripeterlo <span class="math inline">\(N\)</span> volte trasforma il rumore casuale in un suono nuovo e realistico (guidato dal prompt)</li>
 </ul>
 </section>
+<section id="che-cosè-un-vocoder-neurale-es.-hifi-gan" class="slide level2">
+<h2>Che cos’è un vocoder neurale? (es. HiFi-GAN)</h2>
+<ul>
+<li><strong>Il problema</strong>: il decoder VAE di AudioLDM produce uno <strong>spettrogramma Log-Mel</strong> (solo energia per banda), ma <strong>ha perso la fase</strong> — non basta una IFFT per tornare a un suono ascoltabile!</li>
+<li><strong>Definizione</strong>: un <strong>vocoder</strong> (<em>voice coder</em>) è il modulo che <strong>riconverte una rappresentazione spettrale (Mel) in una forma d’onda temporale <span class="math inline">\(x[n]\)</span></strong> ascoltabile</li>
+<li><strong>Classico vs Neurale</strong>:
+<ul>
+<li><strong>Griffin–Lim</strong> (classico): stima iterativamente una fase compatibile con il modulo, ma lascia spesso artefatti metallici</li>
+<li><strong>Vocoder neurale (es. HiFi-GAN)</strong>: rete preaddestrata su audio reale che sintetizza direttamente la forma d’onda con fase coerente e timbro naturale</li>
+</ul></li>
+</ul>
+</section>
 <section id="i-controlli-della-diffusione-e-i-criteri-di-valutazione" class="slide level2">
 <h2>I controlli della diffusione e i criteri di valutazione</h2>
 <table class="caption-top">
