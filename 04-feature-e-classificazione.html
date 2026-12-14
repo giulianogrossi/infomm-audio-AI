@@ -1188,49 +1188,28 @@ Mostra la risposta
 </summary>
 <p>Gli MFCC sono coefficienti che riassumono la forma dell’inviluppo spettrale e quindi aspetti del timbro. Si ottengono applicando una trasformata coseno alle energie logaritmiche delle bande Mel. Usando pochi coefficienti si conserva una descrizione compatta, utile per confrontare e classificare i suoni.</p>
 </details>
-<p><strong>8. Che cosa rappresenta il coefficiente MFCC di ordine zero e perché non va confuso con l’altezza della voce?</strong></p>
-<details class="risposta">
-<summary>
-Mostra la risposta
-</summary>
-<p>Nella DCT del log-Mel, il coefficiente zero è proporzionale alla media dei livelli logaritmici delle bande del frame. È quindi legato al livello complessivo della rappresentazione, non alla frequenza fondamentale. Il suo significato preciso dipende anche dalla normalizzazione e dall’eventuale sostituzione con una misura d’energia.</p>
-</details>
-<p><strong>9. Perché nell’esercizio CNN usiamo matrici MFCC da 20 × 173 e non un vettore medio?</strong></p>
-<details class="risposta">
-<summary>
-Mostra la risposta
-</summary>
-<p>Conserviamo tutti i frame per confrontare due mappe 2D sulla stessa CNN. I 20 coefficienti derivano dalle 64 bande log-mel; quattro pooling dimezzano le righe fino a una. I 13 coefficienti dell’esempio teorico non basterebbero per questi quattro pooling. Il pooling globale finale mantiene uguale il numero di parametri della rete.</p>
-</details>
-<p><strong>10. Come ricavi l’accuratezza dalla matrice di confusione?</strong></p>
+<p><strong>8. Come ricavi l’accuratezza dalla matrice di confusione?</strong></p>
 <details class="risposta">
 <summary>
 Mostra la risposta
 </summary>
 <p>Sommi i conteggi sulla diagonale, cioè le classificazioni corrette, e dividi per la somma di tutte le celle. Per esempio 64 clip corretti su 150 danno circa 42,7%. Le celle fuori diagonale mostrano quali classi sono state confuse.</p>
 </details>
-<p><strong>11. Perché una CNN può usare uno spettrogramma log-Mel come ingresso e quali ruoli hanno convoluzioni, pooling e global average pooling?</strong></p>
+<p><strong>9. Perché una CNN può usare uno spettrogramma log-Mel come ingresso e quali ruoli hanno convoluzioni, pooling e global average pooling?</strong></p>
 <details class="risposta">
 <summary>
 Mostra la risposta
 </summary>
 <p>Lo spettrogramma è una matrice con strutture locali tempo-frequenza. Le convoluzioni apprendono rilevatori di pattern; il pooling riduce le dimensioni e introduce una tolleranza limitata agli spostamenti. Il global average pooling riassume ogni mappa prima della classificazione, riducendo i parametri ma perdendo parte dell’informazione sulla posizione dei pattern.</p>
 </details>
-<p><strong>12. Come si riconosce l’overfitting nelle curve di addestramento e con quale criterio si seleziona il checkpoint?</strong></p>
+<p><strong>10. Come si riconosce l’overfitting nelle curve di addestramento e con quale criterio si seleziona il checkpoint?</strong></p>
 <details class="risposta">
 <summary>
 Mostra la risposta
 </summary>
 <p>Un miglioramento sul train accompagnato da peggioramento o mancato progresso in validazione suggerisce overfitting. Si conserva il checkpoint migliore secondo il criterio di validazione dichiarato, non necessariamente l’ultima epoca. Il test si usa soltanto dopo la selezione; le curve da sole non escludono leakage o errori nel protocollo.</p>
 </details>
-<p><strong>13. Come si analizza una confusione frequente fra due classi dopo la valutazione finale?</strong></p>
-<details class="risposta">
-<summary>
-Mostra la risposta
-</summary>
-<p>Si individuano i clip nella matrice di confusione, si ascoltano i file originali e si confrontano etichette e rappresentazioni, cercando ambiguità, rumori di fondo o pattern condivisi. Le ipotesi ricavate dal test vanno poi verificate in un nuovo ciclo sperimentale, senza continuare a usare lo stesso test per scegliere il modello.</p>
-</details>
-<p><strong>14. Che cosa può accadere presentando al classificatore un suono di una classe mai prevista oppure una registrazione molto rumorosa?</strong></p>
+<p><strong>11. Che cosa può accadere presentando al classificatore un suono di una classe mai prevista oppure una registrazione molto rumorosa?</strong></p>
 <details class="risposta">
 <summary>
 Mostra la risposta
